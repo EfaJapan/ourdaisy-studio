@@ -537,7 +537,7 @@ textarea { resize: vertical; min-height: 110px; }
       </div>
       <div class="field">
         <label class="field-label">参加タイプを選んでください<span class="req">（必須・複数可）</span></label>
-        <p class="hint" style="margin-bottom:10px;">わからない場合はタイプAを選んでください。あとから変えることもできます。</p>
+        <p class="hint" style="margin-bottom:10px;">迷ったら、まずタイプB（やさしい日本語の確認）がおすすめです。アプリの準備が要らず、絵本を1冊読むところから始められます。あとから変えることもできます。</p>
         <div class="check-list">
           <label class="check-item" id="typeA-wrap">
             <input type="checkbox" id="typeA">
@@ -1056,13 +1056,13 @@ var TASK_GUIDE_MAP = {
   TTS:          'ttsFileSection'
 };
 
-// v20：作業の種類ごとの表示情報。est（目安時間）は事務局の想定。変えるときはここだけ直す
+// v20：作業の種類ごとの表示情報。est（目安時間）は 2026-11-30 に完了報告の実績に合わせた。変えるときはここだけ直す
 var TASK_META = {
   DRAFT:        { icon: '✍️', name: 'Word原稿の作成',       est: '2〜4時間',   need: 'パソコン・Word・スキャナー' },
-  TRANSLATE:    { icon: '🔄', name: '翻訳アプリの実行',     est: '30分〜1時間', need: 'Windowsパソコン' },
-  PROOFREADING: { icon: '📝', name: 'やさしい日本語の確認', est: '1〜2時間',   need: 'Wordが使えるパソコン' },
-  DAISY:        { icon: '🎧', name: 'DAISY図書アプリの実行', est: '30分〜1時間', need: 'Windowsパソコン' },
-  TTS:          { icon: '🔊', name: '音声の確認',           est: '1〜2時間',   need: 'リーダーアプリ（パソコンかスマホ）' }
+  TRANSLATE:    { icon: '🔄', name: '翻訳アプリの実行',     est: '15分ほど', need: 'Windowsパソコン' },
+  PROOFREADING: { icon: '📝', name: 'やさしい日本語の確認', est: '30分前後',   need: 'Wordが使えるパソコン' },
+  DAISY:        { icon: '🎧', name: 'DAISY図書アプリの実行', est: '30分〜2時間（はじめは長め）', need: 'Windowsパソコン' },
+  TTS:          { icon: '🔊', name: '音声の確認',           est: '30分前後',   need: 'リーダーアプリ（パソコンかスマホ）' }
 };
 
 // 本ができるまでの道のり（ボランティアの工程。現地スタッフ確認は表示しない）
