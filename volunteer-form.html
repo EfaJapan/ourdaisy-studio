@@ -633,6 +633,9 @@ textarea { resize: vertical; min-height: 110px; }
       <!-- 担当中の作業 -->
       <div class="mytask hidden" id="homeMyTask"></div>
 
+      <!-- はじめての方：最初の1冊（作業を終えたことがなく、担当中の作業もないときだけ） -->
+      <div class="mytask hidden" id="firstBook"></div>
+
       <!-- あなたの足あと -->
       <div id="footprint" class="hidden">
         <div class="card-title" style="margin-bottom:8px;">👣 あなたの足あと</div>
@@ -1028,7 +1031,7 @@ textarea { resize: vertical; min-height: 110px; }
   <div class="confetti" id="confetti"></div>
   <div class="complete-icon" id="completeIcon">✅</div>
   <div class="complete-title" id="completeTitle">送信完了！</div>
-  <div class="complete-msg" id="completeMsg"></div>
+  <div class="complete-msg" id="completeMsg" style="white-space:pre-line;"></div>
   <div id="completeExtra"></div>
   <div class="next-steps" id="nextSteps"></div>
 </div>
@@ -1509,7 +1512,7 @@ function register() {
   gasCall({
     action_type: 'register', email: state.email,
     name: name, phone: phone, address: address,
-    type: 'volunteer', volunteer_type: primaryType,
+    type: 'volunteer', volunteer_type: primaryType, volunteer_types: types.join(','),
     newsletter: $('newsletter').checked,
     notify: getRadioValue('notifyReg') || 'weekly',
     token: FORM_TOKEN
@@ -1520,6 +1523,7 @@ function register() {
       state.name     = name;
       state.type     = 'volunteer';
       state.volType  = primaryType;
+      state.firstTask = res.first_task || null;
       state.notify   = getRadioValue('notifyReg') || 'weekly';
       store('ourdaisy_name', name);
       toast('登録しました。ようこそ、OurDAISYへ！', 'ok');
@@ -1551,6 +1555,7 @@ function loadHome() {
         '<button type="button" class="btn-primary" onclick="selectAction(\'complete\')">📤 完了を報告</button>' +
         '<button type="button" class="btn-primary gray-btn" onclick="openExtFromHome()">🗓 期限の相談</button></div>';
       box.classList.remove('hidden');
+      $('firstBook').classList.add('hidden');
     } else {
       box.classList.add('hidden');
     }
@@ -1562,7 +1567,45 @@ function loadHome() {
     renderFootprint(res.stats || {});
     renderTeam(res.team || null);
     renderVoice(res.voices || []);
+    if ((+(res.stats || {}).tasks || 0) === 0) showFirstBook();
   });
+}
+
+// ── はじめての方：最初の1冊 ───────────────────────────
+// やさしい日本語の確認 → 音声の確認 → そのほか の順に、長く待っている本を1冊すすめる（GAS の pickFirstTask_ と同じ順）
+var FIRST_ORDER = ['PROOFREADING', 'TTS', 'TRANSLATE', 'DAISY', 'DRAFT'];
+function pickFirst(tasks) {
+  var best = null, rank = function(t) { var r = FIRST_ORDER.indexOf(t.task_type); return r < 0 ? 99 : r; };
+  (tasks || []).forEach(function(t) { if (!best || rank(t) < rank(best)) best = t; });
+  return best;
+}
+function showFirstBook() {
+  var box = $('firstBook');
+  var render = function(t) {
+    if (!t || state.currentTask) { box.classList.add('hidden'); return; }
+    var meta = TASK_META[t.task_type] || { icon: '🔧', name: t.task_type, est: '', need: '' };
+    var lg = langOf(t.book_id);
+    var title = t.title_ja || t.title || '';
+    box.innerHTML =
+      '<div class="mytask-head"><span class="pill sun">🌱 あなたの最初の1冊</span></div>' +
+      '<div class="mytask-title">' + meta.icon + ' ' + esc(meta.name) + '</div>' +
+      '<div class="mytask-meta">📚 ' + esc(t.book_id) + (lg.name ? '（' + esc(lg.name) + '）' : '') + (title ? '　' + esc(title) : '') +
+      (meta.est ? '<br>⏱ 目安 ' + esc(meta.est) : '') + (meta.need ? '　🧰 ' + esc(meta.need) : '') + '</div>' +
+      '<p class="hint" style="margin-top:8px;">まずは1冊、いっしょにつくってみませんか。ほかの作業から選ぶこともできます。</p>' +
+      '<div class="btn-row" style="margin-top:10px;">' +
+      '<button type="button" class="btn-primary" data-id="' + esc(t.id) + '" onclick="reserveFirst(this.getAttribute(\'data-id\'))">📖 この本を予約する</button></div>';
+    box.classList.remove('hidden');
+  };
+  if (state.firstTask) { render(state.firstTask); return; }
+  gasCall({ action_type: 'get_available_tasks', member_id: state.memberId, token: FORM_TOKEN }, function(res) {
+    if (res.status === 'ok' && res.tasks && res.tasks.length) render(pickFirst(res.tasks));
+    else box.classList.add('hidden');
+  });
+}
+function reserveFirst(id) {
+  state.preselect = id;
+  $('firstBook').classList.add('hidden');
+  selectAction('reserve');
 }
 
 function renderFootprint(s) {
@@ -1697,6 +1740,14 @@ function loadAvailableTasks() {
       state.filterMine = false;
       renderFilters();
       renderTasks();
+      if (state.preselect) {   // 「最初の1冊」から来たときは、その本を選んだ状態にする
+        var pre = state.preselect; state.preselect = '';
+        if (findTask(pre)) {
+          pickTask(pre);
+          var card = document.querySelector('#taskList .task-card[data-id="' + pre + '"]');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
     } else if (res.status === 'ok') {
       $('taskList').innerHTML = '<div class="empty"><span class="big">🌙</span>いま予約できる作業はありません。<br>準備ができたら、メールでお知らせします。</div>';
     } else {
