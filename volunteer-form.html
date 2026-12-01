@@ -666,6 +666,13 @@ textarea { resize: vertical; min-height: 110px; }
             <div class="choice-sub">できあがったファイルをGoogleドライブに入れてから報告します。期限の相談もここからできます。</div>
           </div>
         </button>
+        <button type="button" class="choice-item" onclick="selectAction('polish', this)">
+          <div class="choice-icon">📚</div>
+          <div>
+            <div class="choice-title">公開された本を読んで、みがく</div>
+            <div class="choice-sub">図書館で本を読み・聴き、気づいたことを送ります。予約も完了報告も要りません。スマホでもできます。</div>
+          </div>
+        </button>
         <button type="button" class="choice-item" onclick="selectAction('help', this)">
           <div class="choice-icon">🤝</div>
           <div>
@@ -981,6 +988,25 @@ textarea { resize: vertical; min-height: 110px; }
 </div>
 
 <!-- ══ STEP 3D：お知らせの受け取り方 ══ -->
+<!-- ══ STEP 3E：読んで、みがく（2026-12-01） ══ -->
+<div class="section" id="sec3e">
+  <div class="card fade-in">
+    <div class="card-header">
+      <span class="step-no">STEP 3</span>
+      <h2>📚 公開された本を読んで、みがく</h2>
+    </div>
+    <div class="card-body">
+      <button class="btn-back" onclick="goBack('sec2')">← 作業選択に戻る</button>
+      <p class="hint" style="margin-bottom:10px;">図書館に並んだ本を、子どもになったつもりで読み・聴いてください。気づいたことが、本をもっとよくします。</p>
+      <div class="next-step-item"><span class="step-num">1</span><div><strong>下の本から1冊選び、「やさしい日本語で読む」などのボタンを押す</strong><br>図書館が開きます。はじめてのときは、ボランティア登録と同じメールアドレスでログインしてください（登録はすんでいます）。</div></div>
+      <div class="next-step-item"><span class="step-num">2</span><div><strong>読み上げを聴きながら、さいごまで読む</strong><br>読みまちがい・文字のまちがい・ハイライトのずれ・わかりにくいことば・絵と文のずれ などに気をつけます。</div></div>
+      <div class="next-step-item"><span class="step-num">3</span><div><strong>気づいたことを、読む画面の「かんそう」から送る</strong><br>本の番号は自動で入ります。どのページの、どのことばかを書いてください。気づいたことがなければ、「よかった」と送るだけでも大丈夫です。</div></div>
+      <p class="hint" style="margin:8px 0 14px;">気づいたことで本が直ったら、あなたの作業として記録されます。「名前を載せる」を選んでいる方は、図書館の本のページの「つくった人」にも名前が載ります。</p>
+      <div id="polishList"><div class="skeleton" style="height:70px;"></div></div>
+    </div>
+  </div>
+</div>
+
 <div class="section" id="sec3d">
   <div class="card fade-in">
     <div class="card-header">
@@ -1147,8 +1173,9 @@ var FAQ_APP_HTML =
   '(1) パソコンを再起動してから、もう一度アプリを起動する<br>' +
   '(2) Wordファイルが別のウィンドウで開いたままになっていないか確認する<br>' +
   '&nbsp;&nbsp;&nbsp;&nbsp;→ Wordをすべて閉じてから、もう一度実行する<br>' +
-  '(3) アプリは、種類が「Windows バッチ ファイル」の方をダブルクリックして開く<br>' +
-  '&nbsp;&nbsp;&nbsp;&nbsp;→ DAISYアプリだけが開かない場合は「Visual C++ 再頒布可能パッケージ（x64）」を入れる（制作マニュアル Ch.2-5）<br>' +
+  '(3) アプリは、ZIPを「すべて展開」したフォルダの中の「EFATranslator」「EFAOurDaisyBilingual」（青と黄色のヘビの絵）をダブルクリックして開く<br>' +
+  '&nbsp;&nbsp;&nbsp;&nbsp;→ 起動用のファイルの種類が「Windows バッチ ファイル」なら以前の版です。ダウンロードサイトから新しい版を入れ直してください（Python のインストールは要りません。制作マニュアル Ch.2-3）<br>' +
+  '&nbsp;&nbsp;&nbsp;&nbsp;→「このパソコンでは、アプリを使えないようです」と出たら、表示のいちばん下の行をこのフォームで知らせてください<br>' +
   '(4) 作業に合ったアプリを開いているか確認する（翻訳アプリ実行＝EFATranslator、EPUB作成＝EFAOurDaisyBilingual）<br>' +
   '※ ファイルの名前は変えないでください（原書の題名のままで問題ありません）';
 var FAQ_OP_HTML =
@@ -1681,6 +1708,7 @@ function selectAction(action, el) {
     if (action === 'reserve') { showSection('sec3a'); loadAvailableTasks(); }
     else if (action === 'complete') { showSection('sec3b'); loadMyTask(); }
     else if (action === 'help') { showSection('sec3c'); prefillBookId(); }
+    else if (action === 'polish') { showSection('sec3e'); loadPolishBooks(); }
     else if (action === 'notify') {
       setRadioValue('notifyPref', state.notify || 'weekly');
       setCreditBlock('creditPref', state.creditConsent || '', state.creditFamily, state.creditGiven);
@@ -1688,6 +1716,32 @@ function selectAction(action, el) {
     }
   }, el ? 180 : 0);
 }
+// ── 読んで、みがく：読む本の一覧（2026-12-01） ──────────────────
+function loadPolishBooks() {
+  var box = $('polishList');
+  box.innerHTML = '<div class="skeleton" style="height:70px;"></div><div class="skeleton" style="height:70px;"></div>';
+  gasCall({ action_type: 'get_polish_books', member_id: state.memberId, token: FORM_TOKEN }, function(res) {
+    if (res.status !== 'ok' || !res.books) {
+      box.innerHTML = '<div class="empty"><span class="big">📡</span>本の一覧を読み込めませんでした。<br>' + esc(res.message || '') +
+        '<br><button type="button" class="btn-ghost" style="margin-top:10px;" onclick="loadPolishBooks()">もう一度読み込む</button></div>';
+      return;
+    }
+    if (!res.books.length) { box.innerHTML = '<div class="empty"><span class="big">🌙</span>いま読んでほしい本はありません。</div>'; return; }
+    var VER = { MT: '母語だけ', EJ: '母語＋やさしい日本語', SJ: '母語＋標準日本語', HL: 'ひらがな' };
+    box.innerHTML = res.books.map(function(b) {
+      return '<div class="mytask" style="margin-bottom:10px;">' +
+        '<div class="mytask-head">' + (b.lang_ja ? '<span class="pill">🌏 ' + esc(b.lang_ja) + '</span>' : '') +
+        (b.ai_only ? '<span class="pill sun">⭐ まだ人が読んでいない本</span>' : '') +
+        (b.done_by_me ? '<span class="pill gray">✓ あなたの気づきで直った本</span>' : '') + '</div>' +
+        '<div class="mytask-title">' + esc(b.title) + '<small style="display:block;font-weight:400;color:#6B7785;">' + esc(b.book_id) + '　' + esc(b.library_id) + '</small></div>' +
+        '<div class="btn-row" style="margin-top:8px;flex-wrap:wrap;">' +
+        (b.versions || []).filter(function(v) { return VER[v.code]; }).map(function(v) {
+          return '<a class="btn-primary' + (v.code === 'EJ' ? '' : ' gray-btn') + '" style="text-decoration:none;text-align:center;" href="' + esc(v.url) + '" target="_blank" rel="noopener">📖 ' + esc(VER[v.code]) + 'で読む</a>';
+        }).join('') + '</div></div>';
+    }).join('');
+  });
+}
+
 function prefillBookId() {
   var t = state.currentTask;
   if (t && t.book_id) {
