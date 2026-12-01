@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OurDAISY ひとこと聞かせてください</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<!--
+  OurDAISY ボランティア「ひとこと聞かせてください」v1.0（2026-12-01）
+  ・様子うかがいメール（作業管理GAS v57 volunteer_voice.gs）のリンクから開く（?m=担当者ID&k=鍵）
+  ・当てはまるものを選ぶ／ひとこと書く／名前を出さずに送る／返事を希望する
+  ・送った内容は作業管理GASの「問い合わせ管理」に「参加の声」として記録される
+-->
+<style>
+:root {
+  --blue:#005EAD; --blue-d:#003A70; --blue-l:#E8F1FB; --green:#2A9D5C; --green-l:#E8F7EF;
+  --red:#C0392B; --red-l:#FDECEA; --sun:#F39800; --gray:#5F6B7A; --line:#D1E3F8; --text:#1A2A3A; --white:#FFFFFF;
+  --shadow:0 4px 28px rgba(0,94,173,0.12);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Meiryo',sans-serif;
+  background:linear-gradient(160deg,#EEF5FF 0%,#F7F9FC 55%,#FFF7EC 100%);
+  min-height:100vh; color:var(--text); padding:0 16px 60px; line-height:1.75;
+}
+a { color:var(--blue); }
+.wrap { max-width:640px; margin:0 auto; }
+header { padding:28px 0 16px; }
+header .brand { font-size:.85rem; color:var(--gray); letter-spacing:.04em; }
+header h1 { font-size:1.5rem; color:var(--blue-d); margin-top:4px; }
+.card { background:var(--white); border-radius:16px; box-shadow:var(--shadow); padding:22px 20px; margin-bottom:16px; }
+.lead p + p { margin-top:8px; }
+.lead .small { font-size:.9rem; color:var(--gray); }
+h2 { font-size:1.05rem; color:var(--blue-d); margin-bottom:10px; }
+.opts { display:grid; gap:8px; }
+.opt { display:flex; gap:10px; align-items:flex-start; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; cursor:pointer; background:#FBFDFF; }
+.opt input { margin-top:6px; width:18px; height:18px; accent-color:var(--blue); flex:none; }
+.opt:has(input:checked) { border-color:var(--blue); background:var(--blue-l); }
+textarea { width:100%; min-height:120px; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; font:inherit; resize:vertical; }
+textarea:focus { outline:2px solid var(--blue); border-color:var(--blue); }
+.hint { font-size:.88rem; color:var(--gray); margin-top:6px; }
+.checks { display:grid; gap:10px; margin-top:4px; }
+.checks label { display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
+.checks input { margin-top:6px; width:18px; height:18px; accent-color:var(--blue); flex:none; }
+.checks label.disabled { color:#A0A8B4; cursor:default; }
+button.send { width:100%; border:0; border-radius:999px; background:var(--blue); color:#fff; font:inherit; font-weight:700; font-size:1.05rem; padding:14px; cursor:pointer; }
+button.send:disabled { background:#9DB7D3; cursor:default; }
+.msg { border-radius:12px; padding:12px 14px; margin-top:12px; display:none; }
+.msg.err { display:block; background:var(--red-l); color:var(--red); }
+.done { text-align:center; }
+.done .big { font-size:2.2rem; }
+.done h2 { margin:6px 0 10px; font-size:1.2rem; }
+.done .links { display:grid; gap:10px; margin-top:16px; text-align:left; }
+.done .links a { display:block; border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; text-decoration:none; background:#FBFDFF; }
+.done .links a b { display:block; color:var(--blue-d); }
+.done .links a span { font-size:.9rem; color:var(--gray); }
+footer { text-align:center; font-size:.85rem; color:var(--gray); margin-top:22px; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">エファジャパン OurDAISY事務局</div>
+    <h1>ひとこと聞かせてください</h1>
+  </header>
+
+  <div id="bad" class="card" hidden>
+    <p>このページは、OurDAISY 事務局からのメールにあるリンクから開いてください。</p>
+    <p class="hint">リンクが途中で切れていると、開けないことがあります。メールのリンクを、もう一度押してみてください。</p>
+  </div>
+
+  <form id="f" hidden>
+    <div class="card lead">
+      <p>OurDAISY のボランティアにご登録いただき、ありがとうございます。</p>
+      <p>始めにくかったこと・続けにくかったこと・難しそうだと感じたこと・ためらっていることを、遠慮なく教えてください。</p>
+      <p class="small">1分ほどで終わります。当てはまるものを選ぶだけでも大丈夫です。いただいた声は、仕組みとマニュアルの改善に使います。</p>
+    </div>
+
+    <div class="card">
+      <h2>当てはまるものを選んでください（いくつでも）</h2>
+      <div class="opts" id="opts"></div>
+    </div>
+
+    <div class="card">
+      <h2>よければ、ひとこと（なくても送れます）</h2>
+      <textarea id="text" maxlength="3000" placeholder="例：アプリを入れるところで止まってしまいました／平日の夜なら少しできそうです"></textarea>
+      <div class="checks" style="margin-top:14px">
+        <label><input type="checkbox" id="anon"> 名前を出さずに送る</label>
+        <label id="replyLabel"><input type="checkbox" id="reply"> 事務局からの返事がほしい（ひとこと欄に書いた内容にお返事します）</label>
+      </div>
+    </div>
+
+    <button type="submit" class="send" id="send">送る</button>
+    <div class="msg" id="msg"></div>
+  </form>
+
+  <div id="done" class="card done" hidden>
+    <div class="big">🌱</div>
+    <h2>ありがとうございました</h2>
+    <p id="doneMsg"></p>
+    <div class="links">
+      <a href="https://efajapan.github.io/ourdaisy-studio/volunteer-form.html"><b>ボランティアフォームを開く</b><span>「あなたの最初の1冊」や、いま予約できる作業が見られます</span></a>
+      <a href="https://ourdaisy.efa-japan.org/"><b>図書館をのぞいてみる</b><span>みんなでつくった本が並んでいます（ご登録のメールアドレスでログイン）</span></a>
+    </div>
+  </div>
+
+  <footer>認定NPO法人 エファジャパン　OurDAISY事務局</footer>
+</div>
+
+<script>
+var GAS_URL    = 'https://script.google.com/macros/s/AKfycbyAKQeY8CP3MZN6MJllvSYUjO3FbwCrRLtQJBmhUFFM0UlLfKjhNXKc8zjn8Owdvra6/exec';
+var FORM_TOKEN = 'efa2026daisy';
+// 作業管理GAS（volunteer_voice.gs の VV_REASONS）と同じ記号
+var REASONS = [
+  ['time',   '時間がとれない'],
+  ['start',  '何から始めればよいか分からなかった'],
+  ['app',    'アプリ（Python など）の準備が難しそうだった'],
+  ['pc',     'Windows のパソコンがない／会社のパソコンしかない'],
+  ['manual', '説明やマニュアルが分かりにくい'],
+  ['skill',  '自分にできるか不安だった'],
+  ['task',   'やりたい作業が見つからなかった'],
+  ['mail',   'メールが多い／届いていなかった'],
+  ['other',  'そのほか']
+];
+var q = new URLSearchParams(location.search);
+var memberId = (q.get('m') || '').trim(), key = (q.get('k') || '').trim();
+var $ = function(id) { return document.getElementById(id); };
+
+if (!/^V\d{3,}$/i.test(memberId) || !/^[0-9a-f]{12}$/i.test(key)) {
+  $('bad').hidden = false;
+} else {
+  $('f').hidden = false;
+  $('opts').innerHTML = REASONS.map(function(r) {
+    return '<label class="opt"><input type="checkbox" name="r" value="' + r[0] + '"><span>' + r[1] + '</span></label>';
+  }).join('');
+}
+
+$('anon').addEventListener('change', function() {
+  var off = this.checked;
+  $('reply').disabled = off;
+  if (off) $('reply').checked = false;
+  $('replyLabel').className = off ? 'disabled' : '';
+});
+
+$('f').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var reasons = Array.prototype.map.call(document.querySelectorAll('input[name=r]:checked'), function(x) { return x.value; });
+  var text = $('text').value.trim();
+  $('msg').className = 'msg'; $('msg').textContent = '';
+  if (!reasons.length && !text) { showErr('当てはまるものを選ぶか、ひとこと書いてから送ってください。'); return; }
+  if ($('reply').checked && !text) { showErr('返事をご希望のときは、ひとこと欄にご質問やご相談を書いてください。'); return; }
+  $('send').disabled = true; $('send').textContent = '送っています…';
+  var data = { action_type: 'volunteer_voice', token: FORM_TOKEN, member_id: memberId, key: key,
+               reasons: reasons, text: text, anonymous: $('anon').checked ? '1' : '', reply: $('reply').checked ? '1' : '' };
+  send(data, false);
+});
+
+function send(data, retried) {
+  fetch(GAS_URL + '?data=' + encodeURIComponent(JSON.stringify(data)))
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      if (res && res.status === 'ok') {
+        $('f').hidden = true; $('done').hidden = false;
+        $('doneMsg').textContent = res.message || '受け取りました。';
+        window.scrollTo(0, 0);
+      } else {
+        showErr((res && res.message) || 'うまく送れませんでした。しばらくしてから、もう一度お試しください。');
+      }
+    })
+    .catch(function() {
+      if (!retried) { setTimeout(function() { send(data, true); }, 1200); return; }
+      showErr('インターネットに接続できませんでした。接続を確かめて、もう一度お試しください。');
+    });
+}
+function showErr(t) {
+  $('msg').className = 'msg err'; $('msg').textContent = t;
+  $('send').disabled = false; $('send').textContent = '送る';
+}
+</script>
+</body>
+</html>
