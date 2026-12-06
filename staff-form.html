@@ -212,6 +212,10 @@ tr:hover td { background: var(--blue-l); }
 table.dtab { font-size:0.8rem; }
 table.dtab th { position:sticky; top:0; cursor:pointer; user-select:none; padding:8px 10px; z-index:1; }
 table.dtab td { padding:7px 10px; vertical-align:middle; }
+table.dtab th.sortable { white-space:nowrap; }
+table.dtab th.sortable .arr { margin-left:3px; font-size:0.68rem; opacity:0.45; }
+table.dtab th.sortable.on .arr { opacity:1; }
+table.dtab th.sortable:hover { text-decoration:underline; }
 table.dtab tr.row { cursor:pointer; }
 table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 .dtab-wrap { max-height: 70vh; overflow:auto; border:1px solid #E5EFF8; border-radius:8px; }
@@ -381,22 +385,15 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
   </div>
 </div>
 
-<!-- ══ タブ3：メンバー管理 ══ -->
-<div class="tab-content" id="tab-members">
+<!-- ══ タブ3：ボランティア・現地スタッフ（2026-12-07 ダッシュボード） ══ -->
+<div class="tab-content wide" id="tab-members">
   <div class="card">
     <div class="card-header">
       <h2>👥 ボランティア・現地スタッフの一覧</h2>
+      <span class="sub" id="vm-gen" style="margin-left:12px;"></span>
       <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadMembers()">🔄 更新</button>
     </div>
     <div class="card-body">
-      <div class="search-bar">
-        <input type="text" id="member-search" placeholder="名前・メール・IDで検索..." oninput="filterMembers()">
-        <select id="member-type-filter" onchange="filterMembers()" style="min-width:130px;">
-          <option value="">すべてのタイプ</option>
-          <option value="volunteer">ボランティア</option>
-          <option value="local_staff">現地スタッフ</option>
-        </select>
-      </div>
       <div id="members-container">
         <div class="spinner-wrap">👥 データを読み込み中...</div>
       </div>
@@ -845,60 +842,187 @@ function loadMembers() {
     membersLoaded = true;
     if (res.status === 'ok' && res.members) {
       allMembers = res.members;
-      renderMembers(allMembers);
+      vmInfo = { since: res.login_since || '', idle: res.idle_days || 21, stepin: res.stepin_days || 14, full: !!res.version };
+      document.getElementById('vm-gen').textContent = res.generated ? '（' + res.generated + ' 時点）' : '';
+      renderMembers();
     } else {
       document.getElementById('members-container').innerHTML =
-        '<div class="alert alert-error">データの取得に失敗しました: ' + (res.message || '') + '</div>';
+        '<div class="alert alert-error">データの取得に失敗しました: ' + esc(res.message || '') + '</div>';
     }
   });
 }
 
-function renderMembers(members) {
-  if (members.length === 0) {
-    document.getElementById('members-container').innerHTML =
-      '<div class="alert alert-info">👤 メンバーが登録されていません。</div>';
-    return;
-  }
-  var html =
-    '<div class="table-wrap"><table>' +
-    '<thead><tr>' +
-    '<th>ID</th><th>名前</th><th>メール</th>' +
-    '<th>タイプ</th><th>ボランティア種別</th><th>言語</th><th>登録日</th>' +
-    '</tr></thead><tbody>';
-  members.forEach(function(m) {
-    var badgeCls = m.type === 'local_staff' ? 'badge-staff' :
-      m.volunteer_type === 'A' ? 'badge-a' :
-      m.volunteer_type === 'B' ? 'badge-b' :
-      m.volunteer_type === 'C' ? 'badge-c' :
-      m.volunteer_type === 'L' ? 'badge-l' : '';
-    var typeLabel = m.type === 'local_staff' ? '現地スタッフ' : 'ボランティア';
-    var vtLabel   = m.volunteer_type ?
-      ({ A:'タイプA（フルコース）', B:'タイプB（日本語校正）', C:'タイプC（音声確認）', L:'タイプL（現地確認）' }[m.volunteer_type] || m.volunteer_type)
-      : '—';
-    html += '<tr>' +
-      '<td><code style="font-size:0.78rem;">' + esc(m.id) + '</code></td>' +
-      '<td>' + esc(m.name) + '</td>' +
-      '<td style="font-size:0.78rem;">' + esc(m.email) + '</td>' +
-      '<td><span class="badge ' + badgeCls + '">' + typeLabel + '</span></td>' +
-      '<td style="font-size:0.78rem;">' + vtLabel + '</td>' +
-      '<td>' + esc(m.language || '—') + '</td>' +
-      '<td style="font-size:0.78rem;">' + esc(m.join_date || '—') + '</td>' +
-      '</tr>';
+// ── 見出しを押して並べ替え（ボランティア・図書館の会員で共通。2026-12-07） ──
+// cols：[{k:キー, l:見出し, v:値を取り出す関数, d:最初に押したときの向き（-1＝大きい・新しい順）}]
+function sortTh(st, col, fn) {
+  var on = st.sort === col.k;
+  return '<th class="sortable' + (on ? ' on' : '') + '" onclick="' + fn + '(\'' + col.k + '\')" title="押すと並べ替えます">' + col.l +
+    '<span class="arr">' + (on ? (st.dir < 0 ? '▼' : '▲') : '↕') + '</span></th>';
+}
+function sortToggle(st, cols, key) {
+  var col = cols.filter(function (c) { return c.k === key; })[0];
+  if (!col) return;
+  if (st.sort === key) st.dir = -st.dir; else { st.sort = key; st.dir = col.d || 1; }
+}
+function sortList(list, cols, st) {
+  var col = cols.filter(function (c) { return c.k === st.sort; })[0] || cols[0];
+  return list.slice().sort(function (a, b) {
+    var x = col.v(a), y = col.v(b);
+    var ex = (x === null || x === undefined || x === ''), ey = (y === null || y === undefined || y === '');
+    if (ex || ey) return ex === ey ? 0 : (ex ? 1 : -1);        // 空の値は、どちらの向きでも下に
+    var r = (typeof x === 'number' && typeof y === 'number') ? x - y : String(x).localeCompare(String(y), 'ja');
+    return r * st.dir;
   });
-  html += '</tbody></table></div>';
-  html += '<p style="font-size:0.75rem;color:var(--gray);margin-top:10px;">合計 ' + members.length + ' 名</p>';
-  document.getElementById('members-container').innerHTML = html;
 }
 
-function filterMembers() {
-  var q    = document.getElementById('member-search').value.toLowerCase();
-  var type = document.getElementById('member-type-filter').value;
-  var filtered = allMembers.filter(function(m) {
-    var matchQ    = !q || m.name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q) || m.id.toLowerCase().includes(q);
-    var matchType = !type || m.type === type;
-    return matchQ && matchType;
+// ── タブ3：ボランティア・現地スタッフ ──
+var vmInfo = { since: '', idle: 21, stepin: 14, full: false };
+var vmState = { q: '', st: '', kind: '', sort: 'state', dir: 1 };
+var VM_ST = {   // 並びは「対応が要る順」
+  overdue:    { l: '期限切れの作業あり', c: 't-red', o: 1 },
+  idle:       { l: 'しばらく動いていない', c: 't-org', o: 2 },
+  notstarted: { l: 'まだ始めていない', c: 't-yel', o: 3 },
+  busy:       { l: '作業中', c: 't-blu', o: 4 },
+  new:        { l: '登録したばかり', c: 't-grn', o: 5 },
+  active:     { l: '動いている', c: 't-grn', o: 6 },
+  paused:     { l: 'お休み', c: 't-gry', o: 7 },
+  inactive:   { l: '停止', c: 't-gry', o: 8 },
+  ai:         { l: 'AI担当', c: 't-gry', o: 9 }
+};
+var VM_VT = { A: 'A フルコース', B: 'B 日本語校正', C: 'C 音声確認', L: 'L 現地確認' };
+function vmTypes(m) { return String(m.vtypes || m.volunteer_type || '').split(/\s*,\s*/).filter(String); }
+function vmKind(m) { return m.kind === 'local_staff' || m.type === 'local_staff' ? 'local_staff' : (m.kind === 'ai' ? 'ai' : 'volunteer'); }
+function vmStateOf(m) { return m.state || ''; }
+function vmShown(m) { var s = vmStateOf(m); return s !== 'ai' && s !== 'inactive'; }   // 数・既定の一覧には入れない
+function vmAgo(d) { return d === null || d === undefined ? '' : (d === 0 ? '今日' : (d < 0 ? 'あと' + (-d) + '日' : d + '日前')); }
+var VM_COLS = [
+  { k: 'name',   l: '名前・メール',     v: function (m) { return m.name || m.email; } },
+  { k: 'kind',   l: '種類・タイプ',     v: function (m) { return (vmKind(m) === 'local_staff' ? '1' : '0') + vmTypes(m).join(''); } },
+  { k: 'lang',   l: '言語',             v: function (m) { return m.language; } },
+  { k: 'joined', l: '登録日',           v: function (m) { return m.join_date; }, d: -1 },
+  { k: 'login',  l: '最終ログイン',     v: function (m) { return m.last_login; }, d: -1 },
+  { k: 'done',   l: '完了した作業',     v: function (m) { return Number(m.completed || 0); }, d: -1 },
+  { k: 'last',   l: '最後に完了した日', v: function (m) { return m.last_done; }, d: -1 },
+  { k: 'busy',   l: '担当中（期限）',   v: function (m) { return m.busy ? (m.next_deadline === null || m.next_deadline === undefined ? 9999 : m.next_deadline) : null; } },
+  { k: 'state',  l: '状態',             v: function (m) { return (VM_ST[vmStateOf(m)] || { o: 99 }).o; } },
+  { k: 'notify', l: 'お知らせ',         v: function (m) { return { instant: 'すぐ', weekly: '週1回', pause: 'お休み' }[m.notify] || ''; } }
+];
+function vmSortBy(k) { sortToggle(vmState, VM_COLS, k); vmRenderTable(); }
+
+function renderMembers() {
+  var box = document.getElementById('members-container');
+  if (!allMembers.length) { box.innerHTML = '<div class="alert alert-info">👤 メンバーが登録されていません。</div>'; return; }
+  if (!vmInfo.full) {
+    box.innerHTML = '<div class="alert alert-warn">作業管理の GAS が古い版です（作業の数・最終ログインが出ません）。GAS を v60 にすると表示されます。</div>';
+  }
+  var now = new Date(), ym = now.getFullYear() + '/' + ('0' + (now.getMonth() + 1)).slice(-2);
+  var ms = allMembers.filter(vmShown);
+  var k = { all: ms.length, busy: 0, active: 0, idle: 0, notstarted: 0, paused: 0, overdue: 0, login30: 0, newm: 0, done30: 0 }, kinds = {};
+  ms.forEach(function (m) {
+    var s = vmStateOf(m);
+    if (s === 'busy' || s === 'overdue') k.busy++;
+    if (s === 'overdue') k.overdue++;
+    if (s === 'active' || s === 'new') k.active++;
+    if (s === 'idle') k.idle++;
+    if (s === 'notstarted') k.notstarted++;
+    if (s === 'paused') k.paused++;
+    if (m.login_days !== null && m.login_days !== undefined && m.login_days <= 30) k.login30++;
+    if (String(m.join_date || '').indexOf(ym) === 0) k.newm++;
+    k.done30 += Number(m.recent28 || 0);
+    if (vmKind(m) === 'local_staff') kinds['現地スタッフ'] = (kinds['現地スタッフ'] || 0) + 1;
+    else vmTypes(m).forEach(function (t) { var l = 'タイプ' + (VM_VT[t] || t); kinds[l] = (kinds[l] || 0) + 1; });
   });
-  renderMembers(filtered);
+  var aiN = allMembers.filter(function (m) { return vmStateOf(m) === 'ai'; }).length;
+  var offN = allMembers.filter(function (m) { return vmStateOf(m) === 'inactive'; }).length;
+  if (aiN) kinds['AI担当'] = aiN;
+  if (offN) kinds['停止中'] = offN;
+  var kp = function (key, num, label, cls) {
+    return '<button class="kpi ' + (cls || '') + (vmState.st === key ? ' on' : '') + '" onclick="vmSetSt(\'' + key + '\')"><div class="n">' + num + '</div><div class="l">' + label + '</div></button>';
+  };
+  var html = (vmInfo.full ? '' : box.innerHTML) + '<div class="kpis">' +
+    kp('', k.all, '登録している人') +
+    kp('busy', k.busy, '作業中' + (k.overdue ? '（うち期限切れ ' + k.overdue + '）' : ''), k.overdue ? 'alert-k' : '') +
+    kp('active', k.active, '動いている', 'ok-k') +
+    kp('idle', k.idle, vmInfo.idle + '日以上動いていない', k.idle ? 'alert-k' : '') +
+    kp('notstarted', k.notstarted, 'まだ始めていない', k.notstarted ? 'alert-k' : '') +
+    kp('paused', k.paused, 'お休み') +
+    kp('login30', k.login30, '30日以内にログイン') +
+    '<div class="kpi" style="cursor:default"><div class="n">' + k.newm + '</div><div class="l">今月の新しい登録</div></div>' +
+    '<div class="kpi" style="cursor:default"><div class="n">' + k.done30 + '</div><div class="l">この4週間に完了した作業</div></div></div>';
+  html += '<div class="chips">' + Object.keys(kinds).map(function (a) {
+    return '<button class="' + (vmState.kind === a ? 'on' : '') + '" onclick="vmSetKind(\'' + esc(a).replace(/'/g, '&#39;') + '\')">' + esc(a) + ' ' + kinds[a] + '</button>';
+  }).join('') + '</div>';
+  html += '<div class="dfilters"><input type="text" placeholder="名前・メール・ID・言語で検索…" value="' + esc(vmState.q) + '" oninput="vmState.q=this.value;vmRenderTable()">' +
+    '<select onchange="vmState.st=this.value;renderMembers()"><option value="">すべての状態</option>' +
+      Object.keys(VM_ST).concat(['login30']).map(function (u) {
+        return '<option value="' + u + '"' + (vmState.st === u ? ' selected' : '') + '>' + (u === 'login30' ? '30日以内にログイン' : VM_ST[u].l) + '</option>'; }).join('') + '</select>' +
+    '<button class="btn btn-outline" style="padding:4px 10px;font-size:0.74rem;" onclick="vmState={q:\'\',st:\'\',kind:\'\',sort:\'state\',dir:1};renderMembers()">条件をもどす</button></div>' +
+    '<p class="dcount" id="vm-count"></p><div class="dtab-wrap" id="vm-table"></div>' +
+    '<p class="note-s">見出しを押すと並べ替えます（もう一度押すと逆の順）。「状態」は対応が要る順に並びます。' +
+    '「最終ログイン」は、ボランティアフォーム・現地スタッフフォームでメールを確かめて入った日時です' +
+    (vmInfo.since ? '（' + esc(vmInfo.since) + ' から記録。それより前は「記録なし」）' : '（GAS v60 を入れたときから記録します）') + '。' +
+    '「しばらく動いていない」は、最後の完了・登録・お知らせの受け取り方の変更から ' + vmInfo.idle + ' 日以上たった人（様子うかがいのメールの目安と同じ）。' +
+    '「まだ始めていない」は、登録から ' + vmInfo.stepin + ' 日以上たって、まだ作業を1つも完了していない人。AI担当と停止中の人は、数と一覧に入れていません（上の札で見られます）。個人の情報なので、画面を人に見せないでください。</p>';
+  box.innerHTML = html;
+  vmRenderTable();
+}
+function vmSetSt(u) { vmState.st = (vmState.st === u ? '' : u); renderMembers(); }
+function vmSetKind(a) { vmState.kind = (vmState.kind === a ? '' : a); renderMembers(); }
+
+function vmRenderTable() {
+  var q = vmState.q.toLowerCase();
+  var list = allMembers.filter(function (m) {
+    var s = vmStateOf(m);
+    if (vmState.kind === 'AI担当') { if (s !== 'ai') return false; }
+    else if (vmState.kind === '停止中') { if (s !== 'inactive') return false; }
+    else {
+      if (!vmShown(m) && vmState.st !== s) return false;
+      if (vmState.kind === '現地スタッフ' && vmKind(m) !== 'local_staff') return false;
+      if (/^タイプ/.test(vmState.kind)) {
+        var t = vmState.kind.replace(/^タイプ/, '').charAt(0);
+        if (vmKind(m) === 'local_staff' || vmTypes(m).indexOf(t) < 0) return false;
+      }
+    }
+    if (vmState.st === 'login30') { if (m.login_days === null || m.login_days === undefined || m.login_days > 30) return false; }
+    else if (vmState.st === 'busy') { if (s !== 'busy' && s !== 'overdue') return false; }
+    else if (vmState.st === 'active') { if (s !== 'active' && s !== 'new') return false; }
+    else if (vmState.st && s !== vmState.st) return false;
+    if (q && (m.name + ' ' + m.email + ' ' + m.id + ' ' + m.language).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  list = sortList(list, VM_COLS, vmState);
+  document.getElementById('vm-count').textContent = list.length + ' 人' + (vmState.kind ? '（' + vmState.kind + '）' : '') +
+    (vmState.st ? '（' + (vmState.st === 'login30' ? '30日以内にログイン' : (VM_ST[vmState.st] || {}).l) + '）' : '');
+  if (!list.length) { document.getElementById('vm-table').innerHTML = '<div class="alert alert-info" style="margin:10px">該当する人はいません。</div>'; return; }
+  var max = Math.max.apply(null, list.map(function (m) { return Number(m.completed || 0); }).concat([1]));
+  var h = '<table class="dtab"><thead><tr>' + VM_COLS.map(function (c) { return sortTh(vmState, c, 'vmSortBy'); }).join('') + '</tr></thead><tbody>';
+  list.forEach(function (m) {
+    var s = vmStateOf(m), st = VM_ST[s] || { l: '—', c: 't-gry' };
+    var kindTag = vmKind(m) === 'local_staff' ? '<span class="tag t-org">現地スタッフ</span>' :
+      (vmKind(m) === 'ai' ? '<span class="tag t-gry">AI</span>' : '<span class="tag t-blu">ボランティア</span>');
+    var types = vmTypes(m).map(function (t) { return '<span class="sub">' + esc(VM_VT[t] || t) + '</span>'; }).join('<br>');
+    var login = m.last_login ? esc(m.last_login.slice(0, 10)) + '<br><span class="sub">' + vmAgo(m.login_days) + '</span>'
+                             : '<span class="sub">' + (vmInfo.full ? '記録なし' : '—') + '</span>';
+    var last = m.last_done ? esc(m.last_done) + '<br><span class="sub">' + vmAgo(m.done_days) + '</span>' : '<span class="tag t-gry">まだ</span>';
+    var busy = m.busy ? '<b>' + m.busy + '件</b>' +
+      (m.next_deadline !== null && m.next_deadline !== undefined ? '<br><span class="tag ' + (m.next_deadline < 0 ? 't-red' : (m.next_deadline <= 2 ? 't-org' : 't-gry')) + '">' +
+        (m.next_deadline < 0 ? (-m.next_deadline) + '日過ぎ' : (m.next_deadline === 0 ? '今日まで' : 'あと' + m.next_deadline + '日')) + '</span>' : '') +
+      (m.busy_items && m.busy_items.length ? '<br><span class="sub">' + m.busy_items.map(esc).join('<br>') + '</span>' : '')
+      : '<span class="sub">—</span>';
+    h += '<tr><td><b>' + esc(m.name || '—') + '</b> <code style="font-size:0.7rem">' + esc(m.id) + '</code><br><span class="sub">' + esc(m.email) + '</span></td>' +
+      '<td>' + kindTag + (types ? '<br>' + types : '') + '</td>' +
+      '<td>' + esc(m.language || '—') + '</td>' +
+      '<td>' + esc(m.join_date || '—') + '</td>' +
+      '<td' + (m.login_days > 30 ? ' style="color:var(--gray)"' : '') + '>' + login + '</td>' +
+      '<td><span class="mbar" style="width:' + Math.round(Number(m.completed || 0) / max * 60) + 'px"></span> ' + Number(m.completed || 0) + '件' +
+        (m.recent28 ? '<br><span class="sub">この4週間 ' + m.recent28 + '件</span>' : '') + '</td>' +
+      '<td>' + last + '</td>' +
+      '<td>' + busy + '</td>' +
+      '<td><span class="tag ' + st.c + '">' + st.l + '</span>' + (m.checkin_sent ? '<br><span class="sub">様子うかがい ' + esc(m.checkin_sent) + '</span>' : '') + '</td>' +
+      '<td>' + ({ instant: 'すぐ', weekly: '週1回', pause: 'お休み' }[m.notify] || '—') + '</td></tr>';
+  });
+  h += '</tbody></table>';
+  document.getElementById('vm-table').innerHTML = h;
 }
 
 // ════════════════════════════════════════════════════════
@@ -906,7 +1030,20 @@ function filterMembers() {
 // ════════════════════════════════════════════════════════
 var allLib = [];
 var lmLoaded = false;
-var lmState = { q: '', attr: '', use: '', sort: 'last' };
+var lmState = { q: '', attr: '', use: '', sort: 'last', dir: -1 };
+var LM_COLS = [   // 2026-12-07：見出しを押して並べ替え
+  { k: 'name',      l: '名前・メール',     v: function (m) { return ((m.family || '') + (m.first || '')) || m.email; } },
+  { k: 'attr',      l: 'あなたについて',   v: function (m) { return lmAttrs(m).join('、'); } },
+  { k: 'countries', l: 'つながりのある国', v: function (m) { return m.countries; } },
+  { k: 'pref',      l: '住んでいる県',     v: function (m) { return m.pref; } },
+  { k: 'joined',    l: '登録日',           v: function (m) { return m.joined; }, d: -1 },
+  { k: 'books',     l: '開いた本',         v: function (m) { return Number(m.books || 0) * 10000 + Number(m.opens || 0); }, d: -1 },
+  { k: 'finished',  l: '読み終えた',       v: function (m) { return Number(m.finished || 0); }, d: -1 },
+  { k: 'last',      l: '最後に使った日',   v: function (m) { return m.last_use; }, d: -1 },
+  { k: 'device',    l: '機種',             v: function (m) { return m.device; } },
+  { k: 'news',      l: 'メルマガ',         v: function (m) { return m.news; } }
+];
+function lmSortBy(k) { sortToggle(lmState, LM_COLS, k); lmRenderTable(); }
 
 function loadLibMembers() {
   lmLoaded = false;
@@ -963,12 +1100,9 @@ function renderLibMembers() {
   html += '<div class="dfilters"><input type="text" placeholder="名前・メール・国・県で検索…" value="' + esc(lmState.q) + '" oninput="lmState.q=this.value;lmRenderTable()">' +
     '<select onchange="lmState.use=this.value;renderLibMembers()"><option value="">すべての利用状況</option>' +
       Object.keys(LM_USE).map(function (u) { return '<option value="' + u + '"' + (lmState.use === u ? ' selected' : '') + '>' + LM_USE[u] + '</option>'; }).join('') + '</select>' +
-    '<select onchange="lmState.sort=this.value;lmRenderTable()">' +
-      [['last','最後に使った日の新しい順'],['joined','登録日の新しい順'],['books','開いた本の多い順'],['name','名前の順']].map(function (o) {
-        return '<option value="' + o[0] + '"' + (lmState.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
-    '<button class="btn btn-outline" style="padding:4px 10px;font-size:0.74rem;" onclick="lmState={q:\'\',attr:\'\',use:\'\',sort:\'last\'};renderLibMembers()">条件をもどす</button></div>' +
+    '<button class="btn btn-outline" style="padding:4px 10px;font-size:0.74rem;" onclick="lmState={q:\'\',attr:\'\',use:\'\',sort:\'last\',dir:-1};renderLibMembers()">条件をもどす</button></div>' +
     '<p class="dcount" id="lm-count"></p><div class="dtab-wrap" id="lm-table"></div>' +
-    '<p class="note-s">「最後に使った日」は、最後に図書館で本を開いた・読んだ・ダウンロードした日です（ログインは90日有効の通行証のため、ログインした日そのものは記録していません）。' +
+    '<p class="note-s">見出しを押すと並べ替えます（もう一度押すと逆の順）。「最後に使った日」は、最後に図書館で本を開いた・読んだ・ダウンロードした日です（ログインは90日有効の通行証のため、ログインした日そのものは記録していません）。' +
     '読書の記録は会員番号で残しており、名前・メールは記録していません。この一覧は図書館のスプレッドシートの「会員の利用（管理用）」を毎時つくり直したものです。個人の情報なので、画面を人に見せないでください。</p>';
   document.getElementById('lm-container').innerHTML = html;
   lmRenderTable();
@@ -983,18 +1117,11 @@ function lmRenderTable() {
     return true;
   });
   var num = function (x) { return Number(x || 0); };
-  list.sort(function (a, b) {
-    if (lmState.sort === 'joined') return String(b.joined).localeCompare(String(a.joined));
-    if (lmState.sort === 'books') return num(b.books) - num(a.books) || num(b.opens) - num(a.opens);
-    if (lmState.sort === 'name') return String(a.family + a.first).localeCompare(String(b.family + b.first), 'ja');
-    var da = a.days_since === null || a.days_since === undefined ? 99999 : a.days_since, db = b.days_since === null || b.days_since === undefined ? 99999 : b.days_since;
-    return da - db || String(b.joined).localeCompare(String(a.joined));
-  });
+  list = sortList(list, LM_COLS, lmState);
   document.getElementById('lm-count').textContent = list.length + ' 人' + (lmState.attr ? '（' + lmState.attr + '）' : '') + (lmState.use ? '（' + LM_USE[lmState.use] + '）' : '');
   if (!list.length) { document.getElementById('lm-table').innerHTML = '<div class="alert alert-info" style="margin:10px">該当する会員はいません。</div>'; return; }
   var max = Math.max.apply(null, list.map(function (m) { return num(m.books); }).concat([1]));
-  var h = '<table class="dtab"><thead><tr><th>名前・メール</th><th>あなたについて</th><th>つながりのある国</th><th>住んでいる県</th><th>登録日</th>' +
-    '<th>開いた本</th><th>読み終えた</th><th>最後に使った日</th><th>機種</th><th>メルマガ</th></tr></thead><tbody>';
+  var h = '<table class="dtab"><thead><tr>' + LM_COLS.map(function (c) { return sortTh(lmState, c, 'lmSortBy'); }).join('') + '</tr></thead><tbody>';
   list.forEach(function (m) {
     var u = lmUseKey(m);
     var last = m.last_use ? esc(m.last_use) + '<br><span class="sub">' + (m.days_since === 0 ? '今日' : m.days_since + '日前') + '</span>' : '<span class="tag t-gry">まだ</span>';
