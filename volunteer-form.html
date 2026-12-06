@@ -722,7 +722,7 @@ textarea { resize: vertical; min-height: 110px; }
       </div>
       <div class="error-msg" id="taskSelectErr">作業を選んでください</div>
       <div class="tip-box" style="margin-top:14px;">
-        📋 予約すると、作業フォルダのURLをメールでお送りします。作業マニュアルを読みながら進めてください。<br>
+        📋 予約すると、作業フォルダのURLをメールでお送りします（ホームの「いま担当中」からも開けます）。作業マニュアルを読みながら進めてください。<br>
         <a href="https://efajapan.github.io/ourdaisy-bilingual-updates/" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer" style="font-weight:700;">📥 マニュアルのダウンロードページを開く</a>
       </div>
       <div class="sticky-bar">
@@ -1120,7 +1120,7 @@ var TASK_STEPS = {
   ],
   PROOFREADING: [
     '作業フォルダから、やさしい日本語のWordファイルをダウンロードする',
-    '子どもにわかりやすい表現か確認して、直す（制作マニュアル Ch.6）',
+    '子どもにわかりやすい表現か確認して、直す（制作マニュアル Ch.6。一文40字は目安です。分けられない文はそのままで大丈夫です）',
     '同じファイル名のまま、作業フォルダに上書きアップロードする',
     'このフォームから「作業完了を報告する」'
   ],
@@ -1132,7 +1132,7 @@ var TASK_STEPS = {
   ],
   TTS: [
     '作業フォルダから電子図書（EPUB）をダウンロードし、リーダーアプリで再生する',
-    '読み上げのまちがいを、TTS確認レポートに記録する（制作マニュアル Ch.8）',
+    '読み上げのまちがいを、TTS確認レポートに記録する（制作マニュアル Ch.8。「確認に使ったアプリ」に✓：Windows→Thorium Reader／iPhone・iPad→EasyReader／Android→Colibrio Reader）',
     'TTS確認レポートを、作業フォルダにアップロードする',
     'このフォームから「作業完了を報告する」'
   ]
@@ -1578,6 +1578,7 @@ function loadHome() {
         '<div class="mytask-meta">📚 ' + esc(res.book_id) + (lg.name ? '（' + esc(lg.name) + '）' : '') + '　' + esc(res.book_title || '') +
         '<br>期限：' + esc(fmtDate(res.deadline)) + 'の終わりまで</div>' +
         journeyHtml(res.task_type) +
+        (res.folder_url ? '<a class="folder-btn" style="margin-top:10px;" href="' + esc(res.folder_url) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">📁 作業フォルダを開く</a>' : '') +
         '<div class="btn-row" style="margin-top:12px;">' +
         '<button type="button" class="btn-primary" onclick="selectAction(\'complete\')">📤 完了を報告</button>' +
         '<button type="button" class="btn-primary gray-btn" onclick="openExtFromHome()">🗓 期限の相談</button></div>';
@@ -1958,6 +1959,7 @@ function showReserveComplete(res, picked) {
       esc(bookId) + (title ? '「' + esc(title) + '」' : '') + '</div></div>' +
     (res.deadline ? '<div class="next-step-item"><span class="step-num">⏰</span><div>期限：<strong>' + esc(fmtDate(res.deadline)) + 'の終わりまで</strong> ' + dueBadge(res.deadline) + '<br><span class="hint">期限の日のうちに完了報告をすれば大丈夫です。間に合わないときは、期限の前に「期限の相談」から知らせてください。</span></div></div>' : '') +
     journeyHtml(type) +
+    '<div class="next-step-item"><span class="step-num">✉️</span><div>予約確認メールは「エファジャパン OurDAISY事務局」から、件名「【OurDAISY】作業を予約しました」ですぐに届きます。見当たらないときは、迷惑メールのフォルダも見てください。<br><span class="hint">メールが見つからなくても作業はできます。作業フォルダは、この画面とホームの「いま担当中」から開けます。</span></div></div>' +
     (TASK_APP_GUIDE[type] ? '<div class="next-step-item" style="margin-top:8px;"><span class="step-num">🛠</span><div><strong>この作業で使うアプリ</strong><br>' + TASK_APP_GUIDE[type] + '</div></div>' : '') +
     (steps.length ? '<div style="margin-top:10px;font-weight:700;font-size:0.84rem;color:var(--blue-d);">✅ 進め方（チェックしながら進められます）</div><div class="steps-check">' + stepsHtml + '</div>' : '') +
     (folderUrl ? '<div class="next-step-item"><span class="step-num">💡</span><div>作業フォルダは、Googleにログインした状態で開いてください。ファイルは右クリック→「ダウンロード」で1つずつ保存し、名前は変えずに使ってください。</div></div>' +
@@ -2012,12 +2014,15 @@ function loadMyTask() {
   $('completeBtnWrapper').style.display = 'none';
   $('noTaskMsg').style.display = 'none';
   $('notesField').style.display = '';
+  $('notes').placeholder = '作業中に気になったこと、うまくいかなかったこと、エラーが出た場合は内容などを書いてください。';
 
   gasCall({ action_type: 'get_my_task', member_id: state.memberId, token: FORM_TOKEN }, function(res) {
     if (res.status === 'ok' && res.task_id) {
       state.currentTask = res;
       showMyTask(res);
       runAutoCheck(false);
+      if (res.task_type === 'PROOFREADING')   // 提案4：40字は目安（分けられない文の報告は要らない）
+        $('notes').placeholder = '気になったことがあれば書いてください。一文40字は目安なので、分けられなかった文は書かなくても大丈夫です。';
     } else if (res.status === 'ok') {
       showNoTask();
     } else {

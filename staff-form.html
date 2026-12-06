@@ -183,6 +183,54 @@ tr:hover td { background: var(--blue-l); }
 .publish-book-title { font-size: 0.88rem; color: var(--text); margin-top: 2px; }
 .publish-status { font-size: 0.72rem; color: var(--gray); margin-top: 3px; }
 
+/* ── 2026-12-07：進捗ダッシュボード（管理者向け）・図書館の会員 ── */
+.tab-content.wide { max-width: 1400px; }
+.kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-bottom:14px; }
+.kpi { background:var(--white); border:1.5px solid var(--blue-m); border-radius:10px; padding:10px 12px; cursor:pointer; text-align:left; font-family:inherit; }
+.kpi:hover, .kpi.on { border-color:var(--blue); box-shadow: var(--shadow); }
+.kpi .n { font-size:1.5rem; font-weight:700; color:var(--blue-d); line-height:1.2; }
+.kpi .l { font-size:0.74rem; color:var(--gray); }
+.kpi.alert-k .n { color:var(--red); }
+.kpi.ok-k .n { color:var(--green); }
+.pipe { display:flex; gap:4px; margin-bottom:16px; flex-wrap:wrap; }
+.pipe button { flex:1 1 90px; min-width:90px; border:none; border-radius:8px; padding:7px 6px; background:var(--blue-l); color:var(--blue-d);
+  font-family:inherit; font-size:0.72rem; font-weight:700; cursor:pointer; text-align:center; line-height:1.35; }
+.pipe button b { display:block; font-size:1.05rem; }
+.pipe button.on { background:var(--blue); color:var(--white); }
+.pipe button.pub { background:var(--green-l); color:#1A5C38; } .pipe button.pub.on { background:var(--green); color:#fff; }
+.pipe button.rdy { background:var(--org-l); color:#7A4200; } .pipe button.rdy.on { background:var(--orange); color:#fff; }
+.todo { border:1.5px solid #F5C2BD; background:#FFF8F7; border-radius:10px; padding:10px 14px; margin-bottom:16px; }
+.todo h3 { font-size:0.84rem; color:var(--red); margin-bottom:6px; }
+.todo ul { list-style:none; font-size:0.8rem; line-height:1.7; max-height:170px; overflow:auto; }
+.todo li span.k { display:inline-block; min-width:76px; font-weight:700; }
+.todo a { color:var(--blue); cursor:pointer; text-decoration:underline; }
+.dfilters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+.dfilters input[type=text] { flex:1 1 200px; }
+.dfilters select { min-width:110px; }
+.dfilters label.chk { font-size:0.78rem; color:var(--gray); display:flex; align-items:center; gap:4px; white-space:nowrap; }
+.dcount { font-size:0.75rem; color:var(--gray); margin:0 0 6px; }
+table.dtab { font-size:0.8rem; }
+table.dtab th { position:sticky; top:0; cursor:pointer; user-select:none; padding:8px 10px; z-index:1; }
+table.dtab td { padding:7px 10px; vertical-align:middle; }
+table.dtab tr.row { cursor:pointer; }
+table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
+.dtab-wrap { max-height: 70vh; overflow:auto; border:1px solid #E5EFF8; border-radius:8px; }
+.steps { display:flex; gap:3px; }
+.steps i { width:16px; height:10px; border-radius:3px; background:#E5E7EB; display:inline-block; }
+.steps i.DONE { background:var(--green); } .steps i.IN_PROGRESS { background:#F2C94C; } .steps i.WAITING { background:var(--blue-m); }
+.steps i.cur { outline:2px solid var(--blue-d); outline-offset:1px; }
+.tag { display:inline-block; padding:1px 7px; border-radius:20px; font-size:0.68rem; font-weight:700; margin:1px 2px 1px 0; white-space:nowrap; }
+.t-red { background:var(--red-l); color:var(--red); } .t-org { background:var(--org-l); color:#7A4200; } .t-grn { background:var(--green-l); color:#1A5C38; }
+.t-blu { background:var(--blue-l); color:var(--blue-d); } .t-gry { background:#F0F0F0; color:var(--gray); } .t-yel { background:#FFF3CD; color:#856404; }
+.sub { font-size:0.7rem; color:var(--gray); }
+.ttl { max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block; }
+.dt-tasks { width:100%; font-size:0.76rem; } .dt-tasks td { padding:3px 8px; border:none; }
+.mbar { display:inline-block; height:8px; border-radius:4px; background:var(--blue); vertical-align:middle; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.chips button { border:1.5px solid var(--blue-m); background:var(--white); border-radius:20px; padding:3px 10px; font-family:inherit; font-size:0.74rem; cursor:pointer; color:var(--blue-d); }
+.chips button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+.note-s { font-size:0.72rem; color:var(--gray); margin-top:8px; line-height:1.6; }
+
 /* ── レスポンシブ ── */
 @media(max-width: 600px) {
   .tab-content { padding: 14px; }
@@ -203,9 +251,10 @@ tr:hover td { background: var(--blue-l); }
 <!-- タブナビ -->
 <div class="tab-nav">
   <button class="tab-btn active" onclick="switchTab('register', this)">📥 書籍登録</button>
-  <button class="tab-btn" onclick="switchTab('dashboard', this)">📊 進捗ダッシュボード</button>
-  <button class="tab-btn" onclick="switchTab('members', this)">👥 メンバー管理</button>
   <button class="tab-btn" onclick="switchTab('publish', this)">✅ ライブラリ公開</button>
+  <button class="tab-btn" onclick="switchTab('dashboard', this)">📊 進捗ダッシュボード</button>
+  <button class="tab-btn" onclick="switchTab('members', this)">👥 ボランティア</button>
+  <button class="tab-btn" onclick="switchTab('libmembers', this)">📖 図書館の会員</button>
 </div>
 
 <!-- ══ タブ1：書籍登録 ══ -->
@@ -316,22 +365,15 @@ tr:hover td { background: var(--blue-l); }
   </div>
 </div>
 
-<!-- ══ タブ2：進捗ダッシュボード ══ -->
-<div class="tab-content" id="tab-dashboard">
+<!-- ══ タブ2：進捗ダッシュボード（2026-12-07 管理者向けに作り直し） ══ -->
+<div class="tab-content wide" id="tab-dashboard">
   <div class="card">
     <div class="card-header">
-      <h2>📊 書籍別進捗ダッシュボード</h2>
+      <h2>📊 進捗ダッシュボード</h2>
+      <span class="sub" id="dash-gen" style="margin-left:12px;"></span>
       <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadDashboard()">🔄 更新</button>
     </div>
     <div class="card-body">
-      <div class="search-bar">
-        <input type="text" id="dash-search" placeholder="書籍IDまたはタイトルで検索..." oninput="filterBooks()">
-        <select id="dash-filter" onchange="filterBooks()" style="min-width:120px;">
-          <option value="">すべて</option>
-          <option value="active">進行中</option>
-          <option value="complete">完了</option>
-        </select>
-      </div>
       <div id="dashboard-container">
         <div class="spinner-wrap">📊 データを読み込み中...</div>
       </div>
@@ -343,7 +385,7 @@ tr:hover td { background: var(--blue-l); }
 <div class="tab-content" id="tab-members">
   <div class="card">
     <div class="card-header">
-      <h2>👥 メンバー一覧</h2>
+      <h2>👥 ボランティア・現地スタッフの一覧</h2>
       <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadMembers()">🔄 更新</button>
     </div>
     <div class="card-body">
@@ -358,6 +400,20 @@ tr:hover td { background: var(--blue-l); }
       <div id="members-container">
         <div class="spinner-wrap">👥 データを読み込み中...</div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ タブ5：図書館の会員（2026-12-07） ══ -->
+<div class="tab-content wide" id="tab-libmembers">
+  <div class="card">
+    <div class="card-header">
+      <h2>📖 図書館の会員（登録者）</h2>
+      <span class="sub" id="lm-gen" style="margin-left:12px;"></span>
+      <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadLibMembers()">🔄 更新</button>
+    </div>
+    <div class="card-body">
+      <div id="lm-container"><div class="spinner-wrap">📖 データを読み込み中...</div></div>
     </div>
   </div>
 </div>
@@ -461,6 +517,7 @@ function switchTab(tabId, btn) {
   if (tabId === 'dashboard' && !dashLoaded)  { loadDashboard(); }
   if (tabId === 'members'   && !membersLoaded) { loadMembers(); }
   if (tabId === 'publish'   && !readyLoaded)   { loadReadyBooks(); }
+  if (tabId === 'libmembers' && !lmLoaded)     { loadLibMembers(); }
 }
 
 // ════════════════════════════════════════════════════════
@@ -571,6 +628,26 @@ function submitRegister() {
 // ════════════════════════════════════════════════════════
 // タブ2：進捗ダッシュボード
 // ════════════════════════════════════════════════════════
+// 2026-12-07：管理者向けに作り直し（一覧表・段階の数・要対応・絞り込み・並べ替え）
+var DSTAGES = [
+  { k: 'DRAFT', l: '原稿' }, { k: 'LOCAL_REVIEW', l: '現地確認' }, { k: 'TRANSLATE', l: '翻訳' },
+  { k: 'PROOFREADING', l: '日本語校正' }, { k: 'DAISY', l: 'DAISY' }, { k: 'TTS', l: '音声確認' },
+  { k: 'READY', l: '公開待ち', c: 'rdy' }, { k: 'PUBLISHED', l: '公開済み', c: 'pub' }
+];
+var DSTAGE_LABEL = { NO_TASK: '作業なし' };
+DSTAGES.forEach(function (x) { DSTAGE_LABEL[x.k] = x.l; });
+var DSTATE_LABEL = { DONE: '完了', IN_PROGRESS: '担当中', WAITING: '募集中', LOCKED: '前の作業待ち' };
+var DFLAG = {
+  overdue:     { l: '期限切れ', c: 't-red', w: 1 },
+  stuck:       { l: '止まっている', c: 't-red', w: 2 },
+  prepub_hold: { l: '点検：要確認', c: 't-red', w: 0 },
+  due_soon:    { l: '期限まぢか', c: 't-org', w: 4 },
+  ready:       { l: '公開待ち', c: 't-org', w: 3 },
+  prepub_run:  { l: '点検中', c: 't-blu', w: 5 }
+};
+var dState = { stage: '', view: '', q: '', lang: '', sort: 'attn', pub: false, open: {} };
+var dMeta = {};
+
 function loadDashboard() {
   dashLoaded = false;
   document.getElementById('dashboard-container').innerHTML =
@@ -579,56 +656,183 @@ function loadDashboard() {
     dashLoaded = true;
     if (res.status === 'ok' && res.books) {
       allBooks = res.books;
-      renderDashboard(allBooks);
+      dMeta = { generated: res.generated || '', stuck: res.stuck_days || 21, v2: !!res.version };
+      document.getElementById('dash-gen').textContent = res.generated ? '（' + res.generated + ' 時点）' : '';
+      if (!res.version) {   // GAS がまだ v59 でない（前の形のデータ）
+        document.getElementById('dashboard-container').innerHTML =
+          '<div class="alert alert-warn">作業管理の GAS が古い版です（staff_admin.gs が入っていません）。GAS を v59 にすると、新しいダッシュボードが表示されます。</div>';
+        return;
+      }
+      renderDashboard();
     } else {
       document.getElementById('dashboard-container').innerHTML =
-        '<div class="alert alert-error">データの取得に失敗しました: ' + (res.message || '') + '</div>';
+        '<div class="alert alert-error">データの取得に失敗しました: ' + esc(res.message || '') + '</div>';
     }
   });
 }
 
-function renderDashboard(books) {
-  if (books.length === 0) {
+function dAttn(b) {   // 要対応の重み（小さいほど先）
+  var w = 99;
+  (b.flags || []).forEach(function (f) { if (DFLAG[f] && DFLAG[f].w < w) w = DFLAG[f].w; });
+  return w;
+}
+function dIsAttn(b) { return (b.flags || []).some(function (f) { return f === 'overdue' || f === 'stuck' || f === 'prepub_hold'; }); }
+function dActive(b) { return b.stage !== 'PUBLISHED' && b.stage !== 'NO_TASK'; }
+
+function renderDashboard() {
+  var books = allBooks;
+  if (!books.length) {
     document.getElementById('dashboard-container').innerHTML =
       '<div class="alert alert-info">📭 登録されている書籍がありません。「書籍登録」タブから登録してください。</div>';
     return;
   }
-  var STATUS_LABEL = { DONE:'完了', IN_PROGRESS:'作業中', WAITING:'待機中', LOCKED:'未解放' };
-  var html = '<div class="book-grid">';
-  books.forEach(function(b) {
-    var pct = b.progress || 0;
-    html += '<div class="book-card">';
-    html += '<div class="book-card-header">';
-    html += '<span class="book-id">' + esc(b.book_id) + '</span>';
-    html += '<span style="font-size:0.75rem;color:var(--gray);">' + pct + '%</span>';
-    html += '</div>';
-    html += '<div class="book-title">' + esc(b.title) + '</div>';
-    html += '<div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>';
-    html += '<div class="progress-label">進捗 ' + pct + '% （' + b.tasks.filter(function(t){return t.status==='DONE';}).length + '/' + b.tasks.length + ' タスク完了）</div>';
-    html += '<div class="task-chips">';
-    b.tasks.forEach(function(t) {
-      var cls = t.status === 'DONE' ? 'chip-done' : t.status === 'IN_PROGRESS' ? 'chip-prog' : t.status === 'WAITING' ? 'chip-waiting' : 'chip-locked';
-      var label = STATUS_LABEL[t.status] || t.status;
-      html += '<span class="task-chip ' + cls + '">' + esc(t.task_name) + '：' + label + '</span>';
-    });
-    html += '</div></div>';
+  var cnt = {}, langs = {}, n = { active: 0, attn: 0, ready: 0, pub: 0, inprog: 0, waiting: 0 };
+  books.forEach(function (b) {
+    cnt[b.stage] = (cnt[b.stage] || 0) + 1;
+    if (b.lang) langs[b.lang] = (langs[b.lang] || 0) + 1;
+    if (dActive(b)) n.active++;
+    if (dIsAttn(b)) n.attn++;
+    if (b.stage === 'READY') n.ready++;
+    if (b.stage === 'PUBLISHED') n.pub++;
+    if (dActive(b) && b.current && b.current.status === 'IN_PROGRESS') n.inprog++;
+    if (dActive(b) && b.current && b.current.status === 'WAITING') n.waiting++;
   });
-  html += '</div>';
+  var kp = function (key, num, label, cls) {
+    return '<button class="kpi ' + (cls || '') + (dState.view === key ? ' on' : '') + '" onclick="dSetView(\'' + key + '\')"><div class="n">' + num + '</div><div class="l">' + label + '</div></button>';
+  };
+  var html = '<div class="kpis">' +
+    kp('active', n.active, '制作中の本') +
+    kp('attn', n.attn, '要対応（期限切れ・止まっている・点検の要確認）', n.attn ? 'alert-k' : '') +
+    kp('inprog', n.inprog, 'ボランティアが担当中') +
+    kp('waiting', n.waiting, '担当者を募集中') +
+    kp('ready', n.ready, '公開待ち（全作業が完了）') +
+    kp('pub', n.pub, '公開済み', 'ok-k') +
+    kp('all', books.length, 'すべての本') + '</div>';
+  // 段階ごとの冊数
+  html += '<div class="pipe">' + DSTAGES.map(function (x) {
+    return '<button class="' + (x.c || '') + (dState.stage === x.k ? ' on' : '') + '" onclick="dSetStage(\'' + x.k + '\')"><b>' + (cnt[x.k] || 0) + '</b>' + x.l + '</button>';
+  }).join('') + '</div>';
+  // 要対応の一覧
+  var todo = books.filter(function (b) { return (b.flags || []).some(function (f) { return f !== 'prepub_run'; }); })
+                  .sort(function (a, b) { return dAttn(a) - dAttn(b) || a.book_id.localeCompare(b.book_id); });
+  if (todo.length) {
+    html += '<div class="todo"><h3>⚠ 対応が要る本（' + todo.length + '冊）</h3><ul>' + todo.map(function (b) {
+      return '<li>' + (b.flags || []).filter(function (f) { return f !== 'prepub_run'; }).map(function (f) { return '<span class="tag ' + DFLAG[f].c + '">' + DFLAG[f].l + '</span>'; }).join('') +
+        ' <a onclick="dJump(\'' + esc(b.book_id) + '\')">' + esc(b.book_id) + '</a> ' + esc(String(b.title || '').slice(0, 40)) + ' — ' + dWhy(b) + '</li>';
+    }).join('') + '</ul></div>';
+  }
+  // 絞り込み
+  var lopt = Object.keys(langs).sort().map(function (l) { return '<option value="' + esc(l) + '"' + (dState.lang === l ? ' selected' : '') + '>' + esc(l) + '（' + langs[l] + '）</option>'; }).join('');
+  html += '<div class="dfilters">' +
+    '<input type="text" id="dash-search" placeholder="書籍ID・題名・担当者で検索…" value="' + esc(dState.q) + '" oninput="dState.q=this.value;dRenderTable()">' +
+    '<select onchange="dState.lang=this.value;dRenderTable()"><option value="">すべての言語</option>' + lopt + '</select>' +
+    '<select onchange="dState.sort=this.value;dRenderTable()">' +
+      [['attn','要対応の順'],['id','書籍IDの順'],['stage','段階の順'],['wait','待ち・期限の順']].map(function (o) {
+        return '<option value="' + o[0] + '"' + (dState.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+    '<label class="chk"><input type="checkbox"' + (dState.pub ? ' checked' : '') + ' onchange="dState.pub=this.checked;dRenderTable()"> 公開済みも表示</label>' +
+    '<button class="btn btn-outline" style="padding:4px 10px;font-size:0.74rem;" onclick="dReset()">条件をもどす</button></div>' +
+    '<p class="dcount" id="dash-count"></p><div class="dtab-wrap" id="dash-table"></div>' +
+    '<p class="note-s">段階＝いま止まっている作業（前の作業がすべて完了したところ）。四角は左から 原稿・現地確認・翻訳・日本語校正・DAISY・音声確認（緑＝完了、黄＝担当中、水色＝募集中、灰＝前の作業待ち。枠つき＝いまの作業）。' +
+    '「止まっている」＝担当者の募集を始めてから ' + dMeta.stuck + ' 日以上たった作業。行を押すと作業ごとの状況が開きます。</p>';
   document.getElementById('dashboard-container').innerHTML = html;
+  dRenderTable();
 }
 
-function filterBooks() {
-  var q      = document.getElementById('dash-search').value.toLowerCase();
-  var filter = document.getElementById('dash-filter').value;
-  var filtered = allBooks.filter(function(b) {
-    var matchQ = !q || b.book_id.toLowerCase().includes(q) || b.title.toLowerCase().includes(q);
-    var matchF = !filter ||
-      (filter === 'active'   && b.progress < 100 && b.progress > 0) ||
-      (filter === 'complete' && b.progress === 100);
-    return matchQ && matchF;
-  });
-  renderDashboard(filtered);
+function dWhy(b) {
+  var c = b.current;
+  if (b.stage === 'READY') {
+    if (b.prepub) return 'Claude の公開前の点検：' + esc(b.prepub.state) + (b.prepub.at ? '（' + esc(b.prepub.at) + '）' : '');
+    return '全作業が完了。「ライブラリ公開」から点検に回せます';
+  }
+  if (!c) return '';
+  if (c.status === 'IN_PROGRESS') return esc(c.task_name) + '：' + esc(c.assignee_name || c.assignee) + '（期限 ' + esc(c.deadline || '—') + (c.deadline_days !== null && c.deadline_days < 0 ? '、' + (-c.deadline_days) + '日過ぎ' : '') + '）';
+  if (c.status === 'WAITING') return esc(c.task_name) + '：募集中' + (c.waiting_days !== null ? ' ' + c.waiting_days + '日' : '');
+  return esc(c.task_name);
 }
+
+function dFiltered() {
+  var q = dState.q.toLowerCase();
+  var list = allBooks.filter(function (b) {
+    if (dState.stage) { if (b.stage !== dState.stage) return false; }
+    else if (!dState.pub && b.stage === 'PUBLISHED' && dState.view !== 'pub' && dState.view !== 'all') return false;
+    if (dState.lang && b.lang !== dState.lang) return false;
+    var v = dState.view, c = b.current;
+    if (v === 'active' && !dActive(b)) return false;
+    if (v === 'attn' && !dIsAttn(b)) return false;
+    if (v === 'inprog' && !(dActive(b) && c && c.status === 'IN_PROGRESS')) return false;
+    if (v === 'waiting' && !(dActive(b) && c && c.status === 'WAITING')) return false;
+    if (v === 'ready' && b.stage !== 'READY') return false;
+    if (v === 'pub' && b.stage !== 'PUBLISHED') return false;
+    if (q) {
+      var hay = (b.book_id + ' ' + b.title + ' ' + b.lib_id + ' ' + b.tasks.map(function (t) { return t.assignee + ' ' + t.assignee_name; }).join(' ')).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  var si = function (b) { var i = DSTAGES.map(function (x) { return x.k; }).indexOf(b.stage); return i < 0 ? 99 : i; };
+  var wv = function (b) { var c = b.current; if (!c) return 9999; if (c.status === 'IN_PROGRESS' && c.deadline_days !== null) return c.deadline_days; if (c.status === 'WAITING' && c.waiting_days !== null) return -c.waiting_days; return 9999; };
+  list.sort(function (a, b) {
+    if (dState.sort === 'id') return a.book_id.localeCompare(b.book_id);
+    if (dState.sort === 'stage') return si(a) - si(b) || a.book_id.localeCompare(b.book_id);
+    if (dState.sort === 'wait') return wv(a) - wv(b) || a.book_id.localeCompare(b.book_id);
+    return dAttn(a) - dAttn(b) || si(b) - si(a) || a.book_id.localeCompare(b.book_id);
+  });
+  return list;
+}
+
+function dRenderTable() {
+  var list = dFiltered();
+  var cond = [];
+  if (dState.view && dState.view !== 'all') cond.push({ active:'制作中', attn:'要対応', inprog:'担当中', waiting:'募集中', ready:'公開待ち', pub:'公開済み' }[dState.view]);
+  if (dState.stage) cond.push('段階：' + DSTAGE_LABEL[dState.stage]);
+  document.getElementById('dash-count').textContent = list.length + ' 冊' + (cond.length ? '（' + cond.join('・') + '）' : '') + (!dState.pub && !dState.stage && dState.view !== 'pub' && dState.view !== 'all' ? '　※公開済みは表示していません' : '');
+  if (!list.length) { document.getElementById('dash-table').innerHTML = '<div class="alert alert-info" style="margin:10px">該当する本はありません。</div>'; return; }
+  var h = '<table class="dtab"><thead><tr><th>書籍ID</th><th>題名・言語</th><th>段階</th><th>作業の進み</th><th>いまの作業</th><th>担当・期限／待ち</th><th>要対応</th><th>公開</th></tr></thead><tbody>';
+  list.forEach(function (b) {
+    var c = b.current, open = !!dState.open[b.book_id];
+    var steps = '<span class="steps">' + b.tasks.map(function (t) { return '<i class="' + t.status + (c && t.task_type === c.task_type ? ' cur' : '') + '" title="' + esc(t.task_name + '：' + (DSTATE_LABEL[t.status] || t.status)) + '"></i>'; }).join('') + '</span>';
+    var curTxt = '—', who = '—';
+    if (b.stage === 'PUBLISHED') curTxt = '<span class="tag t-grn">公開済み</span>';
+    else if (b.stage === 'READY') curTxt = b.prepub ? '<span class="tag t-blu">点検：' + esc(b.prepub.state) + '</span>' : '<span class="tag t-org">公開待ち</span>';
+    else if (c) {
+      curTxt = esc(c.task_name) + ' <span class="tag ' + (c.status === 'IN_PROGRESS' ? 't-yel' : c.status === 'WAITING' ? 't-blu' : 't-gry') + '">' + (DSTATE_LABEL[c.status] || esc(c.status)) + '</span>';
+      if (c.status === 'IN_PROGRESS') who = esc(c.assignee_name || c.assignee || '—') + '<br><span class="sub">期限 ' + esc(c.deadline || '—') +
+        (c.deadline_days === null ? '' : c.deadline_days < 0 ? '（<b style="color:var(--red)">' + (-c.deadline_days) + '日過ぎ</b>）' : '（あと' + c.deadline_days + '日）') + '</span>';
+      else if (c.status === 'WAITING') who = '<span class="sub">募集中' + (c.waiting_days !== null ? ' <b' + (c.waiting_days >= dMeta.stuck ? ' style="color:var(--red)"' : '') + '>' + c.waiting_days + '日</b>' : '') + '</span>';
+    }
+    var tags = (b.flags || []).map(function (f) { return DFLAG[f] ? '<span class="tag ' + DFLAG[f].c + '">' + DFLAG[f].l + '</span>' : ''; }).join('');
+    h += '<tr class="row" id="drow-' + esc(b.book_id) + '" onclick="dToggle(\'' + esc(b.book_id) + '\')">' +
+      '<td style="white-space:nowrap"><b>' + esc(b.book_id) + '</b></td>' +
+      '<td><span class="ttl" title="' + esc(b.title) + '">' + esc(b.title) + '</span><span class="sub">' + esc(b.lang) + '</span></td>' +
+      '<td>' + esc(DSTAGE_LABEL[b.stage] || b.stage) + '</td>' +
+      '<td>' + steps + '<div class="sub">' + b.progress + '%</div></td>' +
+      '<td>' + curTxt + '</td><td>' + who + '</td><td>' + (tags || '') + '</td>' +
+      '<td>' + (b.lib_id ? esc(b.lib_id) : '<span class="sub">—</span>') + '</td></tr>';
+    if (open) {
+      h += '<tr class="detail"><td colspan="8"><table class="dt-tasks">' + b.tasks.map(function (t) {
+        return '<tr><td style="width:120px">' + esc(t.task_name) + '</td><td style="width:110px">' + (DSTATE_LABEL[t.status] || esc(t.status)) + '</td>' +
+          '<td>' + (t.assignee ? esc(t.assignee_name) + ' <span class="sub">' + esc(t.assignee) + '</span>' : '') + '</td>' +
+          '<td>' + (t.deadline ? '期限 ' + esc(t.deadline) : '') + '</td><td>' + (t.status === 'WAITING' && t.waiting_since ? '募集開始 ' + esc(t.waiting_since) : '') + '</td></tr>';
+      }).join('') + '</table>' +
+      '<div class="sub" style="margin-top:6px">' + (b.folder ? '<a href="' + esc(b.folder) + '" target="_blank" style="color:var(--blue)">📁 作業フォルダを開く</a>　' : '') +
+        (b.prepub ? 'Claude の点検：' + esc(b.prepub.state) + (b.prepub.result ? ' — ' + esc(b.prepub.result) : '') + '　' : '') + (b.note ? '備考：' + esc(b.note) : '') + '</div></td></tr>';
+    }
+  });
+  h += '</tbody></table>';
+  document.getElementById('dash-table').innerHTML = h;
+}
+
+function dSetView(v) { dState.view = (dState.view === v ? '' : v); if (v === 'pub' || v === 'all') dState.stage = ''; renderDashboard(); }
+function dSetStage(k) { dState.stage = (dState.stage === k ? '' : k); dState.view = ''; renderDashboard(); }
+function dReset() { dState = { stage: '', view: '', q: '', lang: '', sort: 'attn', pub: false, open: {} }; renderDashboard(); }
+function dToggle(id) { dState.open[id] = !dState.open[id]; dRenderTable(); }
+function dJump(id) {
+  dState.view = ''; dState.stage = ''; dState.q = id; dState.pub = true; dState.open = {}; dState.open[id] = true;
+  renderDashboard();
+  var el = document.getElementById('drow-' + id); if (el) el.scrollIntoView({ block: 'center' });
+}
+// 以前の呼び出し名（他の場所から呼ばれても動くように）
+function filterBooks() { dRenderTable(); }
 
 // ════════════════════════════════════════════════════════
 // タブ3：メンバー管理
@@ -696,6 +900,119 @@ function filterMembers() {
   });
   renderMembers(filtered);
 }
+
+// ════════════════════════════════════════════════════════
+// タブ5：図書館の会員（2026-12-07）
+// ════════════════════════════════════════════════════════
+var allLib = [];
+var lmLoaded = false;
+var lmState = { q: '', attr: '', use: '', sort: 'last' };
+
+function loadLibMembers() {
+  lmLoaded = false;
+  document.getElementById('lm-container').innerHTML =
+    '<div class="spinner-wrap"><span class="loading" style="border-top-color:var(--blue);border-color:var(--blue-m)"></span> データを読み込み中...</div>';
+  gasCall({ action_type: 'get_library_members', token: FORM_TOKEN }, function(res) {
+    lmLoaded = true;
+    if (res.status === 'ok' && res.members) {
+      if (res.setup_needed) {
+        document.getElementById('lm-container').innerHTML = '<div class="alert alert-warn">' + esc(res.message || '準備ができていません') + '</div>';
+        return;
+      }
+      allLib = res.members;
+      document.getElementById('lm-gen').textContent = res.updated ? '（' + res.updated + ' 時点。毎時更新）' : '';
+      renderLibMembers();
+    } else {
+      var m = res.message || '';
+      if (/不明なアクション/.test(m)) m = '作業管理の GAS が古い版です。GAS を v59 にすると表示されます。';
+      document.getElementById('lm-container').innerHTML = '<div class="alert alert-error">データの取得に失敗しました: ' + esc(m) + '</div>';
+    }
+  });
+}
+
+function lmAttrs(m) { return String(m.attr || '').split(/\s*[,、]\s*/).filter(String); }
+function lmUseKey(m) {
+  if (m.days_since === null || m.days_since === undefined || m.last_use === '') return 'never';
+  if (m.days_since <= 30) return 'd30';
+  if (m.days_since <= 90) return 'd90';
+  return 'old';
+}
+var LM_USE = { d30: '30日以内に使った', d90: '31〜90日前', old: '90日より前', never: 'まだ本を開いていない' };
+
+function renderLibMembers() {
+  var ms = allLib, now = new Date(), ym = now.getFullYear() + '/' + ('0' + (now.getMonth() + 1)).slice(-2);
+  var k = { all: ms.length, d30: 0, never: 0, newm: 0, fin: 0, books: 0 }, attrs = {};
+  ms.forEach(function (m) {
+    var u = lmUseKey(m); if (u === 'd30') k.d30++; if (u === 'never') k.never++;
+    if (String(m.joined || '').indexOf(ym) === 0) k.newm++;
+    k.fin += Number(m.finished || 0); k.books += Number(m.books || 0);
+    var a = lmAttrs(m); if (!a.length) a = ['（未回答）'];
+    a.forEach(function (x) { attrs[x] = (attrs[x] || 0) + 1; });
+  });
+  var kp = function (key, num, label, cls) {
+    return '<button class="kpi ' + (cls || '') + (lmState.use === key ? ' on' : '') + '" onclick="lmSetUse(\'' + key + '\')"><div class="n">' + num + '</div><div class="l">' + label + '</div></button>';
+  };
+  var html = '<div class="kpis">' + kp('', k.all, '会員の数') + kp('d30', k.d30, '30日以内に本を開いた', 'ok-k') +
+    kp('never', k.never, 'まだ本を開いていない', k.never ? 'alert-k' : '') +
+    '<div class="kpi" style="cursor:default"><div class="n">' + k.newm + '</div><div class="l">今月の新しい登録</div></div>' +
+    '<div class="kpi" style="cursor:default"><div class="n">' + k.books + '</div><div class="l">開いた本（人ごとの合計）</div></div>' +
+    '<div class="kpi" style="cursor:default"><div class="n">' + k.fin + '</div><div class="l">読み終えた本（人ごとの合計）</div></div></div>';
+  html += '<div class="chips">' + Object.keys(attrs).sort(function (a, b) { return attrs[b] - attrs[a]; }).map(function (a) {
+    return '<button class="' + (lmState.attr === a ? 'on' : '') + '" onclick="lmSetAttr(\'' + esc(a).replace(/'/g, '&#39;') + '\')">' + esc(a) + ' ' + attrs[a] + '</button>';
+  }).join('') + '</div>';
+  html += '<div class="dfilters"><input type="text" placeholder="名前・メール・国・県で検索…" value="' + esc(lmState.q) + '" oninput="lmState.q=this.value;lmRenderTable()">' +
+    '<select onchange="lmState.use=this.value;renderLibMembers()"><option value="">すべての利用状況</option>' +
+      Object.keys(LM_USE).map(function (u) { return '<option value="' + u + '"' + (lmState.use === u ? ' selected' : '') + '>' + LM_USE[u] + '</option>'; }).join('') + '</select>' +
+    '<select onchange="lmState.sort=this.value;lmRenderTable()">' +
+      [['last','最後に使った日の新しい順'],['joined','登録日の新しい順'],['books','開いた本の多い順'],['name','名前の順']].map(function (o) {
+        return '<option value="' + o[0] + '"' + (lmState.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+    '<button class="btn btn-outline" style="padding:4px 10px;font-size:0.74rem;" onclick="lmState={q:\'\',attr:\'\',use:\'\',sort:\'last\'};renderLibMembers()">条件をもどす</button></div>' +
+    '<p class="dcount" id="lm-count"></p><div class="dtab-wrap" id="lm-table"></div>' +
+    '<p class="note-s">「最後に使った日」は、最後に図書館で本を開いた・読んだ・ダウンロードした日です（ログインは90日有効の通行証のため、ログインした日そのものは記録していません）。' +
+    '読書の記録は会員番号で残しており、名前・メールは記録していません。この一覧は図書館のスプレッドシートの「会員の利用（管理用）」を毎時つくり直したものです。個人の情報なので、画面を人に見せないでください。</p>';
+  document.getElementById('lm-container').innerHTML = html;
+  lmRenderTable();
+}
+
+function lmRenderTable() {
+  var q = lmState.q.toLowerCase();
+  var list = allLib.filter(function (m) {
+    if (lmState.attr) { var a = lmAttrs(m); if (!a.length) a = ['（未回答）']; if (a.indexOf(lmState.attr) < 0) return false; }
+    if (lmState.use && lmUseKey(m) !== lmState.use) return false;
+    if (q && (m.family + ' ' + m.first + ' ' + m.email + ' ' + m.countries + ' ' + m.pref).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  var num = function (x) { return Number(x || 0); };
+  list.sort(function (a, b) {
+    if (lmState.sort === 'joined') return String(b.joined).localeCompare(String(a.joined));
+    if (lmState.sort === 'books') return num(b.books) - num(a.books) || num(b.opens) - num(a.opens);
+    if (lmState.sort === 'name') return String(a.family + a.first).localeCompare(String(b.family + b.first), 'ja');
+    var da = a.days_since === null || a.days_since === undefined ? 99999 : a.days_since, db = b.days_since === null || b.days_since === undefined ? 99999 : b.days_since;
+    return da - db || String(b.joined).localeCompare(String(a.joined));
+  });
+  document.getElementById('lm-count').textContent = list.length + ' 人' + (lmState.attr ? '（' + lmState.attr + '）' : '') + (lmState.use ? '（' + LM_USE[lmState.use] + '）' : '');
+  if (!list.length) { document.getElementById('lm-table').innerHTML = '<div class="alert alert-info" style="margin:10px">該当する会員はいません。</div>'; return; }
+  var max = Math.max.apply(null, list.map(function (m) { return num(m.books); }).concat([1]));
+  var h = '<table class="dtab"><thead><tr><th>名前・メール</th><th>あなたについて</th><th>つながりのある国</th><th>住んでいる県</th><th>登録日</th>' +
+    '<th>開いた本</th><th>読み終えた</th><th>最後に使った日</th><th>機種</th><th>メルマガ</th></tr></thead><tbody>';
+  list.forEach(function (m) {
+    var u = lmUseKey(m);
+    var last = m.last_use ? esc(m.last_use) + '<br><span class="sub">' + (m.days_since === 0 ? '今日' : m.days_since + '日前') + '</span>' : '<span class="tag t-gry">まだ</span>';
+    h += '<tr><td><b>' + esc((m.family || '') + ' ' + (m.first || '')) + '</b><br><span class="sub">' + esc(m.email) + '</span></td>' +
+      '<td>' + (lmAttrs(m).map(function (a) { return '<span class="tag t-blu">' + esc(a) + '</span>'; }).join('') || '<span class="sub">—</span>') + '</td>' +
+      '<td>' + esc(m.countries || '—') + '</td><td>' + esc(m.pref || '—') + '</td>' +
+      '<td>' + esc(m.joined || '—') + '</td>' +
+      '<td><span class="mbar" style="width:' + Math.round(num(m.books) / max * 60) + 'px"></span> ' + num(m.books) + '冊' +
+        (num(m.downloads) ? '<br><span class="sub">DL ' + num(m.downloads) + '回</span>' : '') + (m.top_book ? '<br><span class="sub">よく読む ' + esc(m.top_book) + '</span>' : '') + '</td>' +
+      '<td>' + num(m.finished) + '冊</td>' +
+      '<td' + (u === 'old' ? ' style="color:var(--gray)"' : '') + '>' + last + '</td>' +
+      '<td>' + esc(m.device || '—') + '</td><td>' + esc(m.news || '—') + '</td></tr>';
+  });
+  h += '</tbody></table>';
+  document.getElementById('lm-table').innerHTML = h;
+}
+function lmSetUse(u) { lmState.use = (lmState.use === u ? '' : u); renderLibMembers(); }
+function lmSetAttr(a) { lmState.attr = (lmState.attr === a ? '' : a); renderLibMembers(); }
 
 // ════════════════════════════════════════════════════════
 // タブ4：公開処理
