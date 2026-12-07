@@ -242,6 +242,23 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
   .book-grid { grid-template-columns: 1fr; }
   .form-row { flex-direction: column; }
 }
+
+/* ── 🔍 検索（2026-12-07） ── */
+.sc-sites { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+.kpi .d { font-size:0.72rem; font-weight:700; margin-top:2px; }
+.d-up { color:var(--green); } .d-down { color:var(--red); } .d-flat { color:var(--gray); }
+.sc-charts { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:12px; margin-bottom:14px; }
+.sc-chart { border:1px solid #E5EFF8; border-radius:8px; padding:10px 12px; }
+.sc-chart h3 { font-size:0.8rem; margin:0 0 8px; color:var(--blue-d); }
+.sc-bars { display:flex; align-items:flex-end; gap:3px; height:90px; border-bottom:1px solid #D5E3F0; }
+.sc-bars div { flex:1 1 0; background:var(--blue); border-radius:3px 3px 0 0; min-height:1px; position:relative; }
+.sc-bars div.c { background:var(--green); }
+.sc-bars div:hover { opacity:.75; }
+.sc-axis { display:flex; justify-content:space-between; font-size:0.66rem; color:var(--gray); margin-top:3px; }
+.sc-ideas { display:grid; gap:8px; margin-bottom:14px; }
+.sc-idea { border:1px solid var(--blue-m); border-left:4px solid var(--blue); border-radius:8px; padding:8px 12px; font-size:0.8rem; line-height:1.6; }
+.sc-idea .f { color:var(--gray); font-size:0.74rem; }
+.sc-h { font-size:0.85rem; color:var(--blue-d); margin:16px 0 8px; }
 </style>
 </head>
 <body>
@@ -260,6 +277,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
   <button class="tab-btn" onclick="switchTab('dashboard', this)">📊 進捗ダッシュボード</button>
   <button class="tab-btn" onclick="switchTab('members', this)">👥 ボランティア</button>
   <button class="tab-btn" onclick="switchTab('libmembers', this)">📖 図書館の会員</button>
+  <button class="tab-btn" onclick="switchTab('search', this)">🔍 検索</button>
 </div>
 
 <!-- ══ タブ1：書籍登録 ══ -->
@@ -416,6 +434,20 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
   </div>
 </div>
 
+<!-- ══ タブ6：Google 検索での見え方（2026-12-07） ══ -->
+<div class="tab-content wide" id="tab-search">
+  <div class="card">
+    <div class="card-header">
+      <h2>🔍 Google 検索での見え方</h2>
+      <span class="sub" id="sc-gen" style="margin-left:12px;"></span>
+      <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadSearch()">🔄 更新</button>
+    </div>
+    <div class="card-body">
+      <div id="sc-container"><div class="spinner-wrap">🔍 データを読み込み中...</div></div>
+    </div>
+  </div>
+</div>
+
 <!-- ══ タブ4：ライブラリ公開 ══ -->
 <div class="tab-content" id="tab-publish">
   <!-- 2026-11-19：「06_完成_公開待ち」にある本の一覧 -->
@@ -516,6 +548,7 @@ function switchTab(tabId, btn) {
   if (tabId === 'members'   && !membersLoaded) { loadMembers(); }
   if (tabId === 'publish'   && !readyLoaded)   { loadReadyBooks(); }
   if (tabId === 'libmembers' && !lmLoaded)     { loadLibMembers(); }
+  if (tabId === 'search'     && !scLoaded)     { loadSearch(); }
 }
 
 // ════════════════════════════════════════════════════════
@@ -874,6 +907,156 @@ function sortList(list, cols, st) {
     var r = (typeof x === 'number' && typeof y === 'number') ? x - y : String(x).localeCompare(String(y), 'ja');
     return r * st.dir;
   });
+}
+
+// ── タブ6：Google 検索での見え方（2026-12-07） ──
+// 数字は別の GAS「OurDAISY_SearchConsole」が毎週月曜に作業管理のスプレッドシート（検索_ のシート）へ書く。ここは読むだけ
+var scData = null;
+var scLoaded = false;
+var scState = { site: 0, q: '', only: '', sort: 'i', dir: -1 };
+var SC_COUNTRY = { jpn:'日本', mmr:'ミャンマー', khm:'カンボジア', lao:'ラオス', tha:'タイ', vnm:'ベトナム', phl:'フィリピン', idn:'インドネシア',
+  npl:'ネパール', ind:'インド', lka:'スリランカ', bgd:'バングラデシュ', pak:'パキスタン', chn:'中国', kor:'韓国', twn:'台湾', mng:'モンゴル',
+  bra:'ブラジル', per:'ペルー', bol:'ボリビア', arg:'アルゼンチン', mex:'メキシコ', usa:'アメリカ', can:'カナダ', gbr:'イギリス', aus:'オーストラリア',
+  fra:'フランス', deu:'ドイツ', esp:'スペイン', prt:'ポルトガル', sgp:'シンガポール', mys:'マレーシア', zzz:'不明' };
+var SC_DEVICE = { desktop:'パソコン', mobile:'スマホ', tablet:'タブレット' };
+var SC_ONLY = { '':'すべての語', 'new':'新しく出た語', 'gone':'見えなくなった語', 'noclick':'表示されたがクリック0', 'low':'11位より下' };
+var SC_COLS = [
+  { k: 'q',   l: '検索語',         v: function (r) { return r.q; } },
+  { k: 'i',   l: '表示回数',       v: function (r) { return r.i; }, d: -1 },
+  { k: 'di',  l: '前の28日と比べて', v: function (r) { return r.i - r.pi; }, d: -1 },
+  { k: 'c',   l: 'クリック',       v: function (r) { return r.c; }, d: -1 },
+  { k: 'ctr', l: 'CTR',            v: function (r) { return r.i ? r.c / r.i : null; }, d: -1 },
+  { k: 'pos', l: '平均掲載順位',   v: function (r) { return r.pos; }, d: 1 }
+];
+function scSortBy(k) { sortToggle(scState, SC_COLS, k); scRenderTable(); }
+
+function loadSearch() {
+  scLoaded = false;
+  document.getElementById('sc-container').innerHTML =
+    '<div class="spinner-wrap"><span class="loading" style="border-top-color:var(--blue);border-color:var(--blue-m)"></span> データを読み込み中...</div>';
+  gasCall({ action_type: 'get_library_members', view: 'search', token: FORM_TOKEN }, function (res) {
+    scLoaded = true;
+    if (res.status === 'ok' && res.sites) {
+      if (res.setup_needed) {
+        document.getElementById('sc-container').innerHTML = '<div class="alert alert-warn">' + esc(res.message || '準備ができていません') + '</div>';
+        return;
+      }
+      scData = res;
+      if (scState.site >= res.sites.length) scState.site = 0;
+      document.getElementById('sc-gen').textContent = res.updated ? '（' + res.updated + ' 集計。毎週月曜に更新）' : '';
+      renderSearch();
+    } else if (res.status === 'ok' && res.members) {
+      document.getElementById('sc-container').innerHTML = '<div class="alert alert-error">作業管理の GAS の staff_admin.gs が古い版です。v1.2.0 にすると表示されます。</div>';
+    } else {
+      var m = res.message || '';
+      document.getElementById('sc-container').innerHTML = '<div class="alert alert-error">データの取得に失敗しました: ' + esc(m) + '</div>';
+    }
+  });
+}
+
+function scFmt(n) { return n === null || n === undefined ? '—' : Number(n).toLocaleString('ja-JP'); }
+function scPct(x) { return x === null || x === undefined ? '—' : (x * 100).toFixed(1) + '%'; }
+function scDelta(cur, prev, lowerIsBetter, kind) {     // 前の28日と比べた変化
+  if (cur === null || cur === undefined || prev === null || prev === undefined) return '';
+  if (!prev && !cur) return '<div class="d d-flat">前の28日も 0</div>';
+  if (!prev) return '<div class="d d-up">前の28日は 0</div>';
+  var diff = cur - prev, good = lowerIsBetter ? diff < 0 : diff > 0;
+  if (Math.abs(diff) < 1e-9) return '<div class="d d-flat">± 0</div>';
+  if (kind === 'pos') return '<div class="d ' + (good ? 'd-up' : 'd-down') + '">' + (diff < 0 ? '▲ ' + (-diff).toFixed(1) + '位 上がった' : '▼ ' + diff.toFixed(1) + '位 下がった') + '</div>';
+  var txt = kind === 'ctr' ? (diff > 0 ? '+' : '') + (diff * 100).toFixed(1) + 'ポイント'
+          : (diff > 0 ? '+' : '') + Math.round(diff / prev * 100) + '%（' + (diff > 0 ? '+' : '') + scFmt(diff) + '）';
+  return '<div class="d ' + (good ? 'd-up' : 'd-down') + '">' + (diff > 0 ? '▲ ' : '▼ ') + txt + '</div>';
+}
+function scBars(weeks, key, cls) {
+  var max = Math.max.apply(null, weeks.map(function (w) { return w[key]; }).concat([1]));
+  return '<div class="sc-bars">' + weeks.map(function (w) {
+    return '<div class="' + (cls || '') + '" style="height:' + Math.max(1, Math.round(w[key] / max * 100)) + '%" title="' + esc(w.w) + ' の週：' + scFmt(w[key]) + '"></div>';
+  }).join('') + '</div><div class="sc-axis"><span>' + esc((weeks[0] || {}).w || '') + '〜</span><span>最大 ' + scFmt(max) + '</span><span>' + esc((weeks[weeks.length - 1] || {}).w || '') + ' の週</span></div>';
+}
+function scSetSite(i) { scState.site = i; scState.only = ''; scState.q = ''; renderSearch(); }
+function scSetOnly(o) { scState.only = (scState.only === o ? '' : o); renderSearch(); }
+
+function renderSearch() {
+  var sites = scData.sites, s = sites[scState.site];
+  var html = '<div class="chips sc-sites">' + sites.map(function (x, i) {
+    return '<button class="' + (i === scState.site ? 'on' : '') + '" onclick="scSetSite(' + i + ')">' + esc(x.label || x.url) + '</button>';
+  }).join('') + '</div>';
+  if (!s) { document.getElementById('sc-container').innerHTML = html; return; }
+  html += '<p class="note-s" style="margin:-6px 0 10px">' + esc(s.url) + '</p>';
+  if (s.error) html += '<div class="alert alert-error">このサイトの数字を読めませんでした：' + esc(s.error) + '<br>Search Console で、efa.platform@gmail.com がこのサイトの所有者になっているか確かめてください。</div>';
+  var c = s.cur || {}, p = s.prev || {};
+  var empty = !c.impr && !s.weeks.some(function (w) { return w.i; });
+  if (empty && !s.error) {
+    html += '<div class="alert alert-info">まだ数字がありません。Search Console に登録した直後は、数日〜数週間かかります（Google に見つけてもらい、検索で表示されてから数字が出ます）。</div>';
+  }
+  html += '<p class="sc-h">直近の28日' + (c.from ? '（' + esc(c.from) + '〜' + esc(c.to || '') + '）' : '') + 'と、その前の28日の比較</p>';
+  html += '<div class="kpis">' +
+    '<div class="kpi" style="cursor:default"><div class="n">' + scFmt(c.impr) + '</div><div class="l">表示回数（検索結果に出た回数）</div>' + scDelta(c.impr, p.impr, false) + '</div>' +
+    '<div class="kpi" style="cursor:default"><div class="n">' + scFmt(c.clicks) + '</div><div class="l">クリック（サイトに来た回数）</div>' + scDelta(c.clicks, p.clicks, false) + '</div>' +
+    '<div class="kpi" style="cursor:default"><div class="n">' + scPct(c.ctr) + '</div><div class="l">CTR（表示のうちクリックの割合）</div>' + scDelta(c.ctr, p.ctr, false, 'ctr') + '</div>' +
+    '<div class="kpi" style="cursor:default"><div class="n">' + (c.pos ? c.pos.toFixed(1) + '位' : '—') + '</div><div class="l">平均掲載順位（小さいほど上）</div>' + (c.pos && p.pos ? scDelta(c.pos, p.pos, true, 'pos') : '') + '</div></div>';
+  if (s.weeks.length) {
+    html += '<div class="sc-charts"><div class="sc-chart"><h3>週ごとの表示回数</h3>' + scBars(s.weeks, 'i') + '</div>' +
+      '<div class="sc-chart"><h3>週ごとのクリック</h3>' + scBars(s.weeks, 'c', 'c') + '</div></div>';
+  }
+  var ideas = (scData.ideas || []).filter(function (d) { return !d.site || d.site === s.url || d.site === s.label || d.site === '両方'; }).slice(0, 5);
+  html += '<p class="sc-h">💡 改善案（毎月、Claude の定期タスクが数字を読んで書きます。決めるのは事務局）</p>';
+  html += ideas.length ? '<div class="sc-ideas">' + ideas.map(function (d) {
+    var st = d.state || '未着手';
+    var cls = /済|完了|やった/.test(st) ? 't-grn' : /見送|やらない/.test(st) ? 't-gry' : /中/.test(st) ? 't-blu' : 't-org';
+    return '<div class="sc-idea"><span class="tag ' + cls + '">' + esc(st) + '</span> <span class="f">' + esc(d.date) + (d.effort ? '・手間 ' + esc(d.effort) : '') + '</span><br>' +
+      '<b>' + esc(d.idea) + '</b>' + (d.fact ? '<br><span class="f">根拠：' + esc(d.fact) + '</span>' : '') + (d.memo ? '<br><span class="f">メモ：' + esc(d.memo) + '</span>' : '') + '</div>';
+  }).join('') + '</div>' : '<p class="note-s">まだありません。数字がたまると、毎月5日ごろに足されます。状態は、作業管理のスプレッドシートの「検索_改善案」で直せます。</p>';
+  var dims = function (list, names, title) {
+    if (!list.length) return '';
+    var tot = list.reduce(function (a, x) { return a + x.i; }, 0) || 1;
+    return '<p class="sc-h">' + title + '（直近の28日・表示回数の多い順）</p><div class="chips">' + list.slice().sort(function (a, b) { return b.i - a.i; }).slice(0, 15).map(function (x) {
+      return '<button style="cursor:default" title="クリック ' + scFmt(x.c) + '">' + esc(names[x.k] || x.k.toUpperCase()) + ' ' + Math.round(x.i / tot * 100) + '%</button>';
+    }).join('') + '</div>';
+  };
+  html += dims(s.countries, SC_COUNTRY, '🌏 検索した人の国') + dims(s.devices, SC_DEVICE, '📱 機器');
+  var cnt = { '': s.queries.length, 'new': 0, gone: 0, noclick: 0, low: 0 };
+  s.queries.forEach(function (r) { Object.keys(SC_ONLY).forEach(function (o) { if (o && scOnly(r, o)) cnt[o]++; }); });
+  html += '<p class="sc-h">🔎 検索語</p><div class="chips">' + Object.keys(SC_ONLY).map(function (o) {
+    return '<button class="' + (scState.only === o ? 'on' : '') + '" onclick="scSetOnly(\'' + o + '\')">' + SC_ONLY[o] + ' ' + cnt[o] + '</button>';
+  }).join('') + '</div>' +
+    '<div class="dfilters"><input type="text" placeholder="検索語で絞りこむ…" value="' + esc(scState.q) + '" oninput="scState.q=this.value;scRenderTable()"></div>' +
+    '<p class="dcount" id="sc-count"></p><div class="dtab-wrap" id="sc-table"></div>' +
+    '<p class="note-s">見出しを押すと並べ替えます。数字は Google 検索（Search Console）のもので、約3日おくれて確定するため、3日前までを数えています。' +
+    'まれにしか検索されない語は、検索した人を守るため Google が出さないので、検索語の合計は上の数字より小さくなります。' +
+    '「表示されたがクリック0」は、検索結果に出ても選ばれていない語です（ページの題や説明を直すと変わることがあります）。</p>';
+  document.getElementById('sc-container').innerHTML = html;
+  scRenderTable();
+}
+function scOnly(r, o) {
+  if (o === 'new') return r.i > 0 && !r.pi;
+  if (o === 'gone') return !r.i && r.pi > 0;
+  if (o === 'noclick') return r.i > 0 && !r.c;
+  if (o === 'low') return r.pos > 10;
+  return true;
+}
+function scRenderTable() {
+  var s = scData.sites[scState.site], q = scState.q.toLowerCase();
+  var list = s.queries.filter(function (r) {
+    if (scState.only && !scOnly(r, scState.only)) return false;
+    if (q && r.q.toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  list = sortList(list, SC_COLS, scState);
+  document.getElementById('sc-count').textContent = list.length + ' 語' + (scState.only ? '（' + SC_ONLY[scState.only] + '）' : '');
+  if (!list.length) { document.getElementById('sc-table').innerHTML = '<div class="alert alert-info" style="margin:10px">該当する検索語はありません。</div>'; return; }
+  var max = Math.max.apply(null, list.map(function (r) { return r.i; }).concat([1]));
+  var h = '<table class="dtab"><thead><tr>' + SC_COLS.map(function (c) { return sortTh(scState, c, 'scSortBy'); }).join('') + '</tr></thead><tbody>';
+  list.slice(0, 300).forEach(function (r) {
+    var di = r.i - r.pi;
+    h += '<tr><td><b>' + esc(r.q) + '</b>' + (scOnly(r, 'new') ? ' <span class="tag t-grn">新</span>' : '') + (scOnly(r, 'gone') ? ' <span class="tag t-gry">消えた</span>' : '') + '</td>' +
+      '<td><span class="mbar" style="width:' + Math.round(r.i / max * 60) + 'px"></span> ' + scFmt(r.i) + '</td>' +
+      '<td' + (di < 0 ? ' style="color:var(--red)"' : di > 0 ? ' style="color:var(--green)"' : '') + '>' + (di > 0 ? '+' : '') + scFmt(di) + '<br><span class="sub">前 ' + scFmt(r.pi) + '</span></td>' +
+      '<td>' + scFmt(r.c) + '</td><td>' + (r.i ? scPct(r.c / r.i) : '—') + '</td>' +
+      '<td>' + (r.pos ? r.pos.toFixed(1) + '位' : '—') + (r.pp ? '<br><span class="sub">前 ' + r.pp.toFixed(1) + '位</span>' : '') + '</td></tr>';
+  });
+  h += '</tbody></table>' + (list.length > 300 ? '<p class="note-s">多いので、上の300語だけ出しています。絞りこむと、ほかの語も出ます。</p>' : '');
+  document.getElementById('sc-table').innerHTML = h;
 }
 
 // ── タブ3：ボランティア・現地スタッフ ──
