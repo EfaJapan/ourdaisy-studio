@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+Lao:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <!--
-  OurDAISY ボランティアフォーム v20（2026-11-06）
+  OurDAISY ボランティアフォーム v21（2026-12-09）
+  v21：確認の作業の注意（制作マニュアル v3.22 Ch.6）、完了報告の「気になったこと」にどの版の話かを選ぶ欄、
+       タイプB・Cを先に待っている作業を「あと○日で予約できます」と見せる（作業管理GAS v61 と組）
   ・ヘッダーにイラスト、再訪時の自動認識、はじめての方への案内
   ・作業をカードで選ぶ（言語の絞り込み・タイプ向けの印・本ができるまでの道のり）
   ・予約後の「マイ作業カード」（手順チェック・カレンダー登録）、期限の相談
@@ -175,6 +177,11 @@ textarea { resize: vertical; min-height: 110px; }
 .file-check-row input[type="checkbox"] { width: 16px; height: 16px; min-width: 16px; accent-color: var(--blue); margin-top: 2px; }
 .file-check-row span { font-size: 0.82rem; color: var(--text); line-height: 1.5; }
 .small-note { font-size: 0.74rem; color: #777; }
+.note-target { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; align-items: center; }
+.note-target .lbl { font-size: 0.78rem; color: #555; margin-right: 2px; }
+.upcoming { margin-top: 12px; }
+.upcoming ul { margin: 6px 0 4px 1.1em; padding: 0; }
+.upcoming li { margin: 3px 0; }
 
 /* 自動確認 */
 .auto-check { border: 2px solid var(--blue); border-radius: 10px; padding: 14px; margin-bottom: 14px; background: #fff; }
@@ -801,6 +808,14 @@ textarea { resize: vertical; min-height: 110px; }
 
       <!-- 日本語校正ガイド（PROOFREADING） -->
       <div id="proofGuideSection" style="display:none;">
+        <div class="info-box" style="margin-bottom:10px;">
+          📝 <strong>確認のときの注意（制作マニュアル Ch.6）</strong><br>
+          ・会話（「」）の終わりには「。」を付けません（「？」「！」はそのまま）<br>
+          　例：「だめよ。」と言いました → 「だめよ」と言いました<br>
+          ・一文40字は目安です。自然に分けられない文は、そのままで大丈夫です（報告も要りません）<br>
+          ・標準日本語の版で直すのは、4点（助数詞・文体・硬い語・不自然な言い回し）と意味の誤りだけです。やさしい日本語の版に合わせて、省いたり言いかえたりしません（人の名前・題・生き物の名前はそろえます）<br>
+          ・ほかに気になった所は、下の「気になったこと」に、どの版の話かを選んで書いてください
+        </div>
         <div class="tip-box">
           💡 <strong>確認・修正が終わったら</strong><br>
           ① 修正したWordファイルを作業フォルダに上書きアップロード<br>
@@ -850,6 +865,12 @@ textarea { resize: vertical; min-height: 110px; }
 
       <div class="field" id="notesField">
         <label class="field-label" for="notes">気になったこと・特記事項<span class="opt">（任意）</span></label>
+        <div class="note-target" id="noteTarget" style="display:none;" role="radiogroup" aria-label="どの版の話ですか">
+          <span class="lbl">どの版の話ですか：</span>
+          <button type="button" class="chip" data-t="easy" onclick="setNoteTarget('easy')">やさしい日本語版</button>
+          <button type="button" class="chip" data-t="standard" onclick="setNoteTarget('standard')">標準日本語版</button>
+          <button type="button" class="chip" data-t="both" onclick="setNoteTarget('both')">両方</button>
+        </div>
         <textarea id="notes" placeholder="作業中に気になったこと、うまくいかなかったこと、エラーが出た場合は内容などを書いてください。"></textarea>
       </div>
 
@@ -1104,6 +1125,12 @@ var JOURNEY = [
   { key: 'TTS',          icon: '🔊', label: '音声' },
   { key: 'PUBLISH',      icon: '📚', label: '公開' }
 ];
+
+// v21：確認の作業の注意（作業管理GAS v61 の PROOF_NOTE_JA・制作マニュアル v3.22 Ch.6 とそろえる）
+var PROOF_NOTE_HTML =
+  '・会話（「」）の終わりには「。」を付けません（「？」「！」はそのまま）<br>' +
+  '・一文40字は目安です。自然に分けられない文は、そのままで大丈夫です（報告も要りません）<br>' +
+  '・標準日本語の版で直すのは、4点（助数詞・文体・硬い語・不自然な言い回し）と意味の誤りだけです。やさしい日本語の版に合わせて、省いたり言いかえたりしません（人の名前・題・生き物の名前はそろえます）';
 
 // 予約後の手順チェック（マイ作業カード）
 var TASK_STEPS = {
@@ -1789,6 +1816,8 @@ function loadAvailableTasks() {
   $('taskFilters').innerHTML = '';
   $('taskList').innerHTML = '<div class="skeleton" style="height:84px;"></div><div class="skeleton" style="height:84px;"></div>';
   gasCall({ action_type: 'get_available_tasks', member_id: state.memberId, token: FORM_TOKEN }, function(res) {
+    state.upcoming = (res.status === 'ok' && res.upcoming) ? res.upcoming : [];
+    state.priorityDays = res.priority_days;
     if (res.status === 'ok' && res.tasks && res.tasks.length > 0) {
       state.tasks = res.tasks.map(normalizeTask);
       // あなたのタイプ向けを先に
@@ -1805,7 +1834,7 @@ function loadAvailableTasks() {
         }
       }
     } else if (res.status === 'ok') {
-      $('taskList').innerHTML = '<div class="empty"><span class="big">🌙</span>いま予約できる作業はありません。<br>準備ができたら、メールでお知らせします。</div>';
+      $('taskList').innerHTML = '<div class="empty"><span class="big">🌙</span>いま予約できる作業はありません。<br>準備ができたら、メールでお知らせします。</div>' + upcomingHtml();
     } else {
       $('taskList').innerHTML = '<div class="empty"><span class="big">📡</span>作業の一覧を読み込めませんでした。<br>' + esc(res.message || '') +
         '<br><button type="button" class="btn-ghost" style="margin-top:10px;" onclick="loadAvailableTasks()">もう一度読み込む</button></div>';
@@ -1878,7 +1907,24 @@ function renderTasks() {
       '<div class="tc-journey">' + journeyHtml(t.task_type) + '<div class="j-caption">この本の、いまの工程です</div></div>' +
       '</button>';
   });
-  $('taskList').innerHTML = h;
+  $('taskList').innerHTML = h + upcomingHtml();
+}
+
+// v21：タイプB・Cの方を先に待っている作業（作業管理GAS v61 の upcoming）
+var TASK_SHORT = { PROOFREADING: '日本語の確認', TTS: '音声の確認' };
+function upcomingHtml() {
+  var u = state.upcoming || [];
+  if (!u.length) return '';
+  var d = state.priorityDays;
+  var h = '<div class="info-box upcoming">⏳ <strong>もうすぐ予約できる作業</strong>' +
+    '<br><span class="small-note">日本語の確認・音声の確認は、募集のはじめの' + (d ? d + '日間' : '数日') +
+    '、その作業を選んでいるタイプB・Cの方を先にお待ちしています。そのあと、ここに出てきます。</span><ul>';
+  u.forEach(function(t) {
+    var lg = t.lang_ja || langOf(t.book_id).name || '';
+    h += '<li>' + esc(t.book_id) + (lg ? '（' + esc(lg) + '）' : '') + '【' + esc(TASK_SHORT[t.task_type] || t.task_name || '') + '】' +
+      (t.title_ja ? '仮訳：' + esc(t.title_ja) : esc(t.title || '')) + ' — <strong>あと' + (+t.opens_in_days || 1) + '日</strong>で予約できます</li>';
+  });
+  return h + '</ul></div>';
 }
 
 function pickTask(id) {
@@ -1962,6 +2008,7 @@ function showReserveComplete(res, picked) {
     journeyHtml(type) +
     '<div class="next-step-item"><span class="step-num">✉️</span><div>予約確認メールは「エファジャパン OurDAISY事務局」から、件名「【OurDAISY】作業を予約しました」ですぐに届きます。見当たらないときは、迷惑メールのフォルダも見てください。<br><span class="hint">メールが見つからなくても作業はできます。作業フォルダは、この画面とホームの「いま担当中」から開けます。</span></div></div>' +
     (TASK_APP_GUIDE[type] ? '<div class="next-step-item" style="margin-top:8px;"><span class="step-num">🛠</span><div><strong>この作業で使うアプリ</strong><br>' + TASK_APP_GUIDE[type] + '</div></div>' : '') +
+    (type === 'PROOFREADING' ? '<div class="next-step-item" style="margin-top:8px;"><span class="step-num">📝</span><div><strong>確認のときの注意</strong><br>' + PROOF_NOTE_HTML + '</div></div>' : '') +
     (steps.length ? '<div style="margin-top:10px;font-weight:700;font-size:0.84rem;color:var(--blue-d);">✅ 進め方（チェックしながら進められます）</div><div class="steps-check">' + stepsHtml + '</div>' : '') +
     (folderUrl ? '<div class="next-step-item"><span class="step-num">💡</span><div>作業フォルダは、Googleにログインした状態で開いてください。ファイルは右クリック→「ダウンロード」で1つずつ保存し、名前は変えずに使ってください。</div></div>' +
       '<a class="btn-primary" style="margin:6px 0 4px;" href="' + esc(folderUrl) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">📁 Googleドライブの作業フォルダを開く</a>' : '') +
@@ -2016,6 +2063,8 @@ function loadMyTask() {
   $('noTaskMsg').style.display = 'none';
   $('notesField').style.display = '';
   $('notes').placeholder = '作業中に気になったこと、うまくいかなかったこと、エラーが出た場合は内容などを書いてください。';
+  setNoteTarget('');
+  $('noteTarget').style.display = 'none';
 
   gasCall({ action_type: 'get_my_task', member_id: state.memberId, token: FORM_TOKEN }, function(res) {
     if (res.status === 'ok' && res.task_id) {
@@ -2024,6 +2073,8 @@ function loadMyTask() {
       runAutoCheck(false);
       if (res.task_type === 'PROOFREADING')   // 提案4：40字は目安（分けられない文の報告は要らない）
         $('notes').placeholder = '気になったことがあれば書いてください。一文40字は目安なので、分けられなかった文は書かなくても大丈夫です。';
+      // v21：日本語の版が2つある作業では、どの版の話かを選べる（選ばなくても送れる）
+      if (['PROOFREADING', 'DAISY', 'TTS'].indexOf(res.task_type) >= 0) $('noteTarget').style.display = 'flex';
     } else if (res.status === 'ok') {
       showNoTask();
     } else {
@@ -2118,14 +2169,24 @@ function submitComplete() {
   doSubmitComplete();
 }
 
+// v21：「気になったこと」がどの版の話か（もう一度押すと外れる）
+function setNoteTarget(t) {
+  state.noteTarget = (t && state.noteTarget !== t) ? t : '';
+  document.querySelectorAll('#noteTarget .chip').forEach(function(b) {
+    var on = b.getAttribute('data-t') === state.noteTarget;
+    b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); b.setAttribute('role', 'radio');
+  });
+}
+
 function doSubmitComplete() {
   var task = state.currentTask;
   setBtnLoading('completeBtnText', true);
   gasCall({ action_type: 'complete_task', email: state.email, member_id: state.memberId,
-            task_id: task.task_id, notes: $('notes').value, token: FORM_TOKEN }, function(res) {
+            task_id: task.task_id, notes: $('notes').value, note_target: state.noteTarget || '', token: FORM_TOKEN }, function(res) {
     setBtnLoading('completeBtnText', false);
     if (res.status === 'ok') {
       $('notes').value = '';
+      setNoteTarget('');
       store('od_steps_' + task.task_id, null);
       showCompleteWithClosing(res, task);
     } else {
