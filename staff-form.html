@@ -214,6 +214,8 @@ tr:hover td { background: var(--blue-l); }
 .dp .row { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; align-items:center; }
 .dp .btn { padding:6px 12px; font-size:0.8rem; }
 .dp .ok { color:var(--green); font-weight:700; }
+.dp-warn { background:#FDECEA; border-radius:6px; padding:6px 10px; margin:6px 0; font-size:0.8rem; color:#7F1D1D; }
+.dp-warn ul { margin:4px 0 0; padding-left:1.2em; } .dp-warn li { margin:3px 0; }
 .dp .ng { color:var(--red); }
 .lnk { color:var(--blue); text-decoration:underline; cursor:pointer; background:none; border:none; padding:0; font:inherit; }
 .st { display:inline-block; padding:1px 8px; border-radius:20px; font-size:0.72rem; font-weight:700; white-space:nowrap; }
@@ -1662,7 +1664,7 @@ function spin(id, label) {
   if (el) el.innerHTML = '<div class="spinner-wrap"><span class="loading" style="border-top-color:var(--blue);border-color:var(--blue-m)"></span> ' + label + '</div>';
 }
 function oldGasMsg(id) {
-  document.getElementById(id).innerHTML = '<div class="alert alert-error">作業管理の GAS の staff_admin.gs が古い版です。v1.4.0（GAS v63）にすると表示されます。</div>';
+  document.getElementById(id).innerHTML = '<div class="alert alert-error">作業管理の GAS の staff_admin.gs が古い版です。v1.4.1（GAS v64）にすると表示されます。</div>';
 }
 // 書き込みの操作は POST（長い文を送るため）
 function gasPost(data, callback) {
@@ -1736,6 +1738,7 @@ setInterval(function () {
 function dpHtml(q) {
   var s = dpState[q.id] || {}, d = q.draft, h = '<div class="dp" id="dp-' + esc(q.id) + '">';
   if (s.step === 'done') return h + '<div class="ok">✅ ' + esc(s.msg || '対応しました') + '</div></div>';
+  h += dpWarn(q, s);
   if (d && d.questions && d.questions.length) h += '<div class="lbl">判断してほしいこと</div><ol>' + d.questions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
   if (d && d.suggest) h += '<div class="lbl">Claude の案</div><div class="sug">' + esc(d.suggest) + (d.reason ? '<div class="why">根拠：' + esc(d.reason) + '</div>' : '') + '</div>';
   else h += '<div class="why">' + (d ? '案はありません。' : '案はまだありません（15分ごとの処理で作ります）。') +
@@ -1743,7 +1746,9 @@ function dpHtml(q) {
   if (s.step === 'preview' || (s.step === 'busy' && s.answer)) {
     h += '<div class="lbl">本人への返事（直してから送れます）</div><textarea id="dpa-' + esc(q.id) + '" rows="7">' + esc(s.answer) + '</textarea>' +
          '<div class="row"><label><input type="checkbox" id="dpr-' + esc(q.id) + '" checked> この判断を回答ルールに加える（次から Claude が同じ質問に答えます）</label></div>' +
-         '<div class="row"><button class="btn btn-primary" ' + (s.step === 'busy' ? 'disabled' : '') + ' onclick="dpSend(\'' + esc(q.id) + '\')">この文で送る</button>' +
+         (dpNeedConfirm(s) ? '<div class="row"><label style="color:#B71C1C;font-weight:700"><input type="checkbox" id="dpc-' + esc(q.id) + '"' + (s.confirmed ? ' checked' : '') +
+            ' onchange="dpGet(\'' + esc(q.id) + '\').confirmed=this.checked;document.getElementById(\'dps-' + esc(q.id) + '\').disabled=!this.checked"> 上のメールを確かめました。まだ答えていないので、重ねて送ってよい</label></div>' : '') +
+         '<div class="row"><button class="btn btn-primary" id="dps-' + esc(q.id) + '" ' + (s.step === 'busy' || (dpNeedConfirm(s) && !s.confirmed) ? 'disabled' : '') + ' onclick="dpSend(\'' + esc(q.id) + '\')">この文で送る</button>' +
          '<button class="btn btn-outline" onclick="dpBack(\'' + esc(q.id) + '\')">判断を書き直す</button>' + (s.step === 'busy' ? ' <span class="loading" style="border-top-color:var(--blue);border-color:var(--blue-m)"></span> 送っています…' : '') + '</div>';
   } else {
     var dec = s.decision != null ? s.decision : (d && d.suggest ? d.suggest : '');
@@ -1755,6 +1760,20 @@ function dpHtml(q) {
   }
   if (s.err) h += '<div class="ng">' + esc(s.err) + '</div>';
   return h + '</div>';
+}
+// 二重の返事を防ぐ：この人に、問い合わせのあとで送ったメール・あとから来た問い合わせ
+function dpPrior(q, s) { return (s && s.prior) || (q.draft && q.draft.prior) || null; }
+function dpNeedConfirm(s) { var p = s && s.prior; return !!(p && ((p.manual && p.manual.length) || p.unchecked)); }
+function dpWarn(q, s) {
+  var p = dpPrior(q, s), h = '';
+  if (p && p.self && p.self.length) h += '<li>この問い合わせへの返事は、もう送られています：' + p.self.map(function (m) { return esc(m.date) + '「' + esc(m.subject) + '」'; }).join('、') + '</li>';
+  if (p && p.manual && p.manual.length) h += '<li>問い合わせのあとで、この人にメールを送っています：' + p.manual.slice(0, 3).map(function (m) {
+      return '<br>' + esc(m.date) + '「' + esc(m.subject) + '」<small>' + esc(m.snippet.slice(0, 80)) + '</small>'; }).join('') + '<br>もう答えていたら「もう対応した」を押してください。</li>';
+  if (p && p.unchecked) h += '<li>送信済みのメールを確かめられませんでした（' + esc(p.unchecked) + '）。メールで答えていないか確かめてください。</li>';
+  var later = (OV.inquiries || []).filter(function (x) { return x.id !== q.id && x.member === q.member && x.date > q.date && (!q.book_id || !x.book_id || x.book_id === q.book_id); });
+  if (later.length) h += '<li>この人から、あとで別の問い合わせ・報告が来ています（解決していないか確かめてください）：' + later.slice(0, 3).map(function (x) {
+      return '<br><button class="lnk" onclick="iqOpen(\'' + esc(x.id) + '\')">' + esc(x.id) + '</button> ' + esc(x.text.replace(/\s+/g, ' ').slice(0, 60)); }).join('') + '</li>';
+  return h ? '<div class="dp-warn">⚠ 二重の返事にならないように<ul>' + h + '</ul></div>' : '';
 }
 function dpRefresh(id) {
   document.querySelectorAll('[id="dp-' + id + '"]').forEach(function (el) {
@@ -1769,10 +1788,15 @@ function dpPreview(id) {
   if (!s.decision) { s.err = '判断を書いてください'; dpRefresh(id); return; }
   s.step = 'busy'; s.busyMsg = '返事の文をつくっています（20秒ほど）'; dpRefresh(id);
   gasPost({ action_type: 'get_library_members', view: 'op', op: 'inq_preview', id: id, decision: s.decision }, function (res) {
-    if (res.status === 'ok') { s.step = 'preview'; s.answer = res.answer; }
+    if (res.status === 'ok' && res.already) { s.step = 'done'; s.msg = dpAlreadyMsg(res.prior); dpMark(id, '対応済', '（返事は送信済み）'); }
+    else if (res.status === 'ok') { s.step = 'preview'; s.answer = res.answer; s.prior = res.prior || null; s.confirmed = false; }
     else { s.step = 'edit'; s.err = res.message || '作れませんでした'; }
     dpRefresh(id);
   });
+}
+function dpAlreadyMsg(p) {
+  var m = p && p.self && p.self[0];
+  return 'この問い合わせへの返事は、もう送られていました' + (m ? '（' + m.date + '「' + m.subject + '」）' : '') + '。重ねて送らず、「対応済」に直しました';
 }
 function dpBack(id) { var s = dpGet(id); s.step = 'edit'; s.err = ''; dpRefresh(id); }
 function dpSend(id) {
@@ -1780,9 +1804,12 @@ function dpSend(id) {
   s.answer = a ? a.value.trim() : s.answer; s.err = '';
   if (!s.answer) { s.err = '返事の文が空です'; dpRefresh(id); return; }
   var addRule = r ? r.checked : true;
+  if (dpNeedConfirm(s) && !s.confirmed) { s.err = '送ったらしいメールを確かめて、印を付けてから送ってください'; dpRefresh(id); return; }
   s.step = 'busy'; dpRefresh(id);
-  gasPost({ action_type: 'get_library_members', view: 'op', op: 'inq_send', id: id, answer: s.answer, decision: s.decision, add_rule: addRule }, function (res) {
-    if (res.status === 'ok') { s.step = 'done'; s.msg = '返事を送りました' + (res.rule ? '（回答ルール ' + res.rule + ' に加えました）' : ''); dpMark(id, '対応済', '運用管理者（管理画面）'); }
+  gasPost({ action_type: 'get_library_members', view: 'op', op: 'inq_send', id: id, answer: s.answer, decision: s.decision, add_rule: addRule, confirm_prior: !!s.confirmed }, function (res) {
+    if (res.status === 'ok' && res.already) { s.step = 'done'; s.msg = dpAlreadyMsg(res.prior); dpMark(id, '対応済', '（返事は送信済み）'); }
+    else if (res.status === 'ok' && res.need_confirm) { s.step = 'preview'; s.prior = res.prior; s.confirmed = false; s.err = 'この人に送ったメールが見つかりました。確かめて、印を付けてから送ってください（まだ送っていません）'; }
+    else if (res.status === 'ok') { s.step = 'done'; s.msg = '返事を送りました' + (res.rule ? '（回答ルール ' + res.rule + ' に加えました）' : ''); dpMark(id, '対応済', '運用管理者（管理画面）'); }
     else { s.step = 'preview'; s.err = res.message || '送れませんでした'; }
     dpRefresh(id);
   });
