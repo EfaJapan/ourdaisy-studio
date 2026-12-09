@@ -184,6 +184,43 @@ tr:hover td { background: var(--blue-l); }
 .publish-book-title { font-size: 0.88rem; color: var(--text); margin-top: 2px; }
 .publish-status { font-size: 0.72rem; color: var(--gray); margin-top: 3px; }
 
+/* ── 2026-12-09：全体・問い合わせ・改修提案 ── */
+.ov-turn { border:2px solid var(--blue); border-radius:10px; padding:12px 14px; margin-bottom:16px; background:#FAFCFF; }
+.ov-turn h3 { font-size:0.95rem; color:var(--blue-d); margin:0 0 8px; }
+.ov-turn h4 { font-size:0.82rem; color:var(--text); margin:10px 0 4px; }
+.ov-turn ul { margin:0; padding-left:1.2em; font-size:0.83rem; }
+.ov-turn li { margin:3px 0; }
+.ov-none { font-size:0.85rem; color:var(--green); font-weight:700; }
+.ov-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:16px; }
+.ov-card { background:var(--white); border:1.5px solid var(--blue-m); border-radius:10px; padding:12px; cursor:pointer; text-align:left; font-family:inherit; display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; }
+.ov-card:hover { border-color:var(--blue); box-shadow:var(--shadow); }
+.ov-card .t { font-size:0.86rem; font-weight:700; color:var(--blue-d); margin-bottom:4px; }
+.ov-card .n { font-size:1.3rem; font-weight:700; color:var(--blue-d); }
+.ov-card .s { font-size:0.74rem; color:var(--gray); line-height:1.5; }
+.ov-rule { font-size:0.8rem; color:var(--text); border-left:4px solid var(--blue-m); padding:8px 12px; background:var(--blue-l); border-radius:6px; line-height:1.6; }
+.lnk { color:var(--blue); text-decoration:underline; cursor:pointer; background:none; border:none; padding:0; font:inherit; }
+.st { display:inline-block; padding:1px 8px; border-radius:20px; font-size:0.72rem; font-weight:700; white-space:nowrap; }
+.st-wait { background:#FDECEA; color:#B71C1C; }
+.st-claude { background:var(--green-l); color:#1A5C38; }
+.st-seki { background:#E3F2FD; color:#1565C0; }
+.st-log { background:#F0F0F0; color:var(--gray); }
+.pr-高 { background:#FDECEA; color:#B71C1C; } .pr-中 { background:#FFF3CD; color:#856404; } .pr-低 { background:#F0F0F0; color:var(--gray); }
+.iq-filters { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px; font-size:0.8rem; }
+.iq-filters button { border:1.5px solid var(--blue-m); background:var(--white); border-radius:20px; padding:4px 10px; font-family:inherit; font-size:0.76rem; cursor:pointer; }
+.iq-filters button.on { background:var(--blue); color:var(--white); border-color:var(--blue); }
+.iq-filters input[type=search], .iq-filters select { padding:4px 8px; border:1.5px solid var(--blue-m); border-radius:8px; font-family:inherit; font-size:0.8rem; }
+.iq-detail td { background:#FAFCFF; }
+.iq-detail .box { white-space:pre-wrap; font-size:0.8rem; line-height:1.6; margin:4px 0 10px; padding:8px 10px; background:var(--white); border:1px solid #E5EFF8; border-radius:6px; max-height:420px; overflow:auto; }
+tr.iq-row { cursor:pointer; }
+.pp-card { border:1.5px solid var(--blue-m); border-radius:10px; padding:12px 14px; margin-bottom:12px; background:var(--white); }
+.pp-card .h { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:0.85rem; }
+.pp-card .h b { color:var(--blue-d); }
+.pp-card ol { margin:8px 0 4px; padding-left:1.4em; font-size:0.83rem; }
+.pp-card li { margin:3px 0; }
+.pp-card .qids { font-size:0.74rem; color:var(--gray); line-height:1.8; }
+.pp-card .full { white-space:pre-wrap; font-size:0.8rem; line-height:1.6; margin-top:8px; padding:10px; background:#FAFCFF; border:1px solid #E5EFF8; border-radius:6px; max-height:600px; overflow:auto; }
+@media (max-width: 640px) { .iq-col-sm { display:none; } }
+
 /* ── 2026-12-07：進捗ダッシュボード（管理者向け）・図書館の会員 ── */
 .tab-content.wide { max-width: 1400px; }
 .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-bottom:14px; }
@@ -272,16 +309,19 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 
 <!-- タブナビ -->
 <div class="tab-nav">
-  <button class="tab-btn active" onclick="switchTab('register', this)">📥 書籍登録</button>
+  <button class="tab-btn active" onclick="switchTab('overview', this)">🏠 全体</button>
+  <button class="tab-btn" onclick="switchTab('register', this)">📥 書籍登録</button>
   <button class="tab-btn" onclick="switchTab('publish', this)">✅ ライブラリ公開</button>
   <button class="tab-btn" onclick="switchTab('dashboard', this)">📊 進捗ダッシュボード</button>
+  <button class="tab-btn" onclick="switchTab('inquiries', this)">💬 問い合わせ</button>
+  <button class="tab-btn" onclick="switchTab('proposals', this)">🛠 改修提案</button>
   <button class="tab-btn" onclick="switchTab('members', this)">👥 ボランティア</button>
   <button class="tab-btn" onclick="switchTab('libmembers', this)">📖 図書館の会員</button>
   <button class="tab-btn" onclick="switchTab('search', this)">🔍 検索</button>
 </div>
 
 <!-- ══ タブ1：書籍登録 ══ -->
-<div class="tab-content active" id="tab-register">
+<div class="tab-content" id="tab-register">
   <div class="card">
     <div class="card-header"><h2>📥 新規書籍を登録する</h2></div>
     <div class="card-body">
@@ -434,6 +474,48 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
   </div>
 </div>
 
+<!-- ══ 全体（2026-12-09） ══ -->
+<div class="tab-content wide active" id="tab-overview">
+  <div class="card">
+    <div class="card-header">
+      <h2>🏠 全体</h2>
+      <span class="sub" id="ov-gen" style="margin-left:12px;"></span>
+      <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadOverview()">🔄 更新</button>
+    </div>
+    <div class="card-body">
+      <div id="ov-container"><div class="spinner-wrap">🏠 データを読み込み中...</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 問い合わせ（2026-12-09） ══ -->
+<div class="tab-content wide" id="tab-inquiries">
+  <div class="card">
+    <div class="card-header">
+      <h2>💬 ボランティアからの問い合わせ・報告</h2>
+      <span class="sub" id="iq-gen" style="margin-left:12px;"></span>
+      <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadInquiries()">🔄 更新</button>
+    </div>
+    <div class="card-body">
+      <div id="iq-container"><div class="spinner-wrap">💬 データを読み込み中...</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 改修提案（2026-12-09） ══ -->
+<div class="tab-content wide" id="tab-proposals">
+  <div class="card">
+    <div class="card-header">
+      <h2>🛠 アプリ・システムの改修提案</h2>
+      <span class="sub" id="pp-gen" style="margin-left:12px;"></span>
+      <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadProposals()">🔄 更新</button>
+    </div>
+    <div class="card-body">
+      <div id="pp-container"><div class="spinner-wrap">🛠 データを読み込み中...</div></div>
+    </div>
+  </div>
+</div>
+
 <!-- ══ タブ6：Google 検索での見え方（2026-12-07） ══ -->
 <div class="tab-content wide" id="tab-search">
   <div class="card">
@@ -549,6 +631,9 @@ function switchTab(tabId, btn) {
   if (tabId === 'publish'   && !readyLoaded)   { loadReadyBooks(); }
   if (tabId === 'libmembers' && !lmLoaded)     { loadLibMembers(); }
   if (tabId === 'search'     && !scLoaded)     { loadSearch(); }
+  if (tabId === 'overview'   && !ovLoaded)     { loadOverview(); }
+  if (tabId === 'inquiries'  && !iqLoaded)     { loadInquiries(); }
+  if (tabId === 'proposals'  && !ppLoaded)     { loadProposals(); }
 }
 
 // ════════════════════════════════════════════════════════
@@ -1534,6 +1619,216 @@ function hideErr(id) { var el=document.getElementById(id); if(el) el.classList.r
 function esc(str) {
   return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
+
+// ════════════════════════════════════════════════════════
+// 2026-12-09：全体・問い合わせ・改修提案（作業管理GAS staff_admin.gs v1.3.0）
+// ════════════════════════════════════════════════════════
+var ovLoaded = false, iqLoaded = false, ppLoaded = false;
+var iqData = [], ppData = [], ppMinDays = 14;
+var iqState = { grp: 'turn', kind: '', q: '', ai: false, open: {}, sort: 'date', dir: -1 };
+
+function goTab(tabId) {
+  var btn = document.querySelector('.tab-btn[onclick*="\'' + tabId + '\'"]');
+  if (btn) switchTab(tabId, btn);
+  window.scrollTo(0, 0);
+}
+function spin(id, label) {
+  document.getElementById(id).innerHTML =
+    '<div class="spinner-wrap"><span class="loading" style="border-top-color:var(--blue);border-color:var(--blue-m)"></span> ' + label + '</div>';
+}
+function oldGasMsg(id) {
+  document.getElementById(id).innerHTML = '<div class="alert alert-error">作業管理の GAS の staff_admin.gs が古い版です。v1.3.0（GAS v62）にすると表示されます。</div>';
+}
+function errMsg(id, res) {
+  document.getElementById(id).innerHTML = '<div class="alert alert-error">データの取得に失敗しました: ' + esc(res.message || '') + '</div>';
+}
+// 問い合わせの状況を4つに分ける
+function iqGroup(q) {
+  if (q.status === '判断待ち' || q.status === '要回答') return 'turn';
+  if (q.status === '対応済') return /事務局/.test(q.responder) || (q.responder && !/AI|Claude/i.test(q.responder)) ? 'seki' : 'claude';
+  return 'log';
+}
+var IQ_GRP = { turn: ['関さんの番', 'st-wait'], claude: ['Claude が返事', 'st-claude'], seki: ['関さんの判断で返事', 'st-seki'], log: ['記録のみ', 'st-log'] };
+function iqBadge(q) {
+  var g = IQ_GRP[iqGroup(q)];
+  return '<span class="st ' + g[1] + '" title="' + esc(q.status + (q.responder ? '／' + q.responder : '')) + '">' + (q.status === '判断待ち' ? '判断待ち' : q.status === '要回答' ? '要回答' : g[0]) + '</span>';
+}
+
+// ── 全体 ──
+function loadOverview() {
+  ovLoaded = false; spin('ov-container', 'データを読み込み中...');
+  gasCall({ action_type: 'get_library_members', view: 'overview', token: FORM_TOKEN }, function (res) {
+    ovLoaded = true;
+    if (res.status === 'ok' && res.books) { renderOverview(res); }
+    else if (res.status === 'ok') { oldGasMsg('ov-container'); }
+    else { errMsg('ov-container', res); }
+  });
+}
+function renderOverview(r) {
+  document.getElementById('ov-gen').textContent = '（' + r.generated + ' 時点）';
+  var b = r.books, turn = '', n = 0;
+  function sec(title, items, fn) {
+    if (!items || !items.length) return '';
+    n += items.length;
+    return '<h4>' + title + '（' + items.length + '）</h4><ul>' + items.map(fn).join('') + '</ul>';
+  }
+  turn += sec('判断を待っている問い合わせ', r.inq_wait, function (q) {
+    return '<li><button class="lnk" onclick="iqOpen(\'' + esc(q.id) + '\')">' + esc(q.id) + '</button> ' + esc(q.kind) +
+      (q.book_id ? '・' + esc(q.book_id) : '') + '（' + esc(q.date.slice(0, 10)) + '）' + (q.status === '要回答' ? ' <span class="st st-log">処理前</span>' : '') +
+      '<br><small>' + esc(q.text) + '</small></li>';
+  });
+  turn += sec('指示を待っている改修提案', r.prop_wait, function (p) {
+    return '<li><button class="lnk" onclick="ppOpen(\'' + esc(p.id) + '\')">' + esc(p.id) + '</button>（' + esc(p.date) + '・' + (p.count || 0) + '件から）' +
+      (p.items.length ? '<br><small>' + p.items.map(function (it) { return (it.priority ? '【' + esc(it.priority) + '】' : '') + esc(it.title); }).join('／') + '</small>' : '') + '</li>';
+  });
+  turn += sec('Claude の公開前点検で「要確認」になった本', b.prepub_hold, function (x) {
+    return '<li><button class="lnk" onclick="goTab(\'publish\')">' + esc(x.book_id) + '</button> ' + esc(x.title) +
+      (x.prepub && x.prepub.result ? '<br><small>' + esc(x.prepub.result) + '</small>' : '') + '</li>';
+  });
+  turn += sec('公開待ちの本（点検に回す）', b.ready, function (x) {
+    return '<li><button class="lnk" onclick="goTab(\'publish\')">' + esc(x.book_id) + '</button> ' + esc(x.title) + '</li>';
+  });
+  var html = '<div class="ov-turn"><h3>👤 関さんの番</h3>' + (n ? turn : '<div class="ov-none">いま関さんの判断を待っているものはありません。</div>') + '</div>';
+  var i30 = r.inq_30 || {};
+  function card(tab, title, num, sub) {
+    return '<button class="ov-card" onclick="goTab(\'' + tab + '\')"><div class="t">' + title + '</div>' +
+      (num !== '' ? '<div class="n">' + num + '</div>' : '') + '<div class="s">' + sub + '</div></button>';
+  }
+  html += '<div class="ov-cards">' +
+    card('dashboard', '📊 進捗ダッシュボード', b.total + ' 冊', '公開済み ' + b.published + '・点検中 ' + b.prepub_run.length +
+         '<br>期限切れ ' + b.overdue.length + '・募集が止まっている ' + b.stuck.length) +
+    card('inquiries', '💬 問い合わせ（30日）', (i30.total || 0) + ' 件', 'Claude が返事 ' + (i30.claude || 0) + '・関さんの判断で返事 ' + (i30.sekii || 0) +
+         '<br>記録のみ ' + (i30.log || 0) + '・待ち ' + r.inq_wait.length + '<br><small>Claude 自身の点検の記録は数えていません</small>') +
+    card('proposals', '🛠 改修提案', r.prop_total + ' 回', '指示待ち ' + r.prop_wait.length + (r.prop_next ? '<br>次にメールが出るのは早くて ' + esc(r.prop_next) : '')) +
+    card('members', '👥 ボランティア', '', '担当の数・最後の完了・最終ログイン') +
+    card('libmembers', '📖 図書館の会員', '', '会員の属性と利用の状況') +
+    card('search', '🔍 検索', '', 'Google 検索での見え方（毎週月曜に更新）') +
+    '</div>';
+  html += '<div class="ov-rule"><b>配布版（アプリ・マニュアル）の更新のきまり（2026-12-09）</b><br>' +
+    '・ダウンロードサイトに上げる版は、月に1回にまとめます。<br>' +
+    '・すぐに出すのは次のときだけ：①本が開かない・音が出ない・ページが抜ける　②子どもを誤解させたり傷つけたりする読み・訳　③同じ不具合が5冊以上で起きている<br>' +
+    '・Claude の点検で使う道具の直しは、Claude の側で続けます（関さんへの連絡は要りません）。<br>' +
+    '・改修提案のメールは14日に1回までです。</div>';
+  document.getElementById('ov-container').innerHTML = html;
+}
+
+// ── 問い合わせ ──
+function loadInquiries(cb) {
+  iqLoaded = false; spin('iq-container', 'データを読み込み中...');
+  gasCall({ action_type: 'get_library_members', view: 'inquiries', token: FORM_TOKEN }, function (res) {
+    iqLoaded = true;
+    if (res.status === 'ok' && res.inquiries) {
+      iqData = res.inquiries;
+      document.getElementById('iq-gen').textContent = '（' + res.generated + ' 時点・' + iqData.length + '件）';
+      renderInquiries(); if (cb) cb();
+    } else if (res.status === 'ok') { oldGasMsg('iq-container'); }
+    else { errMsg('iq-container', res); }
+  });
+}
+var IQ_COLS = [
+  { k: 'date', l: '受付', v: function (q) { return q.date; }, d: -1 },
+  { k: 'id', l: '番号', v: function (q) { return q.id; }, d: -1 },
+  { k: 'kind', l: '種類', v: function (q) { return q.kind; } },
+  { k: 'book', l: '書籍', v: function (q) { return q.book_id; } },
+  { k: 'member', l: '名前', v: function (q) { return q.member; } },
+  { k: 'st', l: '状況', v: function (q) { return ['turn', 'seki', 'claude', 'log'].indexOf(iqGroup(q)); } },
+  { k: 'done', l: '対応', v: function (q) { return q.done_at; }, d: -1 }
+];
+function iqSort(k) { sortToggle(iqState, IQ_COLS, k); renderInquiries(); }
+function iqSet(k, v) { iqState[k] = v; renderInquiries(); }
+function iqToggle(id) { iqState.open[id] = !iqState.open[id]; renderInquiries(); }
+function iqOpen(id) {
+  goTab('inquiries');
+  var go = function () {
+    iqState.grp = ''; iqState.kind = ''; iqState.ai = true; iqState.q = id; iqState.open = {}; iqState.open[id] = true; renderInquiries();
+  };
+  if (iqData.length) go(); else loadInquiries(go);
+}
+function renderInquiries() {
+  var kinds = {}, cnt = { '': 0, turn: 0, claude: 0, seki: 0, log: 0 };
+  iqData.forEach(function (q) {
+    if (!iqState.ai && q.kind === 'AI制作チェック') return;
+    kinds[q.kind] = 1; cnt[''] += 1; cnt[iqGroup(q)] += 1;
+  });
+  var q = iqState.q.trim().toLowerCase();
+  var list = iqData.filter(function (x) {
+    if (!iqState.ai && x.kind === 'AI制作チェック' && !(q && x.id.toLowerCase() === q)) return false;
+    if (iqState.grp && iqGroup(x) !== iqState.grp) return false;
+    if (iqState.kind && x.kind !== iqState.kind) return false;
+    if (q && (x.id + ' ' + x.book_id + ' ' + x.member + ' ' + x.text + ' ' + x.answer + ' ' + x.proposal).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  list = sortList(list, IQ_COLS, iqState);
+  var f = '<div class="iq-filters">' + [['turn', '関さんの番'], ['claude', 'Claude が返事'], ['seki', '関さんの判断で返事'], ['log', '記録のみ'], ['', 'すべて']].map(function (g) {
+      return '<button class="' + (iqState.grp === g[0] ? 'on' : '') + '" onclick="iqSet(\'grp\',\'' + g[0] + '\')">' + g[1] + ' ' + cnt[g[0]] + '</button>';
+    }).join('') +
+    '<select onchange="iqSet(\'kind\', this.value)"><option value="">種類：すべて</option>' + Object.keys(kinds).sort().map(function (k) {
+      return '<option' + (iqState.kind === k ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select>' +
+    '<input type="search" placeholder="番号・書籍・名前・本文で探す" value="' + esc(iqState.q) + '" oninput="iqState.q=this.value;renderInquiries();this.focus();" id="iq-q">' +
+    '<label style="font-size:0.76rem"><input type="checkbox" ' + (iqState.ai ? 'checked' : '') + ' onchange="iqSet(\'ai\', this.checked)"> Claude 自身の点検の記録（AI制作チェック）も出す</label></div>';
+  var rows = list.map(function (x) {
+    var open = iqState.open[x.id];
+    var r = '<tr class="iq-row" onclick="iqToggle(\'' + esc(x.id) + '\')"><td>' + esc(x.date.slice(0, 16)) + '</td><td>' + esc(x.id) + '</td><td>' + esc(x.kind) +
+      '</td><td>' + esc(x.book_id) + '</td><td class="iq-col-sm">' + esc(x.member) + '</td><td>' + iqBadge(x) + '</td><td class="iq-col-sm">' + esc(x.done_at.slice(0, 16)) + '</td></tr>';
+    if (open) {
+      r += '<tr class="iq-detail"><td colspan="7">' +
+        '<div><b>内容</b>' + (x.work ? '（' + esc(x.work) + '）' : '') + (x.category ? '　分類：' + esc(x.category) : '') + '</div><div class="box">' + esc(x.text || '（なし）') + '</div>' +
+        '<div><b>回答</b>' + (x.responder ? '（' + esc(x.responder) + '）' : '') + '</div><div class="box">' + esc(x.answer || (iqGroup(x) === 'turn' ? '（まだ返事をしていません。判断の依頼メールに返信すると、Claude が返事を送ります）' : '（なし）')) + '</div>' +
+        (x.proposal ? '<div>改修提案：<button class="lnk" onclick="event.stopPropagation();ppOpen(\'' + esc(x.proposal) + '\')">' + esc(x.proposal) + '</button></div>' : '') +
+        '</td></tr>';
+    }
+    return r;
+  }).join('');
+  var ae = document.activeElement, refocus = ae && ae.id === 'iq-q', pos = refocus ? ae.selectionStart : 0;
+  document.getElementById('iq-container').innerHTML = f + '<p style="font-size:0.78rem;margin:0 0 6px">' + list.length + ' 件（行を押すと本文と回答が開きます）</p>' +
+    '<div class="table-wrap"><table><tr>' + IQ_COLS.map(function (c) {
+      var th = sortTh(iqState, c, 'iqSort');
+      return (c.k === 'member' || c.k === 'done') ? th.replace('<th class="', '<th class="iq-col-sm ') : th;
+    }).join('') + '</tr>' + (rows || '<tr><td colspan="7">当てはまる記録はありません。</td></tr>') + '</table></div>';
+  if (refocus) { var el = document.getElementById('iq-q'); el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} }
+}
+
+// ── 改修提案 ──
+var ppOpenId = {};
+function loadProposals(cb) {
+  ppLoaded = false; spin('pp-container', 'データを読み込み中...');
+  gasCall({ action_type: 'get_library_members', view: 'proposals', token: FORM_TOKEN }, function (res) {
+    ppLoaded = true;
+    if (res.status === 'ok' && res.proposals) {
+      ppData = res.proposals; ppMinDays = res.min_days || 14;
+      document.getElementById('pp-gen').textContent = '（' + ppData.length + '回・メールは' + ppMinDays + '日に1回まで）';
+      renderProposals(); if (cb) cb();
+    } else if (res.status === 'ok') { oldGasMsg('pp-container'); }
+    else { errMsg('pp-container', res); }
+  });
+}
+function ppOpen(id) {
+  goTab('proposals');
+  var go = function () { ppOpenId = {}; ppOpenId[id] = true; renderProposals();
+    var el = document.getElementById('pp-' + id); if (el) el.scrollIntoView({ block: 'start' }); };
+  if (ppData.length) go(); else loadProposals(go);
+}
+function ppToggle(id) { ppOpenId[id] = !ppOpenId[id]; renderProposals(); }
+function renderProposals() {
+  if (!ppData.length) { document.getElementById('pp-container').innerHTML = '<p>まだ改修提案はありません。</p>'; return; }
+  var html = '<p style="font-size:0.8rem;margin:0 0 10px">問い合わせ・報告がたまると、Claude が改修の提案をまとめてメールで送ります（前の提案から' + ppMinDays +
+    '日たつまでは送りません。Claude 自身の点検の記録は、送るかどうかの件数には数えません）。実装は関さんの指示のあとです。</p>';
+  html += ppData.map(function (p) {
+    var wait = /指示待ち/.test(p.status), st = wait ? 'st-wait' : /実装済|対応済|完了/.test(p.status) ? 'st-claude' : 'st-log';
+    return '<div class="pp-card" id="pp-' + esc(p.id) + '"><div class="h"><b>' + esc(p.id) + '</b><span>' + esc(p.date) + '</span><span>' + (p.count || 0) +
+      '件から</span><span class="st ' + st + '">' + esc(p.status || '—') + '</span>' +
+      '<button class="btn btn-outline" style="margin-left:auto;padding:3px 10px;font-size:0.74rem" onclick="ppToggle(\'' + esc(p.id) + '\')">' + (ppOpenId[p.id] ? '本文を閉じる' : '本文を見る') + '</button></div>' +
+      (p.items.length ? '<ol>' + p.items.map(function (it) {
+        return '<li>' + (it.priority ? '<span class="st pr-' + esc(it.priority) + '">' + esc(it.priority) + '</span> ' : '') + esc(it.title) + '</li>'; }).join('') + '</ol>' : '') +
+      (ppOpenId[p.id] ? '<div class="qids">もとの問い合わせ：' + p.qids.map(function (q) {
+          return '<button class="lnk" onclick="iqOpen(\'' + esc(q) + '\')">' + esc(q) + '</button>'; }).join('、') + '</div><div class="full">' + esc(p.text) + '</div>' : '') +
+      '</div>';
+  }).join('');
+  document.getElementById('pp-container').innerHTML = html;
+}
+
+// 開いたときは「全体」から
+loadOverview();
 </script>
 </body>
 </html>
