@@ -184,23 +184,41 @@ tr:hover td { background: var(--blue-l); }
 .publish-book-title { font-size: 0.88rem; color: var(--text); margin-top: 2px; }
 .publish-status { font-size: 0.72rem; color: var(--gray); margin-top: 3px; }
 
-/* ── 2026-12-09：全体・問い合わせ・改修提案 ── */
-.ov-turn { border:2px solid var(--blue); border-radius:10px; padding:12px 14px; margin-bottom:16px; background:#FAFCFF; }
-.ov-turn h3 { font-size:0.95rem; color:var(--blue-d); margin:0 0 8px; }
-.ov-turn h4 { font-size:0.82rem; color:var(--text); margin:10px 0 4px; }
-.ov-turn ul { margin:0; padding-left:1.2em; font-size:0.83rem; }
-.ov-turn li { margin:3px 0; }
-.ov-none { font-size:0.85rem; color:var(--green); font-weight:700; }
-.ov-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:16px; }
-.ov-card { background:var(--white); border:1.5px solid var(--blue-m); border-radius:10px; padding:12px; cursor:pointer; text-align:left; font-family:inherit; display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; }
-.ov-card:hover { border-color:var(--blue); box-shadow:var(--shadow); }
-.ov-card .t { font-size:0.86rem; font-weight:700; color:var(--blue-d); margin-bottom:4px; }
-.ov-card .n { font-size:1.3rem; font-weight:700; color:var(--blue-d); }
-.ov-card .s { font-size:0.74rem; color:var(--gray); line-height:1.5; }
-.ov-rule { font-size:0.8rem; color:var(--text); border-left:4px solid var(--blue-m); padding:8px 12px; background:var(--blue-l); border-radius:6px; line-height:1.6; }
+/* ── 2026-12-09：全体・問い合わせ・改修提案（v2：運用管理者が画面で答える） ── */
+.ov-gen-stale { color:var(--gray); }
+.ov-sec { border-radius:10px; padding:12px 14px; margin-bottom:14px; }
+.ov-turn { border:2px solid var(--blue); background:#FAFCFF; }
+.ov-later { border:1.5px solid var(--blue-m); background:var(--white); }
+.ov-sec h3 { font-size:0.98rem; color:var(--blue-d); margin:0 0 8px; }
+.ov-sec h4 { font-size:0.84rem; color:var(--text); margin:12px 0 6px; }
+.ov-sec .lead { font-size:0.78rem; color:var(--gray); margin:-4px 0 8px; line-height:1.6; }
+.ov-none { font-size:0.86rem; color:var(--green); font-weight:700; }
+.ov-list { margin:0; padding-left:1.2em; font-size:0.83rem; } .ov-list li { margin:3px 0; }
+.ov-sum { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; }
+.ov-sum button { border:1.5px solid var(--blue-m); background:var(--white); border-radius:8px; padding:7px 10px; font-family:inherit; font-size:0.78rem; cursor:pointer; text-align:left; line-height:1.45; }
+.ov-sum button:hover { border-color:var(--blue); }
+.ov-sum b { color:var(--blue-d); font-size:0.95rem; }
+.ov-rule { font-size:0.76rem; color:var(--gray); line-height:1.6; margin:4px 0 0; }
+.q-card { border:1.5px solid var(--blue-m); border-radius:10px; background:var(--white); padding:10px 12px; margin-bottom:10px; }
+.q-head { font-size:0.82rem; display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; }
+.q-head b { color:var(--blue-d); }
+.q-text { white-space:pre-wrap; font-size:0.83rem; line-height:1.6; margin:6px 0; padding:8px 10px; background:#F7FAFD; border-radius:6px; max-height:9.6em; overflow:hidden; position:relative; }
+.q-text.open { max-height:none; }
+.lnk.q-more { font-size:0.76rem; }
+.dp { border-top:1px dashed var(--blue-m); margin-top:8px; padding-top:8px; font-size:0.83rem; }
+.dp .lbl { font-weight:700; color:var(--blue-d); font-size:0.8rem; margin:6px 0 3px; }
+.dp ol { margin:0 0 4px; padding-left:1.4em; }
+.dp .sug { background:#FFF8E1; border-radius:6px; padding:6px 10px; }
+.dp .why { color:var(--gray); font-size:0.76rem; margin-top:3px; }
+.dp textarea { width:100%; box-sizing:border-box; font-family:inherit; font-size:0.85rem; line-height:1.6; padding:8px; border:1.5px solid var(--blue-m); border-radius:8px; min-height:4.5em; }
+.dp .row { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; align-items:center; }
+.dp .btn { padding:6px 12px; font-size:0.8rem; }
+.dp .ok { color:var(--green); font-weight:700; }
+.dp .ng { color:var(--red); }
 .lnk { color:var(--blue); text-decoration:underline; cursor:pointer; background:none; border:none; padding:0; font:inherit; }
 .st { display:inline-block; padding:1px 8px; border-radius:20px; font-size:0.72rem; font-weight:700; white-space:nowrap; }
 .st-wait { background:#FDECEA; color:#B71C1C; }
+.st-work { background:#FFF3CD; color:#856404; }
 .st-claude { background:var(--green-l); color:#1A5C38; }
 .st-seki { background:#E3F2FD; color:#1565C0; }
 .st-log { background:#F0F0F0; color:var(--gray); }
@@ -215,10 +233,12 @@ tr.iq-row { cursor:pointer; }
 .pp-card { border:1.5px solid var(--blue-m); border-radius:10px; padding:12px 14px; margin-bottom:12px; background:var(--white); }
 .pp-card .h { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:0.85rem; }
 .pp-card .h b { color:var(--blue-d); }
-.pp-card ol { margin:8px 0 4px; padding-left:1.4em; font-size:0.83rem; }
-.pp-card li { margin:3px 0; }
+.pp-card ol { margin:8px 0 4px; padding-left:1.4em; font-size:0.84rem; }
+.pp-card li { margin:4px 0; }
 .pp-card .qids { font-size:0.74rem; color:var(--gray); line-height:1.8; }
 .pp-card .full { white-space:pre-wrap; font-size:0.8rem; line-height:1.6; margin-top:8px; padding:10px; background:#FAFCFF; border:1px solid #E5EFF8; border-radius:6px; max-height:600px; overflow:auto; }
+.pp-act { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.pp-act .btn { padding:5px 12px; font-size:0.78rem; }
 @media (max-width: 640px) { .iq-col-sm { display:none; } }
 
 /* ── 2026-12-07：進捗ダッシュボード（管理者向け）・図書館の会員 ── */
@@ -1621,11 +1641,16 @@ function esc(str) {
 }
 
 // ════════════════════════════════════════════════════════
-// 2026-12-09：全体・問い合わせ・改修提案（作業管理GAS staff_admin.gs v1.3.0）
+// 2026-12-09：全体・問い合わせ・改修提案（v2。作業管理GAS staff_admin.gs v1.4.0）
+//   ・全体の1回の読み込みで、問い合わせ・改修提案のタブの中身も受け取る
+//   ・前回の表示をすぐ出し、裏で新しくする（このブラウザに控えを置く）。画面を開いている間は2分ごとに新しくする
+//   ・判断待ちの問い合わせに、運用管理者がこの画面で答えて返事を送る。改修提案は「進めてよい／見送る／もう直っている」
 // ════════════════════════════════════════════════════════
-var ovLoaded = false, iqLoaded = false, ppLoaded = false;
-var iqData = [], ppData = [], ppMinDays = 14;
+var OV = null, ovLoaded = false, iqLoaded = false, ppLoaded = false, ovBusy = false;
+var OV_CACHE = 'efa_ov_cache_v2';
 var iqState = { grp: 'turn', kind: '', q: '', ai: false, open: {}, sort: 'date', dir: -1 };
+var ppOpenId = {};
+var dpState = {};   // 問い合わせ番号 → { step:'edit'|'preview'|'busy'|'done', decision, answer, msg }
 
 function goTab(tabId) {
   var btn = document.querySelector('.tab-btn[onclick*="\'' + tabId + '\'"]');
@@ -1633,105 +1658,248 @@ function goTab(tabId) {
   window.scrollTo(0, 0);
 }
 function spin(id, label) {
-  document.getElementById(id).innerHTML =
-    '<div class="spinner-wrap"><span class="loading" style="border-top-color:var(--blue);border-color:var(--blue-m)"></span> ' + label + '</div>';
+  var el = document.getElementById(id);
+  if (el) el.innerHTML = '<div class="spinner-wrap"><span class="loading" style="border-top-color:var(--blue);border-color:var(--blue-m)"></span> ' + label + '</div>';
 }
 function oldGasMsg(id) {
-  document.getElementById(id).innerHTML = '<div class="alert alert-error">作業管理の GAS の staff_admin.gs が古い版です。v1.3.0（GAS v62）にすると表示されます。</div>';
+  document.getElementById(id).innerHTML = '<div class="alert alert-error">作業管理の GAS の staff_admin.gs が古い版です。v1.4.0（GAS v63）にすると表示されます。</div>';
 }
-function errMsg(id, res) {
-  document.getElementById(id).innerHTML = '<div class="alert alert-error">データの取得に失敗しました: ' + esc(res.message || '') + '</div>';
+// 書き込みの操作は POST（長い文を送るため）
+function gasPost(data, callback) {
+  data.admin_key = getAdminKey(); data.token = FORM_TOKEN;
+  if (!data.admin_key) { callback({ status: 'error', message: '管理者キーが入力されていません。' }); return; }
+  fetch(GAS_URL, { method: 'POST', body: JSON.stringify(data) })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (res && res.message === 'unauthorized') { clearAdminKey(); res.message = '管理者キーが正しくありません。ページを再読み込みしてください。'; }
+      callback(res);
+    })
+    .catch(function () { callback({ status: 'error', message: 'ネットワークエラーが発生しました。もう一度押してください。' }); });
 }
-// 問い合わせの状況を4つに分ける
+function editing() {   // 書きかけの欄があるときは、自動で新しくしない
+  var a = document.activeElement;
+  if (a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && a.type !== 'checkbox'))) return true;
+  return Object.keys(dpState).some(function (k) { return dpState[k].step === 'preview' || dpState[k].step === 'busy'; });
+}
+
+// 問い合わせの状況の分け方
 function iqGroup(q) {
-  if (q.status === '判断待ち' || q.status === '要回答') return 'turn';
-  if (q.status === '対応済') return /事務局/.test(q.responder) || (q.responder && !/AI|Claude/i.test(q.responder)) ? 'seki' : 'claude';
+  if (q.status === '判断待ち') return 'turn';
+  if (q.status === '要回答') return 'work';
+  if (q.status === '対応済') return /事務局|運用管理者/.test(q.responder) || (q.responder && !/AI|Claude/i.test(q.responder)) ? 'seki' : 'claude';
   return 'log';
 }
-var IQ_GRP = { turn: ['関さんの番', 'st-wait'], claude: ['Claude が返事', 'st-claude'], seki: ['関さんの判断で返事', 'st-seki'], log: ['記録のみ', 'st-log'] };
-function iqBadge(q) {
-  var g = IQ_GRP[iqGroup(q)];
-  return '<span class="st ' + g[1] + '" title="' + esc(q.status + (q.responder ? '／' + q.responder : '')) + '">' + (q.status === '判断待ち' ? '判断待ち' : q.status === '要回答' ? '要回答' : g[0]) + '</span>';
+var IQ_GRP = { turn: ['運用管理者の番', 'st-wait'], work: ['Claude が処理中', 'st-work'], claude: ['Claude が返事', 'st-claude'],
+               seki: ['運用管理者の判断で返事', 'st-seki'], log: ['記録のみ', 'st-log'] };
+function iqBadge(q) { var g = IQ_GRP[iqGroup(q)]; return '<span class="st ' + g[1] + '" title="' + esc(q.status + (q.responder ? '／' + q.responder : '')) + '">' + g[0] + '</span>'; }
+
+// ── 読み込み（全体・問い合わせ・改修提案で共通） ──
+function loadOverview(silent) {
+  if (ovBusy) return;
+  if (!OV) {
+    try { var c = JSON.parse(localStorage.getItem(OV_CACHE) || 'null'); if (c && c.generated) { OV = c; OV._stale = true; renderAll(); } } catch (e) {}
+  }
+  if (!OV && !silent) { spin('ov-container', 'データを読み込み中...'); }
+  ovBusy = true; setGen();
+  gasCall({ action_type: 'get_library_members', view: 'overview', token: FORM_TOKEN }, function (res) {
+    ovBusy = false;
+    if (res.status === 'ok' && res.books && res.inquiries) {
+      OV = res; ovLoaded = iqLoaded = ppLoaded = true;
+      try { var keep = JSON.parse(JSON.stringify(res)); localStorage.setItem(OV_CACHE, JSON.stringify(keep)); } catch (e) {}
+      renderAll();
+    } else if (res.status === 'ok') {
+      ['ov-container', 'iq-container', 'pp-container'].forEach(oldGasMsg);
+    } else if (!OV) {
+      document.getElementById('ov-container').innerHTML = '<div class="alert alert-error">データの取得に失敗しました: ' + esc(res.message || '') + '</div>';
+    } else { setGen('（新しくできませんでした：' + (res.message || '') + '）'); }
+  });
+}
+function loadInquiries() { if (OV) renderInquiries(); loadOverview(true); }
+function loadProposals() { if (OV) renderProposals(); loadOverview(true); }
+function setGen(extra) {
+  var t = OV ? (OV._stale ? '前回 ' + OV.generated + ' の表示' : OV.generated + ' 時点') : '';
+  var s = '（' + t + (ovBusy ? '・更新中…' : '') + (extra || '') + '）';
+  ['ov-gen', 'iq-gen', 'pp-gen'].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = t ? s : ''; });
+}
+function renderAll() {
+  setGen();
+  if (editing()) { return; }
+  renderOverview();
+  if (document.getElementById('iq-container')) renderInquiries();
+  if (document.getElementById('pp-container')) renderProposals();
+}
+setInterval(function () {
+  if (document.visibilityState === 'visible' && !editing() && OV) loadOverview(true);
+}, 120000);
+
+// ── 判断の欄（全体と問い合わせのタブで共通） ──
+function dpHtml(q) {
+  var s = dpState[q.id] || {}, d = q.draft, h = '<div class="dp" id="dp-' + esc(q.id) + '">';
+  if (s.step === 'done') return h + '<div class="ok">✅ ' + esc(s.msg || '対応しました') + '</div></div>';
+  if (d && d.questions && d.questions.length) h += '<div class="lbl">判断してほしいこと</div><ol>' + d.questions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+  if (d && d.suggest) h += '<div class="lbl">Claude の案</div><div class="sug">' + esc(d.suggest) + (d.reason ? '<div class="why">根拠：' + esc(d.reason) + '</div>' : '') + '</div>';
+  else h += '<div class="why">' + (d ? '案はありません。' : '案はまだありません（15分ごとの処理で作ります）。') +
+            ' <button class="lnk" onclick="dpDraft(\'' + esc(q.id) + '\')">いま案をつくる</button></div>';
+  if (s.step === 'preview' || (s.step === 'busy' && s.answer)) {
+    h += '<div class="lbl">本人への返事（直してから送れます）</div><textarea id="dpa-' + esc(q.id) + '" rows="7">' + esc(s.answer) + '</textarea>' +
+         '<div class="row"><label><input type="checkbox" id="dpr-' + esc(q.id) + '" checked> この判断を回答ルールに加える（次から Claude が同じ質問に答えます）</label></div>' +
+         '<div class="row"><button class="btn btn-primary" ' + (s.step === 'busy' ? 'disabled' : '') + ' onclick="dpSend(\'' + esc(q.id) + '\')">この文で送る</button>' +
+         '<button class="btn btn-outline" onclick="dpBack(\'' + esc(q.id) + '\')">判断を書き直す</button>' + (s.step === 'busy' ? ' <span class="loading" style="border-top-color:var(--blue);border-color:var(--blue-m)"></span> 送っています…' : '') + '</div>';
+  } else {
+    var dec = s.decision != null ? s.decision : (d && d.suggest ? d.suggest : '');
+    h += '<div class="lbl">運用管理者の判断（案のままでよければ、そのまま）</div><textarea id="dpd-' + esc(q.id) + '" rows="3" placeholder="例：直さなくてよい／標準の Word はこちらで直す">' + esc(dec) + '</textarea>' +
+         '<div class="row"><button class="btn btn-primary" ' + (s.step === 'busy' ? 'disabled' : '') + ' onclick="dpPreview(\'' + esc(q.id) + '\')">返事の文をつくる</button>' +
+         '<button class="btn btn-outline" ' + (s.step === 'busy' ? 'disabled' : '') + ' onclick="dpClose(\'' + esc(q.id) + '\',\'handled\')" title="メールなどで、もう本人に答えたとき">もう対応した</button>' +
+         '<button class="btn btn-outline" ' + (s.step === 'busy' ? 'disabled' : '') + ' onclick="dpClose(\'' + esc(q.id) + '\',\'none\')">返事は要らない</button>' +
+         (s.step === 'busy' ? ' <span class="loading" style="border-top-color:var(--blue);border-color:var(--blue-m)"></span> ' + esc(s.busyMsg || '') : '') + '</div>';
+  }
+  if (s.err) h += '<div class="ng">' + esc(s.err) + '</div>';
+  return h + '</div>';
+}
+function dpRefresh(id) {
+  document.querySelectorAll('[id="dp-' + id + '"]').forEach(function (el) {
+    var q = (OV.inquiries || []).filter(function (x) { return x.id === id; })[0];
+    if (q) el.outerHTML = dpHtml(q);
+  });
+}
+function dpGet(id) { return dpState[id] || (dpState[id] = {}); }
+function dpReadDecision(id) { var el = document.getElementById('dpd-' + id); return el ? el.value.trim() : (dpGet(id).decision || ''); }
+function dpPreview(id) {
+  var s = dpGet(id); s.decision = dpReadDecision(id); s.err = '';
+  if (!s.decision) { s.err = '判断を書いてください'; dpRefresh(id); return; }
+  s.step = 'busy'; s.busyMsg = '返事の文をつくっています（20秒ほど）'; dpRefresh(id);
+  gasPost({ action_type: 'get_library_members', view: 'op', op: 'inq_preview', id: id, decision: s.decision }, function (res) {
+    if (res.status === 'ok') { s.step = 'preview'; s.answer = res.answer; }
+    else { s.step = 'edit'; s.err = res.message || '作れませんでした'; }
+    dpRefresh(id);
+  });
+}
+function dpBack(id) { var s = dpGet(id); s.step = 'edit'; s.err = ''; dpRefresh(id); }
+function dpSend(id) {
+  var s = dpGet(id), a = document.getElementById('dpa-' + id), r = document.getElementById('dpr-' + id);
+  s.answer = a ? a.value.trim() : s.answer; s.err = '';
+  if (!s.answer) { s.err = '返事の文が空です'; dpRefresh(id); return; }
+  var addRule = r ? r.checked : true;
+  s.step = 'busy'; dpRefresh(id);
+  gasPost({ action_type: 'get_library_members', view: 'op', op: 'inq_send', id: id, answer: s.answer, decision: s.decision, add_rule: addRule }, function (res) {
+    if (res.status === 'ok') { s.step = 'done'; s.msg = '返事を送りました' + (res.rule ? '（回答ルール ' + res.rule + ' に加えました）' : ''); dpMark(id, '対応済', '運用管理者（管理画面）'); }
+    else { s.step = 'preview'; s.err = res.message || '送れませんでした'; }
+    dpRefresh(id);
+  });
+}
+function dpClose(id, how) {
+  var s = dpGet(id); s.decision = dpReadDecision(id); s.err = '';
+  s.step = 'busy'; s.busyMsg = '記録しています'; dpRefresh(id);
+  gasPost({ action_type: 'get_library_members', view: 'op', op: 'inq_close', id: id, how: how, note: s.decision }, function (res) {
+    if (res.status === 'ok') { s.step = 'done'; s.msg = how === 'handled' ? '「対応済」にしました' : '「記録のみ」にしました（返事は送りません）';
+      dpMark(id, res.status_after || (how === 'handled' ? '対応済' : '記録のみ'), how === 'handled' ? '運用管理者（管理画面：別の方法で対応済み）' : '運用管理者（管理画面：返事は不要）'); }
+    else { s.step = 'edit'; s.err = res.message || '記録できませんでした'; }
+    dpRefresh(id);
+  });
+}
+function dpDraft(id) {
+  var s = dpGet(id); s.step = 'busy'; s.busyMsg = '案をつくっています（20秒ほど）'; s.err = ''; dpRefresh(id);
+  gasPost({ action_type: 'get_library_members', view: 'op', op: 'inq_draft', id: id }, function (res) {
+    s.step = 'edit';
+    if (res.status === 'ok' && res.draft) { (OV.inquiries || []).forEach(function (q) { if (q.id === id) q.draft = res.draft; }); s.decision = null; }
+    else s.err = res.message || '案を作れませんでした';
+    dpRefresh(id);
+  });
+}
+function dpMark(id, status, responder) {   // 手元の表示を先に変える（次の読み込みで本番の値になる）
+  (OV.inquiries || []).forEach(function (q) { if (q.id === id) { q.status = status; q.responder = responder; } });
+  try { localStorage.removeItem(OV_CACHE); } catch (e) {}
+  setTimeout(function () { renderOverview(); renderInquiries(); }, 0);   // ほかのタブの数も変える
+}
+function dpSaveInputs() {   // 描き直す前に、書きかけの判断・返事を覚えておく
+  document.querySelectorAll('textarea[id^="dpd-"]').forEach(function (el) { dpGet(el.id.slice(4)).decision = el.value; });
+  document.querySelectorAll('textarea[id^="dpa-"]').forEach(function (el) { dpGet(el.id.slice(4)).answer = el.value; });
 }
 
 // ── 全体 ──
-function loadOverview() {
-  ovLoaded = false; spin('ov-container', 'データを読み込み中...');
-  gasCall({ action_type: 'get_library_members', view: 'overview', token: FORM_TOKEN }, function (res) {
-    ovLoaded = true;
-    if (res.status === 'ok' && res.books) { renderOverview(res); }
-    else if (res.status === 'ok') { oldGasMsg('ov-container'); }
-    else { errMsg('ov-container', res); }
+function qCard(q) {
+  return '<div class="q-card"><div class="q-head"><b>' + esc(q.id) + '</b><span>' + esc(q.kind) + '</span>' +
+    (q.book_id ? '<span>' + esc(q.book_id) + '</span>' : '') + '<span>' + esc(q.member) + '</span><span>' + esc(q.date.slice(0, 10)) + '</span></div>' +
+    '<div class="q-text" id="qt-' + esc(q.id) + '">' + esc(q.text) + '</div>' +
+    (q.text.length > 140 ? '<button class="lnk q-more" onclick="var e=document.getElementById(\'qt-' + esc(q.id) + '\');e.classList.toggle(\'open\');this.textContent=e.classList.contains(\'open\')?\'たたむ\':\'全文を見る\'">全文を見る</button>' : '') +
+    dpHtml(q) + '</div>';
+}
+function renderOverview() {
+  var r = OV; if (!r) return;
+  dpSaveInputs();
+  var b = r.books || {}, inq = r.inquiries || [], props = r.proposals || [];
+  var wait = inq.filter(function (q) { return q.status === '判断待ち' || (dpState[q.id] && dpState[q.id].step === 'done'); });
+  var n = wait.length + (b.prepub_hold || []).length + (b.ready || []).length;
+  var h = '<div class="ov-sec ov-turn"><h3>👤 運用管理者の番（' + n + '）</h3>';
+  if (!n) h += '<div class="ov-none">いま運用管理者の番はありません。</div>';
+  if (wait.length) h += '<h4>判断を待っている問い合わせ（' + wait.length + '）</h4><div class="lead">Claude が回答ルールで答えられなかったものです。判断を書いて「返事の文をつくる」→ 確かめて「この文で送る」。</div>' + wait.map(qCard).join('');
+  if ((b.prepub_hold || []).length) h += '<h4>Claude の公開前点検で「要確認」になった本（' + b.prepub_hold.length + '）</h4><ul class="ov-list">' + b.prepub_hold.map(function (x) {
+    return '<li><button class="lnk" onclick="goTab(\'publish\')">' + esc(x.book_id) + '</button> ' + esc(x.title) + (x.prepub && x.prepub.result ? '<br><small>' + esc(x.prepub.result) + '</small>' : '') + '</li>'; }).join('') + '</ul>';
+  if ((b.ready || []).length) h += '<h4>公開待ちの本（「ライブラリ公開」で点検に回す）（' + b.ready.length + '）</h4><ul class="ov-list">' + b.ready.map(function (x) {
+    return '<li><button class="lnk" onclick="goTab(\'publish\')">' + esc(x.book_id) + '</button> ' + esc(x.title) + '</li>'; }).join('') + '</ul>';
+  h += '</div>';
+  var pw = props.filter(function (p) { return p.state === 'wait'; });
+  h += '<div class="ov-sec ov-later"><h3>🗂 急がないもの：改修提案（' + pw.length + '）</h3>' +
+       '<div class="lead">問い合わせから Claude がまとめた、アプリ・マニュアル・フォームの直しの候補です。「進めてよい」にしたものを、月に1回の配布版でまとめて直します。決めなくても、ほかの作業は止まりません。</div>';
+  h += pw.length ? pw.map(ppCard).join('') : '<div class="ov-none">決めてほしい提案はありません。</div>';
+  h += '</div>';
+  var i30 = r.inq_30 || {};
+  h += '<div class="ov-sum">' +
+    '<button onclick="goTab(\'dashboard\')">📊 本 <b>' + (b.total || 0) + '</b> 冊<br>公開済み ' + (b.published || 0) + '・期限切れ ' + (b.overdue || []).length + '・募集が止まっている ' + (b.stuck || []).length + '</button>' +
+    '<button onclick="goTab(\'inquiries\')">💬 問い合わせ（30日） <b>' + (i30.total || 0) + '</b> 件<br>Claude が返事 ' + (i30.claude || 0) + '・運用管理者 ' + (i30.sekii || 0) + '・処理中 ' + (i30.working || 0) + '</button>' +
+    '<button onclick="goTab(\'proposals\')">🛠 改修提案 <b>' + props.length + '</b> 回<br>' + (r.prop_next ? '次のメールは早くて ' + esc(r.prop_next) : 'メールは' + (r.min_days || 14) + '日に1回まで') + '</button>' +
+    '<button onclick="goTab(\'members\')">👥 ボランティア</button><button onclick="goTab(\'libmembers\')">📖 図書館の会員</button><button onclick="goTab(\'search\')">🔍 検索</button>' +
+    '</div>' + (r.books_error ? '<div class="alert alert-warn">' + esc(r.books_error) + '</div>' : '') +
+    '<p class="ov-rule">配布版（アプリ・マニュアル）は月に1回にまとめて出します。すぐ出すのは、本が開かない・音が出ない・ページが抜ける／子どもを誤解させたり傷つけたりする読み・訳／同じ不具合が5冊以上、のときだけです。</p>';
+  document.getElementById('ov-container').innerHTML = h;
+}
+
+// ── 改修提案 ──
+function ppCard(p) {
+  var st = { wait: ['決めてください', 'st-wait'], go: ['進めてよい（次の月の配布版）', 'st-seki'], hold: ['見送り', 'st-log'], done: ['済', 'st-claude'] }[p.state] || ['', 'st-log'];
+  var act = p.state === 'wait' ? '<div class="pp-act" id="ppa-' + esc(p.id) + '">' +
+      '<button class="btn btn-primary" onclick="ppSet(\'' + esc(p.id) + '\',\'go\')">進めてよい</button>' +
+      '<button class="btn btn-outline" onclick="ppSet(\'' + esc(p.id) + '\',\'hold\')">見送る</button>' +
+      '<button class="btn btn-outline" onclick="ppSet(\'' + esc(p.id) + '\',\'done\')">もう直っている</button></div>' : '';
+  return '<div class="pp-card" id="pp-' + esc(p.id) + '"><div class="h"><b>' + esc(p.id) + '</b><span>' + esc(String(p.date).slice(0, 10)) + '</span><span>問い合わせ ' + (p.count || 0) +
+    '件から</span><span class="st ' + st[1] + '" title="' + esc(p.status) + '">' + st[0] + '</span>' +
+    '<button class="lnk" style="margin-left:auto;font-size:0.76rem" onclick="ppToggle(\'' + esc(p.id) + '\')">' + (ppOpenId[p.id] ? '本文を閉じる' : '本文を見る') + '</button></div>' +
+    (p.items.length ? '<ol>' + p.items.map(function (it) {
+      return '<li>' + (it.priority ? '<span class="st pr-' + esc(it.priority) + '">' + esc(it.priority) + '</span> ' : '') + esc(it.title) + '</li>'; }).join('') + '</ol>' : '') +
+    act +
+    (ppOpenId[p.id] ? '<div class="qids">状況：' + esc(p.status) + '<br>もとの問い合わせ：' + p.qids.map(function (q) {
+        return '<button class="lnk" onclick="iqOpen(\'' + esc(q) + '\')">' + esc(q) + '</button>'; }).join('、') + '</div><div class="full">' + esc(p.text) + '</div>' : '') +
+    '</div>';
+}
+function ppSet(id, to) {
+  var box = document.getElementById('ppa-' + id); if (box) box.innerHTML = '<span class="loading" style="border-top-color:var(--blue);border-color:var(--blue-m)"></span> 記録しています…';
+  gasPost({ action_type: 'get_library_members', view: 'op', op: 'prop_set', id: id, to: to }, function (res) {
+    if (res.status === 'ok') {
+      (OV.proposals || []).forEach(function (p) { if (p.id === id) { p.status = res.status_text || p.status; p.state = res.state; } });
+      try { localStorage.removeItem(OV_CACHE); } catch (e) {}
+      renderOverview(); renderProposals();
+    } else if (box) box.innerHTML = '<span class="ng" style="color:var(--red)">' + esc(res.message || '記録できませんでした') + '</span>';
   });
 }
-function renderOverview(r) {
-  document.getElementById('ov-gen').textContent = '（' + r.generated + ' 時点）';
-  var b = r.books, turn = '', n = 0;
-  function sec(title, items, fn) {
-    if (!items || !items.length) return '';
-    n += items.length;
-    return '<h4>' + title + '（' + items.length + '）</h4><ul>' + items.map(fn).join('') + '</ul>';
-  }
-  turn += sec('判断を待っている問い合わせ', r.inq_wait, function (q) {
-    return '<li><button class="lnk" onclick="iqOpen(\'' + esc(q.id) + '\')">' + esc(q.id) + '</button> ' + esc(q.kind) +
-      (q.book_id ? '・' + esc(q.book_id) : '') + '（' + esc(q.date.slice(0, 10)) + '）' + (q.status === '要回答' ? ' <span class="st st-log">処理前</span>' : '') +
-      '<br><small>' + esc(q.text) + '</small></li>';
-  });
-  turn += sec('指示を待っている改修提案', r.prop_wait, function (p) {
-    return '<li><button class="lnk" onclick="ppOpen(\'' + esc(p.id) + '\')">' + esc(p.id) + '</button>（' + esc(p.date) + '・' + (p.count || 0) + '件から）' +
-      (p.items.length ? '<br><small>' + p.items.map(function (it) { return (it.priority ? '【' + esc(it.priority) + '】' : '') + esc(it.title); }).join('／') + '</small>' : '') + '</li>';
-  });
-  turn += sec('Claude の公開前点検で「要確認」になった本', b.prepub_hold, function (x) {
-    return '<li><button class="lnk" onclick="goTab(\'publish\')">' + esc(x.book_id) + '</button> ' + esc(x.title) +
-      (x.prepub && x.prepub.result ? '<br><small>' + esc(x.prepub.result) + '</small>' : '') + '</li>';
-  });
-  turn += sec('公開待ちの本（点検に回す）', b.ready, function (x) {
-    return '<li><button class="lnk" onclick="goTab(\'publish\')">' + esc(x.book_id) + '</button> ' + esc(x.title) + '</li>';
-  });
-  var html = '<div class="ov-turn"><h3>👤 関さんの番</h3>' + (n ? turn : '<div class="ov-none">いま関さんの判断を待っているものはありません。</div>') + '</div>';
-  var i30 = r.inq_30 || {};
-  function card(tab, title, num, sub) {
-    return '<button class="ov-card" onclick="goTab(\'' + tab + '\')"><div class="t">' + title + '</div>' +
-      (num !== '' ? '<div class="n">' + num + '</div>' : '') + '<div class="s">' + sub + '</div></button>';
-  }
-  html += '<div class="ov-cards">' +
-    card('dashboard', '📊 進捗ダッシュボード', b.total + ' 冊', '公開済み ' + b.published + '・点検中 ' + b.prepub_run.length +
-         '<br>期限切れ ' + b.overdue.length + '・募集が止まっている ' + b.stuck.length) +
-    card('inquiries', '💬 問い合わせ（30日）', (i30.total || 0) + ' 件', 'Claude が返事 ' + (i30.claude || 0) + '・関さんの判断で返事 ' + (i30.sekii || 0) +
-         '<br>記録のみ ' + (i30.log || 0) + '・待ち ' + r.inq_wait.length + '<br><small>Claude 自身の点検の記録は数えていません</small>') +
-    card('proposals', '🛠 改修提案', r.prop_total + ' 回', '指示待ち ' + r.prop_wait.length + (r.prop_next ? '<br>次にメールが出るのは早くて ' + esc(r.prop_next) : '')) +
-    card('members', '👥 ボランティア', '', '担当の数・最後の完了・最終ログイン') +
-    card('libmembers', '📖 図書館の会員', '', '会員の属性と利用の状況') +
-    card('search', '🔍 検索', '', 'Google 検索での見え方（毎週月曜に更新）') +
-    '</div>';
-  html += '<div class="ov-rule"><b>配布版（アプリ・マニュアル）の更新のきまり（2026-12-09）</b><br>' +
-    '・ダウンロードサイトに上げる版は、月に1回にまとめます。<br>' +
-    '・すぐに出すのは次のときだけ：①本が開かない・音が出ない・ページが抜ける　②子どもを誤解させたり傷つけたりする読み・訳　③同じ不具合が5冊以上で起きている<br>' +
-    '・Claude の点検で使う道具の直しは、Claude の側で続けます（関さんへの連絡は要りません）。<br>' +
-    '・改修提案のメールは14日に1回までです。</div>';
-  document.getElementById('ov-container').innerHTML = html;
+function ppOpen(id) { goTab('proposals'); ppOpenId = {}; ppOpenId[id] = true; renderProposals(); var el = document.getElementById('pp-' + id); if (el) el.scrollIntoView({ block: 'start' }); }
+function ppToggle(id) { ppOpenId[id] = !ppOpenId[id]; renderOverview(); renderProposals(); }
+function renderProposals() {
+  if (!OV) return;
+  var list = OV.proposals || [];
+  var html = '<p style="font-size:0.8rem;margin:0 0 10px;line-height:1.6">問い合わせ・報告がたまると、Claude が直しの候補をまとめます（メールは前の提案から' + (OV.min_days || 14) +
+    '日たつまで送りません。Claude 自身の点検の記録は、送るかどうかの件数に数えません）。<br>「進めてよい」にしたものを、月に1回の配布版でまとめて直します。</p>';
+  html += list.length ? list.map(ppCard).join('') : '<p>まだ改修提案はありません。</p>';
+  document.getElementById('pp-container').innerHTML = html;
 }
 
 // ── 問い合わせ ──
-function loadInquiries(cb) {
-  iqLoaded = false; spin('iq-container', 'データを読み込み中...');
-  gasCall({ action_type: 'get_library_members', view: 'inquiries', token: FORM_TOKEN }, function (res) {
-    iqLoaded = true;
-    if (res.status === 'ok' && res.inquiries) {
-      iqData = res.inquiries;
-      document.getElementById('iq-gen').textContent = '（' + res.generated + ' 時点・' + iqData.length + '件）';
-      renderInquiries(); if (cb) cb();
-    } else if (res.status === 'ok') { oldGasMsg('iq-container'); }
-    else { errMsg('iq-container', res); }
-  });
-}
 var IQ_COLS = [
   { k: 'date', l: '受付', v: function (q) { return q.date; }, d: -1 },
   { k: 'id', l: '番号', v: function (q) { return q.id; }, d: -1 },
   { k: 'kind', l: '種類', v: function (q) { return q.kind; } },
   { k: 'book', l: '書籍', v: function (q) { return q.book_id; } },
   { k: 'member', l: '名前', v: function (q) { return q.member; } },
-  { k: 'st', l: '状況', v: function (q) { return ['turn', 'seki', 'claude', 'log'].indexOf(iqGroup(q)); } },
+  { k: 'st', l: '状況', v: function (q) { return ['turn', 'work', 'seki', 'claude', 'log'].indexOf(iqGroup(q)); } },
   { k: 'done', l: '対応', v: function (q) { return q.done_at; }, d: -1 }
 ];
 function iqSort(k) { sortToggle(iqState, IQ_COLS, k); renderInquiries(); }
@@ -1739,19 +1907,20 @@ function iqSet(k, v) { iqState[k] = v; renderInquiries(); }
 function iqToggle(id) { iqState.open[id] = !iqState.open[id]; renderInquiries(); }
 function iqOpen(id) {
   goTab('inquiries');
-  var go = function () {
-    iqState.grp = ''; iqState.kind = ''; iqState.ai = true; iqState.q = id; iqState.open = {}; iqState.open[id] = true; renderInquiries();
-  };
-  if (iqData.length) go(); else loadInquiries(go);
+  iqState.grp = ''; iqState.kind = ''; iqState.ai = true; iqState.q = id; iqState.open = {}; iqState.open[id] = true;
+  renderInquiries();
 }
 function renderInquiries() {
-  var kinds = {}, cnt = { '': 0, turn: 0, claude: 0, seki: 0, log: 0 };
-  iqData.forEach(function (q) {
+  if (!OV) return;
+  dpSaveInputs();
+  var data = OV.inquiries || [];
+  var kinds = {}, cnt = { '': 0, turn: 0, work: 0, claude: 0, seki: 0, log: 0 };
+  data.forEach(function (q) {
     if (!iqState.ai && q.kind === 'AI制作チェック') return;
     kinds[q.kind] = 1; cnt[''] += 1; cnt[iqGroup(q)] += 1;
   });
   var q = iqState.q.trim().toLowerCase();
-  var list = iqData.filter(function (x) {
+  var list = data.filter(function (x) {
     if (!iqState.ai && x.kind === 'AI制作チェック' && !(q && x.id.toLowerCase() === q)) return false;
     if (iqState.grp && iqGroup(x) !== iqState.grp) return false;
     if (iqState.kind && x.kind !== iqState.kind) return false;
@@ -1759,21 +1928,22 @@ function renderInquiries() {
     return true;
   });
   list = sortList(list, IQ_COLS, iqState);
-  var f = '<div class="iq-filters">' + [['turn', '関さんの番'], ['claude', 'Claude が返事'], ['seki', '関さんの判断で返事'], ['log', '記録のみ'], ['', 'すべて']].map(function (g) {
+  var f = '<div class="iq-filters">' + [['turn', '運用管理者の番'], ['work', 'Claude が処理中'], ['claude', 'Claude が返事'], ['seki', '運用管理者の判断で返事'], ['log', '記録のみ'], ['', 'すべて']].map(function (g) {
       return '<button class="' + (iqState.grp === g[0] ? 'on' : '') + '" onclick="iqSet(\'grp\',\'' + g[0] + '\')">' + g[1] + ' ' + cnt[g[0]] + '</button>';
     }).join('') +
     '<select onchange="iqSet(\'kind\', this.value)"><option value="">種類：すべて</option>' + Object.keys(kinds).sort().map(function (k) {
       return '<option' + (iqState.kind === k ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select>' +
-    '<input type="search" placeholder="番号・書籍・名前・本文で探す" value="' + esc(iqState.q) + '" oninput="iqState.q=this.value;renderInquiries();this.focus();" id="iq-q">' +
+    '<input type="search" placeholder="番号・書籍・名前・本文で探す" value="' + esc(iqState.q) + '" oninput="iqState.q=this.value;renderInquiries();" id="iq-q">' +
     '<label style="font-size:0.76rem"><input type="checkbox" ' + (iqState.ai ? 'checked' : '') + ' onchange="iqSet(\'ai\', this.checked)"> Claude 自身の点検の記録（AI制作チェック）も出す</label></div>';
   var rows = list.map(function (x) {
-    var open = iqState.open[x.id];
+    var open = iqState.open[x.id] || (iqGroup(x) === 'turn' && iqState.grp === 'turn');
     var r = '<tr class="iq-row" onclick="iqToggle(\'' + esc(x.id) + '\')"><td>' + esc(x.date.slice(0, 16)) + '</td><td>' + esc(x.id) + '</td><td>' + esc(x.kind) +
       '</td><td>' + esc(x.book_id) + '</td><td class="iq-col-sm">' + esc(x.member) + '</td><td>' + iqBadge(x) + '</td><td class="iq-col-sm">' + esc(x.done_at.slice(0, 16)) + '</td></tr>';
     if (open) {
       r += '<tr class="iq-detail"><td colspan="7">' +
         '<div><b>内容</b>' + (x.work ? '（' + esc(x.work) + '）' : '') + (x.category ? '　分類：' + esc(x.category) : '') + '</div><div class="box">' + esc(x.text || '（なし）') + '</div>' +
-        '<div><b>回答</b>' + (x.responder ? '（' + esc(x.responder) + '）' : '') + '</div><div class="box">' + esc(x.answer || (iqGroup(x) === 'turn' ? '（まだ返事をしていません。判断の依頼メールに返信すると、Claude が返事を送ります）' : '（なし）')) + '</div>' +
+        (iqGroup(x) === 'turn' || (dpState[x.id] && dpState[x.id].step === 'done') ? dpHtml(x) :
+          '<div><b>回答</b>' + (x.responder ? '（' + esc(x.responder) + '）' : '') + '</div><div class="box">' + esc(x.answer || (iqGroup(x) === 'work' ? '（Claude が15分以内に回答ルールで答えるか、判断のお願いを出します）' : '（なし）')) + '</div>') +
         (x.proposal ? '<div>改修提案：<button class="lnk" onclick="event.stopPropagation();ppOpen(\'' + esc(x.proposal) + '\')">' + esc(x.proposal) + '</button></div>' : '') +
         '</td></tr>';
     }
@@ -1786,45 +1956,8 @@ function renderInquiries() {
       return (c.k === 'member' || c.k === 'done') ? th.replace('<th class="', '<th class="iq-col-sm ') : th;
     }).join('') + '</tr>' + (rows || '<tr><td colspan="7">当てはまる記録はありません。</td></tr>') + '</table></div>';
   if (refocus) { var el = document.getElementById('iq-q'); el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} }
-}
-
-// ── 改修提案 ──
-var ppOpenId = {};
-function loadProposals(cb) {
-  ppLoaded = false; spin('pp-container', 'データを読み込み中...');
-  gasCall({ action_type: 'get_library_members', view: 'proposals', token: FORM_TOKEN }, function (res) {
-    ppLoaded = true;
-    if (res.status === 'ok' && res.proposals) {
-      ppData = res.proposals; ppMinDays = res.min_days || 14;
-      document.getElementById('pp-gen').textContent = '（' + ppData.length + '回・メールは' + ppMinDays + '日に1回まで）';
-      renderProposals(); if (cb) cb();
-    } else if (res.status === 'ok') { oldGasMsg('pp-container'); }
-    else { errMsg('pp-container', res); }
-  });
-}
-function ppOpen(id) {
-  goTab('proposals');
-  var go = function () { ppOpenId = {}; ppOpenId[id] = true; renderProposals();
-    var el = document.getElementById('pp-' + id); if (el) el.scrollIntoView({ block: 'start' }); };
-  if (ppData.length) go(); else loadProposals(go);
-}
-function ppToggle(id) { ppOpenId[id] = !ppOpenId[id]; renderProposals(); }
-function renderProposals() {
-  if (!ppData.length) { document.getElementById('pp-container').innerHTML = '<p>まだ改修提案はありません。</p>'; return; }
-  var html = '<p style="font-size:0.8rem;margin:0 0 10px">問い合わせ・報告がたまると、Claude が改修の提案をまとめてメールで送ります（前の提案から' + ppMinDays +
-    '日たつまでは送りません。Claude 自身の点検の記録は、送るかどうかの件数には数えません）。実装は関さんの指示のあとです。</p>';
-  html += ppData.map(function (p) {
-    var wait = /指示待ち/.test(p.status), st = wait ? 'st-wait' : /実装済|対応済|完了/.test(p.status) ? 'st-claude' : 'st-log';
-    return '<div class="pp-card" id="pp-' + esc(p.id) + '"><div class="h"><b>' + esc(p.id) + '</b><span>' + esc(p.date) + '</span><span>' + (p.count || 0) +
-      '件から</span><span class="st ' + st + '">' + esc(p.status || '—') + '</span>' +
-      '<button class="btn btn-outline" style="margin-left:auto;padding:3px 10px;font-size:0.74rem" onclick="ppToggle(\'' + esc(p.id) + '\')">' + (ppOpenId[p.id] ? '本文を閉じる' : '本文を見る') + '</button></div>' +
-      (p.items.length ? '<ol>' + p.items.map(function (it) {
-        return '<li>' + (it.priority ? '<span class="st pr-' + esc(it.priority) + '">' + esc(it.priority) + '</span> ' : '') + esc(it.title) + '</li>'; }).join('') + '</ol>' : '') +
-      (ppOpenId[p.id] ? '<div class="qids">もとの問い合わせ：' + p.qids.map(function (q) {
-          return '<button class="lnk" onclick="iqOpen(\'' + esc(q) + '\')">' + esc(q) + '</button>'; }).join('、') + '</div><div class="full">' + esc(p.text) + '</div>' : '') +
-      '</div>';
-  }).join('');
-  document.getElementById('pp-container').innerHTML = html;
+  // 判断の欄の中を押しても行が閉じないように
+  document.querySelectorAll('#iq-container .dp').forEach(function (el) { el.addEventListener('click', function (ev) { ev.stopPropagation(); }); });
 }
 
 // 開いたときは「全体」から
