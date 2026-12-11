@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+Lao:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <!--
-  OurDAISY ボランティアフォーム v21（2026-12-09）
+  OurDAISY ボランティアフォーム v22（2026-12-11）
+  v22：登録のときの約束（運営の引き継ぎ・システムの保守の委託・作業でつくったもの）。はじめての登録で確かめてもらい、
+       約束の版（agree_ver）を GAS に送る。設定の画面でも読めるようにした（作業管理GAS v65 と組。古い GAS は agree_ver を無視する）
   v21：確認の作業の注意（制作マニュアル v3.22 Ch.6）、完了報告の「気になったこと」にどの版の話かを選ぶ欄、
        タイプB・Cを先に待っている作業を「あと○日で予約できます」と見せる（作業管理GAS v61 と組）
   ・ヘッダーにイラスト、再訪時の自動認識、はじめての方への案内
@@ -253,6 +255,9 @@ textarea { resize: vertical; min-height: 110px; }
 .pill.sun { background: #FFF1DC; color: #8A4B00; }
 .pill.green { background: var(--green-l); color: #1A5C38; }
 .pill.gray { background: #EEF1F5; color: var(--gray); }
+.terms-list { margin: 6px 0 10px 1.2em; padding: 0; font-size: 0.82rem; line-height: 1.7; }
+.terms-list li { margin-bottom: 6px; }
+details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blue); font-size: 0.88rem; }
 .reason-box { background: #F7F9FC; border-left: 4px solid var(--blue); padding: 10px 12px; font-size: 0.78rem; line-height: 1.65; margin-bottom: 18px; border-radius: 0 8px 8px 0; }
 
 /* ── 本ができるまで（道のり） ── */
@@ -613,6 +618,24 @@ textarea { resize: vertical; min-height: 110px; }
              style="display:block;margin-top:8px;padding:10px 12px;background:var(--blue);color:#fff;border-radius:8px;text-align:center;font-weight:700;text-decoration:none;">📮 『エファ通信』の申込ページを開く（別ウィンドウ）</a>
           <span class="hint" style="display:block;">ページが開かない場合も、登録完了メールに同じ申込ページのURLを記載します。</span>
         </div>
+      </div>
+      <div class="field">
+        <label class="field-label">登録のときの約束<span class="req">（必須）</span></label>
+        <div class="reason-box" style="margin-bottom:10px;">
+          <ul class="terms-list">
+            <li><b>運営の引き継ぎ</b>：エファジャパンが OurDAISY の事業を、合併や事業の譲渡などでほかの団体に引き継ぐときは、ボランティアの登録情報を、同じ使いみちの範囲で引き継ぐことがあります。その前に、お知らせします。</li>
+            <li><b>システムの保守の委託</b>：OurDAISY のシステムの保守を、外部の事業者に任せることがあります。そのときは、エファジャパンが決めた範囲でだけ扱うよう、取り決めをします。</li>
+            <li><b>作業でつくったもの</b>：翻訳・校正・音声の確認など、作業でつくったものは、OurDAISY の本として公開し、直し、図書館や事業で使えるよう、エファジャパンが利用できるものとします。事業を引き継いだ団体も同じです。本に名前を載せるかどうかは、これまでどおりご自分で選べます。</li>
+          </ul>
+          <span>ご住所・電話番号などの登録情報は、エファジャパン以外には公開しません（<a href="https://www.efa-japan.org/policy/" target="_blank" rel="noopener">エファジャパンの個人情報保護方針</a>）。</span>
+        </div>
+        <div class="check-list">
+          <label class="check-item" id="agreeReg-wrap">
+            <input type="checkbox" id="agreeReg">
+            <div><div class="check-text">上の約束を確かめました</div></div>
+          </label>
+        </div>
+        <div class="error-msg" id="agreeRegErr">約束を読んで、チェックを入れてください</div>
       </div>
       <button class="btn-primary" onclick="register()"><span id="regBtnText">登録して次へ →</span></button>
     </div>
@@ -1070,6 +1093,17 @@ textarea { resize: vertical; min-height: 110px; }
         <div id="creditPref"></div>
       </div>
       <button class="btn-primary" onclick="saveCredit('creditPref')"><span id="creditPrefBtn">名前の載せ方を保存する</span></button>
+      <details class="terms-more" style="margin-top:26px;">
+        <summary>📄 登録のときの約束（2026年12月11日に3つ足しました）</summary>
+        <div class="reason-box" style="margin-top:10px;">
+          <ul class="terms-list">
+            <li><b>運営の引き継ぎ</b>：エファジャパンが OurDAISY の事業を、合併や事業の譲渡などでほかの団体に引き継ぐときは、ボランティアの登録情報を、同じ使いみちの範囲で引き継ぐことがあります。その前に、お知らせします。</li>
+            <li><b>システムの保守の委託</b>：OurDAISY のシステムの保守を、外部の事業者に任せることがあります。そのときは、エファジャパンが決めた範囲でだけ扱うよう、取り決めをします。</li>
+            <li><b>作業でつくったもの</b>：翻訳・校正・音声の確認など、作業でつくったものは、OurDAISY の本として公開し、直し、図書館や事業で使えるよう、エファジャパンが利用できるものとします。事業を引き継いだ団体も同じです。本に名前を載せるかどうかは、これまでどおりご自分で選べます。</li>
+          </ul>
+          <span>ご質問は、info@efa-japan.org までお寄せください。</span>
+        </div>
+      </details>
     </div>
   </div>
 </div>
@@ -1548,6 +1582,7 @@ function showWelcome() {
 }
 
 // ── Step 1b：新規登録 ────────────────────────────────
+var VOL_TERMS_VER = '2026-12-11';   // v22：登録のときの約束の版（約束を変えたら日付を変え、GAS の VOL_TERMS_VER とそろえる）
 function register() {
   var name    = $('name').value.trim();
   var phone   = $('phone').value.trim();
@@ -1560,6 +1595,7 @@ function register() {
   if (!types.length) { showErr('typeErr'); valid = false; } else hideErr('typeErr');
   var credit = getCreditBlock('creditReg');
   if (!creditValid(credit)) { showErr('creditRegErr'); valid = false; } else hideErr('creditRegErr');
+  if (!$('agreeReg').checked) { showErr('agreeRegErr'); valid = false; } else hideErr('agreeRegErr');   // v22
   if (!valid) { var f = document.querySelector('#sec1b .error-msg.show'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
 
   var primaryType = types.indexOf('A') >= 0 ? 'A' : (types.indexOf('B') >= 0 ? 'B' : 'C');
@@ -1570,6 +1606,7 @@ function register() {
     type: 'volunteer', volunteer_type: primaryType, volunteer_types: types.join(','),
     newsletter: $('newsletter').checked,
     notify: getRadioValue('notifyReg') || 'weekly',
+    agree_ver: VOL_TERMS_VER,   // v22：登録のときの約束の版
     token: FORM_TOKEN
   }, function(res) {
     setBtnLoading('regBtnText', false);
