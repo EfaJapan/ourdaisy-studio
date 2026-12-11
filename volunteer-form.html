@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+Lao:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <!--
-  OurDAISY ボランティアフォーム v22（2026-12-11）
+  OurDAISY ボランティアフォーム v23（2026-12-11）
+  v23：翻訳・電子図書づくりの手順で、書籍情報ファイル（書籍ID_book_info.json）も Word と同じフォルダにダウンロードするよう案内（SharePoint への複製をやめたため）。
   v22：登録のときの約束（運営の引き継ぎ・システムの保守の委託・作業でつくったもの）。はじめての登録で確かめてもらい、
        約束の版（agree_ver）を GAS に送る。設定の画面でも読めるようにした（作業管理GAS v65 と組。古い GAS は agree_ver を無視する）
   v21：確認の作業の注意（制作マニュアル v3.22 Ch.6）、完了報告の「気になったこと」にどの版の話かを選ぶ欄、
@@ -1175,7 +1176,7 @@ var TASK_STEPS = {
     'このフォームから「作業完了を報告する」'
   ],
   TRANSLATE: [
-    '作業フォルダからWord原稿をダウンロードする（ファイル名は変えない）',
+    '作業フォルダから、Word原稿と書籍情報ファイル（書籍ID_book_info.json）を、同じフォルダにダウンロードする（ファイル名は変えない。書籍情報が電子図書に入ります）',
     'EFATranslator（翻訳アプリ）で実行する（制作マニュアル Ch.5）',
     'できたWord 3種類とJSONファイルを、作業フォルダにアップロードする',
     'このフォームから「作業完了を報告する」'
@@ -1187,7 +1188,7 @@ var TASK_STEPS = {
     'このフォームから「作業完了を報告する」'
   ],
   DAISY: [
-    '作業フォルダから、Word 3種類とJSONファイルをダウンロードする',
+    '作業フォルダから、Word 3種類とJSONファイル（_classify.json・書籍ID_book_info.json など）を、同じフォルダにダウンロードする',
     'EFAOurDaisyBilingual（DAISY図書アプリ）で電子図書をつくる（制作マニュアル Ch.7）',
     'EPUB 3種類・_books_import.tsv・JSONファイルを、作業フォルダにアップロードする',
     'このフォームから「作業完了を報告する」'
