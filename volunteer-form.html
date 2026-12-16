@@ -8,7 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+Lao:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <!--
-  OurDAISY ボランティアフォーム v23（2026-12-11）
+  OurDAISY ボランティアフォーム v24（2026-12-16）
+  v24：音声の確認（TTS）は、DAISY 担当が作った EPUB をフォルダからダウンロードして聞くだけ（作り直し・アップロードは不要）と、
+       マイ作業カード・完了報告の画面に出す。Word の TTS確認レポートは任意にし、気づいた点は「気になったこと」に書けば送れる
+       （作業管理GAS v67 の TTS_NOTE_JA・制作マニュアル Ch.8 とそろえる。SIN-008 の再発防止とタイプC の報告の見直し）。
   v23：翻訳・電子図書づくりの手順で、書籍情報ファイル（書籍ID_book_info.json）も Word と同じフォルダにダウンロードするよう案内（SharePoint への複製をやめたため）。
   v22：登録のときの約束（運営の引き継ぎ・システムの保守の委託・作業でつくったもの）。はじめての登録で確かめてもらい、
        約束の版（agree_ver）を GAS に送る。設定の画面でも読めるようにした（作業管理GAS v65 と組。古い GAS は agree_ver を無視する）
@@ -867,15 +870,16 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
 
       <!-- TTS（音声確認） -->
       <div id="ttsFileSection" style="display:none;">
+        <div class="info-box" style="margin-bottom:10px;">🔊 <strong>電子図書（EPUB）は DAISY 担当が作成済みです。</strong>作り直しやアップロードは要りません。<br>気づいた読みのまちがいは、下の「気になったこと」に箇条書きで書けば、そのまま送れます（ページ・どう読まれたか。なければ「なし」）。</div>
         <div class="file-checklist manual-check">
-          <div class="file-checklist-title">📋 音声確認のファイル提出について<br><span style="font-weight:400;font-size:0.76rem;">以下のファイルをGoogleドライブにアップロードしてから完了報告を送信してください</span></div>
-          <div class="file-check-row"><input type="checkbox" id="fc-tts1"><span>TTS（音声読み上げ）確認レポートフォーム.docx（作業中に記録したもの）</span></div>
+          <div class="file-checklist-title">📋 Word のレポートを書いた方だけ<br><span style="font-weight:400;font-size:0.76rem;">Word の TTS確認レポートは任意です。書いたときは、Googleドライブの作業フォルダに入れてください</span></div>
+          <div class="file-check-row"><input type="checkbox" id="fc-tts1"><span>TTS（音声読み上げ）確認レポートフォーム.docx（任意。書いたときだけ）</span></div>
           <div class="file-check-row"><input type="checkbox" id="fc-tts2"><span>_proper_nouns.json（固有名詞ファイル）<br><span class="small-note">※カタカナの名前（人や動物の名前など）が少ない作品では、この仕様上ファイルが作られないことがあります。フォルダに無い場合はチェック不要です（見落とし・削除ではありません。そのまま次に進んでください）。</span></span></div>
           <div class="file-check-row"><input type="checkbox" id="fc-tts3"><span>_classify.json（分類情報ファイル）<br><span class="small-note">※母語本文が短い作品では、この仕様上ファイルが生成されないことがあります。フォルダに無い場合はチェック不要です（見落とし・削除ではありません。そのまま次に進んでください）。</span></span></div>
         </div>
         <div class="warn-box">
-          📝 <strong>TTSレポートフォームの記入方法</strong><br>
-          作業中に読み上げの問題を見つけたら、その都度レポートフォームに記録してください。<br><br>
+          📝 <strong>Word のレポートを書くとき</strong><br>
+          作業中に読み上げの問題を見つけたら、その都度レポートフォームに記録してください（最新の様式 v1_3 を使ってください。古い様式 v1_1・v1_2 は使いません）。<br><br>
           💡 <strong>アップロードの方法</strong><br>
           ① ファイルをすべて選択（Ctrl+A キー）<br>
           ② 選択したままGoogleドライブにドラッグ＆ドロップ
@@ -1167,6 +1171,13 @@ var PROOF_NOTE_HTML =
   '・一文40字は目安です。自然に分けられない文は、そのままで大丈夫です（報告も要りません）<br>' +
   '・標準日本語の版で直すのは、4点（助数詞・文体・硬い語・不自然な言い回し）と意味の誤りだけです。やさしい日本語の版に合わせて、省いたり言いかえたりしません（人の名前・題・生き物の名前はそろえます）';
 
+// v24：音声の確認の注意（作業管理GAS v67 の TTS_NOTE_JA・制作マニュアル Ch.8 とそろえる）
+var TTS_NOTE_HTML =
+  '・電子図書（EPUB）は、前の工程の DAISY 担当がすでに作って、作業フォルダに入れてあります。<strong>作り直しやアップロードは要りません。</strong>フォルダから EPUB をダウンロードして、リーダーアプリで聞くだけです<br>' +
+  '・DAISYアプリ（EFAOurDaisyBilingual）は使いません<br>' +
+  '・気づいた読みのまちがいは、完了報告の「気になったこと」に箇条書きで書いてください（ページ・どう読まれたか）。なければ「なし」と書くだけで大丈夫です<br>' +
+  '・Word の「TTS確認レポート」は、詳しく書きたい方だけの任意です（書いたときは作業フォルダに入れてください）';
+
 // 予約後の手順チェック（マイ作業カード）
 var TASK_STEPS = {
   DRAFT: [
@@ -1194,10 +1205,9 @@ var TASK_STEPS = {
     'このフォームから「作業完了を報告する」'
   ],
   TTS: [
-    '作業フォルダから電子図書（EPUB）をダウンロードし、リーダーアプリで再生する',
-    '読み上げのまちがいを、TTS確認レポートに記録する（制作マニュアル Ch.8。「確認に使ったアプリ」に✓：Windows→Thorium Reader／iPhone・iPad→EasyReader／Android→Colibrio Reader）',
-    'TTS確認レポートを、作業フォルダにアップロードする',
-    'このフォームから「作業完了を報告する」'
+    '作業フォルダから電子図書（EPUB）をダウンロードし、リーダーアプリで再生する（EPUB は DAISY 担当が作成済み。作り直し・アップロードは不要）',
+    '読み上げのまちがいを、ページとどう読まれたかでメモする（制作マニュアル Ch.8。Windows→Thorium Reader／iPhone・iPad→EasyReader／Android→Colibrio Reader）',
+    'このフォームから「作業完了を報告する」。メモは「気になったこと」に箇条書きで書く（なければ「なし」）。Word の TTS確認レポートは任意'
   ]
 };
 
@@ -2047,6 +2057,7 @@ function showReserveComplete(res, picked) {
     '<div class="next-step-item"><span class="step-num">✉️</span><div>予約確認メールは「エファジャパン OurDAISY事務局」から、件名「【OurDAISY】作業を予約しました」ですぐに届きます。見当たらないときは、迷惑メールのフォルダも見てください。<br><span class="hint">メールが見つからなくても作業はできます。作業フォルダは、この画面とホームの「いま担当中」から開けます。</span></div></div>' +
     (TASK_APP_GUIDE[type] ? '<div class="next-step-item" style="margin-top:8px;"><span class="step-num">🛠</span><div><strong>この作業で使うアプリ</strong><br>' + TASK_APP_GUIDE[type] + '</div></div>' : '') +
     (type === 'PROOFREADING' ? '<div class="next-step-item" style="margin-top:8px;"><span class="step-num">📝</span><div><strong>確認のときの注意</strong><br>' + PROOF_NOTE_HTML + '</div></div>' : '') +
+    (type === 'TTS' ? '<div class="next-step-item" style="margin-top:8px;"><span class="step-num">🔊</span><div><strong>音声の確認のときの注意</strong><br>' + TTS_NOTE_HTML + '</div></div>' : '') +   // v24
     (steps.length ? '<div style="margin-top:10px;font-weight:700;font-size:0.84rem;color:var(--blue-d);">✅ 進め方（チェックしながら進められます）</div><div class="steps-check">' + stepsHtml + '</div>' : '') +
     (folderUrl ? '<div class="next-step-item"><span class="step-num">💡</span><div>作業フォルダは、Googleにログインした状態で開いてください。ファイルは右クリック→「ダウンロード」で1つずつ保存し、名前は変えずに使ってください。</div></div>' +
       '<a class="btn-primary" style="margin:6px 0 4px;" href="' + esc(folderUrl) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">📁 Googleドライブの作業フォルダを開く</a>' : '') +
@@ -2192,7 +2203,7 @@ function submitComplete() {
   }
   // 古いGAS：手動のチェック欄で確認
   var taskType = state.currentTask.task_type;
-  var need = { TRANSLATE: ['fc-tr1'], DAISY: ['fc1', 'fc2'], TTS: ['fc-tts1'] }[taskType] || [];
+  var need = { TRANSLATE: ['fc-tr1'], DAISY: ['fc1', 'fc2'], TTS: [] }[taskType] || [];   // v24：TTS の Word レポートは任意
   var ok = need.every(function(id) { var el = $(id); return el && el.checked; });
   if (!ok) {
     var msg = { TRANSLATE: '3種類のWordファイルをGoogleドライブにアップロードしてから、チェックを入れてください。',
