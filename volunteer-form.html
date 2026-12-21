@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+Lao:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <!--
   OurDAISY ボランティアフォーム v25（2026-12-21）
+  v25.1（2026-12-21）：作業を選んだあと「この作業を予約する」のバーが画面の下に出ず、選べないように見えた（.card の overflow:hidden が sticky を止めていた）。
   v25：音声の確認（タイプC）をスマホで。マイ作業カード・完了報告の画面に「📱 スマホで聞いて確かめる」を出し、
        図書館の読む画面（#vcheck=通行証）で公開前の本を聞いて、気づいたことをその画面から1件ずつ送れるようにした。
        パソコンで EPUB をダウンロードして聞く方法・Word のレポート・完了報告はそのまま（作業管理GAS v69 の vchk_ticket と組。
@@ -109,6 +110,7 @@ a { color: var(--blue); }
   max-width: 640px; margin: 0 auto 16px;
   background: var(--white); border-radius: var(--radius);
   box-shadow: var(--shadow); overflow: hidden;
+  overflow: clip;   /* v25.1：hidden だと中の「作業を予約する」のバー（sticky）が画面の下に付かず、選んでもボタンが見えなかった */
 }
 .card-header {
   background: linear-gradient(135deg, var(--blue) 0%, var(--blue-d) 100%);
