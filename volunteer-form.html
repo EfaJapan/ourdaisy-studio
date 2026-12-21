@@ -8,7 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+Lao:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <!--
-  OurDAISY ボランティアフォーム v25.3（2026-12-21）
+  OurDAISY ボランティアフォーム v25.4（2026-12-21）
+  v25.4（2026-12-21）：事務局長「作業フォルダはアプリで聞くときだけ使うもの。新方式を先に、従来方式の人に作業フォルダを見せる」。
+         音声の確認では、ホームの「いま担当中」と予約完了の画面で「🔊 聞いて確かめる」を先に出し、作業フォルダは
+         「アプリで聞くとき（これまでの方法）」として後ろに小さく置く（作業管理GAS v71 の予約確認メールとそろえる）。
   v25.3（2026-12-21）：事務局長「パソコンでもスマホでも、アプリ方式でなく新しい方式を勧める」。おすすめは「専用リンクで聞く（パソコンでもスマホでも・アプリ不要）」、
          これまでの方法は「アプリで聞く方法」と呼ぶ。ボタンは「🔊 聞いて確かめる」。
   v25.2（2026-12-21）：音声の確認の案内を整理。スマホ・タブレットで聞く方法を「おすすめ」として先に出し、
@@ -1681,7 +1684,10 @@ function loadHome() {
         '<div class="mytask-meta">📚 ' + esc(res.book_id) + (lg.name ? '（' + esc(lg.name) + '）' : '') + '　' + esc(res.book_title || '') +
         '<br>期限：' + esc(fmtDate(res.deadline)) + 'の終わりまで</div>' +
         journeyHtml(res.task_type) +
-        (res.folder_url ? '<a class="folder-btn" style="margin-top:10px;" href="' + esc(res.folder_url) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">📁 作業フォルダを開く</a>' : '') +
+        (res.task_type === 'TTS'   // v25.4：音声の確認は「聞いて確かめる」が先。作業フォルダはアプリで聞くときだけ
+          ? '<button type="button" class="btn-primary" style="margin-top:10px;" onclick="openVoiceCheck()">🔊 聞いて確かめる（おすすめ・アプリ不要）</button>' +
+            (res.folder_url ? '<p class="hint" style="margin-top:6px;">📲 アプリで聞くとき（これまでの方法）・Word のレポートを書いたときは <a href="' + esc(res.folder_url) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">作業フォルダ</a> を開きます</p>' : '')
+          : (res.folder_url ? '<a class="folder-btn" style="margin-top:10px;" href="' + esc(res.folder_url) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">📁 作業フォルダを開く</a>' : '')) +
         '<div class="btn-row" style="margin-top:12px;">' +
         '<button type="button" class="btn-primary" onclick="selectAction(\'complete\')">📤 完了を報告</button>' +
         '<button type="button" class="btn-primary gray-btn" onclick="openExtFromHome()">🗓 期限の相談</button></div>';
@@ -2081,13 +2087,16 @@ function showReserveComplete(res, picked) {
       esc(bookId) + (title ? '「' + esc(title) + '」' : '') + '</div></div>' +
     (res.deadline ? '<div class="next-step-item"><span class="step-num">⏰</span><div>期限：<strong>' + esc(fmtDate(res.deadline)) + 'の終わりまで</strong> ' + dueBadge(res.deadline) + '<br><span class="hint">期限の日のうちに完了報告をすれば大丈夫です。間に合わないときは、期限の前に「期限の相談」から知らせてください。</span></div></div>' : '') +
     journeyHtml(type) +
-    '<div class="next-step-item"><span class="step-num">✉️</span><div>予約確認メールは「エファジャパン OurDAISY事務局」から、件名「【OurDAISY】作業を予約しました」ですぐに届きます。見当たらないときは、迷惑メールのフォルダも見てください。<br><span class="hint">メールが見つからなくても作業はできます。作業フォルダは、この画面とホームの「いま担当中」から開けます。</span></div></div>' +
+    '<div class="next-step-item"><span class="step-num">✉️</span><div>予約確認メールは「エファジャパン OurDAISY事務局」から、件名「【OurDAISY】作業を予約しました」ですぐに届きます。見当たらないときは、迷惑メールのフォルダも見てください。<br><span class="hint">メールが見つからなくても作業はできます。' + (type === 'TTS' ? '「🔊 聞いて確かめる」' : '作業フォルダ') + 'は、この画面とホームの「いま担当中」から開けます。</span></div></div>' +
     (TASK_APP_GUIDE[type] ? '<div class="next-step-item" style="margin-top:8px;"><span class="step-num">🛠</span><div><strong>この作業で使うアプリ</strong><br>' + TASK_APP_GUIDE[type] + '</div></div>' : '') +
     (type === 'PROOFREADING' ? '<div class="next-step-item" style="margin-top:8px;"><span class="step-num">📝</span><div><strong>確認のときの注意</strong><br>' + PROOF_NOTE_HTML + '</div></div>' : '') +
     (type === 'TTS' ? '<div class="next-step-item" style="margin-top:8px;"><span class="step-num">🔊</span><div><strong>音声の確認の進め方</strong><br>' + TTS_NOTE_HTML + '</div></div>' +
       '<button type="button" class="btn-primary" style="margin:6px 0 4px;" onclick="openVoiceCheck(\'' + esc(taskId) + '\')">🔊 聞いて確かめる（おすすめ・アプリ不要）</button>' : '') +   // v24・v25・v25.2
     (steps.length ? '<div style="margin-top:10px;font-weight:700;font-size:0.84rem;color:var(--blue-d);">✅ 進め方（チェックしながら進められます）</div><div class="steps-check">' + stepsHtml + '</div>' : '') +
-    (folderUrl ? '<div class="next-step-item"><span class="step-num">💡</span><div>作業フォルダは、Googleにログインした状態で開いてください。ファイルは右クリック→「ダウンロード」で1つずつ保存し、名前は変えずに使ってください。</div></div>' +
+    (folderUrl && type === 'TTS' ? '<details class="vc-pc" style="margin:8px 0;"><summary>📲 アプリで聞くとき（これまでの方法）：作業フォルダ</summary>' +   // v25.4
+      '<p class="hint" style="margin:6px 0;">EPUB は作業フォルダにあります。Googleにログインした状態で開き、右クリック→「ダウンロード」で保存して、リーダーアプリで聞きます。Word のレポートを書いたときも、ここに入れます。</p>' +
+      '<a class="folder-btn" href="' + esc(folderUrl) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">📁 Googleドライブの作業フォルダを開く</a></details>' : '') +
+    (folderUrl && type !== 'TTS' ? '<div class="next-step-item"><span class="step-num">💡</span><div>作業フォルダは、Googleにログインした状態で開いてください。ファイルは右クリック→「ダウンロード」で1つずつ保存し、名前は変えずに使ってください。</div></div>' +
       '<a class="btn-primary" style="margin:6px 0 4px;" href="' + esc(folderUrl) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">📁 Googleドライブの作業フォルダを開く</a>' : '') +
     '<a class="folder-btn" style="margin-top:8px;" href="' + MANUAL_URL + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">📘 マニュアルのダウンロードページを開く</a>' +
     (res.deadline ? calendarHtml(type, bookId, title, res.deadline, folderUrl) : '') +
