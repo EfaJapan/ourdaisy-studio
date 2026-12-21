@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+Lao:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <!--
-  OurDAISY ボランティアフォーム v25.2（2026-12-21）
+  OurDAISY ボランティアフォーム v25.3（2026-12-21）
+  v25.3（2026-12-21）：事務局長「パソコンでもスマホでも、アプリ方式でなく新しい方式を勧める」。おすすめは「専用リンクで聞く（パソコンでもスマホでも・アプリ不要）」、
+         これまでの方法は「アプリで聞く方法」と呼ぶ。ボタンは「🔊 聞いて確かめる」。
   v25.2（2026-12-21）：音声の確認の案内を整理。スマホ・タブレットで聞く方法を「おすすめ」として先に出し、
          パソコンで聞く方法（これまでの方法）は「こちらでも大丈夫」として折りたたみに1か所だけ置く（作業管理GAS v70 の予約確認メールとそろえる）。
   v25.1（2026-12-21）：作業を選んだあと「この作業を予約する」のバーが画面の下に出ず、選べないように見えた（.card の overflow:hidden が sticky を止めていた）。
@@ -527,8 +529,8 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
         </div>
         <div class="type-card">
           <h3>🟡 タイプC：音声の確認</h3>
-          <p>できあがった電子図書を聞いて、TTS（機械音声の読み上げ）のまちがいを知らせます。スマホだけでもできます。</p>
-          <div class="type-meta"><span class="pill">📱 スマホだけでもOK</span><span class="pill gray">アプリは不要（パソコンでもできます）</span></div>
+          <p>できあがった電子図書を聞いて、TTS（機械音声の読み上げ）のまちがいを知らせます。アプリは要らず、パソコンでもスマホでもできます。</p>
+          <div class="type-meta"><span class="pill">🔊 アプリ不要</span><span class="pill gray">パソコンでもスマホでも</span></div>
         </div>
       </div>
       <p class="hint" style="margin-top:10px;">都合のよいときに1件ずつ予約できます。お休みしたいときは、お知らせを止められます。</p>
@@ -587,7 +589,7 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
             <input type="checkbox" id="typeC">
             <div>
               <div class="check-text">🟡 タイプC：音声の確認</div>
-              <div class="check-sub">TTS（機械音声の読み上げ）の確認を担当します。スマホ・タブレットで、図書館と同じ画面で聞いて、気づいたことをその場で送れます（おすすめ。アプリは不要）。パソコンで聞く方法も使えます</div>
+              <div class="check-sub">TTS（機械音声の読み上げ）の確認を担当します。アプリは要りません。パソコンでもスマホでも、図書館と同じ画面で聞いて、気づいたことをその場で送れます</div>
             </div>
           </label>
         </div>
@@ -884,14 +886,14 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
       <!-- TTS（音声確認） -->
       <div id="ttsFileSection" style="display:none;">
         <div class="vc-card" id="vcCard">
-          <div class="vc-card-t">📱 スマホ・タブレットで聞く <span class="vc-rec">おすすめ</span></div>
-          <p class="hint" style="margin:4px 0 8px;">アプリは要りません。図書館と同じ画面で聞き、気づいたら「📝 気づいたことを送る」。本の下に書く欄がひらき、声を止めずに1件ずつ送れます（光っている文が自動で入ります）。</p>
-          <button type="button" class="btn-primary" id="vcOpenBtn" onclick="openVoiceCheck()"><span id="vcOpenBtnText">📱 スマホで聞いて確かめる</span></button>
+          <div class="vc-card-t">🔊 専用リンクで聞く <span class="vc-rec">おすすめ</span></div>
+          <p class="hint" style="margin:4px 0 8px;">アプリは要りません。パソコンでもスマホでも、図書館と同じ画面で聞き、気づいたら「📝 気づいたことを送る」。本の下に書く欄がひらき、声を止めずに1件ずつ送れます（光っている文が自動で入ります）。</p>
+          <button type="button" class="btn-primary" id="vcOpenBtn" onclick="openVoiceCheck()"><span id="vcOpenBtnText">🔊 聞いて確かめる</span></button>
           <p class="hint" id="vcSentNote" style="margin-top:8px;"></p>
         </div>
         <p class="hint" style="margin:8px 0 6px;">🔊 電子図書（EPUB）は DAISY 担当が作成済みです。作り直しやアップロードは要りません。</p>
-        <details class="vc-pc"><summary>💻 パソコンで聞く方法（これまでの方法。こちらでも大丈夫です）</summary>
-          <p class="hint" style="margin:6px 0 0;">作業フォルダから EPUB をダウンロードして、リーダーアプリ（Windows：Thorium Reader）で聞きます。気づいた読みのまちがいは、下の「気になったこと」に箇条書きで書いてください（ページ・どう読まれたか。なければ「なし」）。</p>
+        <details class="vc-pc"><summary>📲 アプリで聞く方法（これまでの方法。こちらでも大丈夫です）</summary>
+          <p class="hint" style="margin:6px 0 0;">作業フォルダから EPUB をダウンロードして、リーダーアプリ（Windows：Thorium Reader など）で聞きます。気づいた読みのまちがいは、下の「気になったこと」に箇条書きで書いてください（ページ・どう読まれたか。なければ「なし」）。</p>
         </details>
         <details class="vc-pc"><summary>📝 Word のレポートを書いた方だけ（任意）</summary>
         <div class="file-checklist manual-check">
@@ -1176,7 +1178,7 @@ var TASK_META = {
   TRANSLATE:    { icon: '🔄', name: '翻訳アプリの実行',     est: '15分ほど', need: 'Windowsパソコン' },
   PROOFREADING: { icon: '📝', name: 'やさしい日本語の確認', est: '30分前後',   need: 'Wordが使えるパソコン' },
   DAISY:        { icon: '🎧', name: 'DAISY図書アプリの実行', est: '30分〜2時間（はじめは長め）', need: 'Windowsパソコン' },
-  TTS:          { icon: '🔊', name: '音声の確認',           est: '30分前後',   need: 'スマホだけでもOK（パソコンでも）' }
+  TTS:          { icon: '🔊', name: '音声の確認',           est: '30分前後',   need: 'アプリ不要（パソコンでもスマホでも）' }
 };
 
 // 本ができるまでの道のり（ボランティアの工程。現地スタッフ確認は表示しない）
@@ -1195,12 +1197,12 @@ var PROOF_NOTE_HTML =
   '・一文40字は目安です。自然に分けられない文は、そのままで大丈夫です（報告も要りません）<br>' +
   '・標準日本語の版で直すのは、4点（助数詞・文体・硬い語・不自然な言い回し）と意味の誤りだけです。やさしい日本語の版に合わせて、省いたり言いかえたりしません（人の名前・題・生き物の名前はそろえます）';
 
-// v25.2：音声の確認の注意（作業管理GAS v70 の予約確認メール・制作マニュアル Ch.8 とそろえる。スマホがおすすめ、パソコンも可）
+// v25.2：音声の確認の注意（作業管理GAS v70 の予約確認メール・制作マニュアル Ch.8 とそろえる。専用リンクがおすすめ、アプリも可）
 var TTS_NOTE_HTML =
-  '・<strong>おすすめは、スマホ・タブレットで聞く方法です（アプリは要りません）。</strong>下の「📱 スマホで聞いて確かめる」から、図書館と同じ画面で聞けます。予約確認メールの専用リンクからも開けます<br>' +
+  '・<strong>おすすめは、専用リンクで聞く方法です（アプリは要りません。パソコンでもスマホでも）。</strong>下の「🔊 聞いて確かめる」から、図書館と同じ画面で聞けます。予約確認メールの専用リンクからも開けます<br>' +
   '・気づいたら、その画面の「📝 気づいたことを送る」。本の下に書く欄がひらき、声を止めずに1件ずつ送れます（光っている文が自動で入ります）。送ったものは、完了報告に書き直さなくて大丈夫です<br>' +
   '・電子図書（EPUB）は、前の工程の DAISY 担当がすでに作って、作業フォルダに入れてあります。<strong>作り直しやアップロードは要りません。</strong>DAISYアプリ（EFAOurDaisyBilingual）も使いません<br>' +
-  '・パソコンで聞く方法（これまでの方法）でも大丈夫です。作業フォルダから EPUB をダウンロードしてリーダーアプリで聞き、気づいた読みのまちがいは完了報告の「気になったこと」に箇条書きで（ページ・どう読まれたか）<br>' +
+  '・アプリで聞く方法（これまでの方法）でも大丈夫です。作業フォルダから EPUB をダウンロードしてリーダーアプリで聞き、気づいた読みのまちがいは完了報告の「気になったこと」に箇条書きで（ページ・どう読まれたか）<br>' +
   '・Word の「TTS確認レポート」は、詳しく書きたい方だけの任意です（書いたときは作業フォルダに入れてください）';
 
 // 予約後の手順チェック（マイ作業カード）
@@ -1230,9 +1232,9 @@ var TASK_STEPS = {
     'このフォームから「作業完了を報告する」'
   ],
   TTS: [
-    '「📱 スマホで聞いて確かめる」を開き、聞く版を選ぶ（おすすめ。アプリ不要。パソコンで聞くときは作業フォルダから EPUB をダウンロード）',
-    '「▶ よむ」で1ページずつ聞き、気づいたら「📝 気づいたことを送る」で1件ずつ送る（パソコンのときは、ページとどう読まれたかをメモ。制作マニュアル Ch.8）',
-    'このフォームから「作業完了を報告する」。スマホで送ったものは書き直さなくてよい（なければ「なし」）。パソコンのメモは「気になったこと」に箇条書きで。Word の TTS確認レポートは任意'
+    '「🔊 聞いて確かめる」を開き、聞く版を選ぶ（おすすめ。アプリ不要で、パソコンでもスマホでも。アプリで聞くときは作業フォルダから EPUB をダウンロード）',
+    '「▶ よむ」で1ページずつ聞き、気づいたら「📝 気づいたことを送る」で1件ずつ送る（アプリで聞くときは、ページとどう読まれたかをメモ。制作マニュアル Ch.8）',
+    'このフォームから「作業完了を報告する」。専用リンクで送ったものは書き直さなくてよい（なければ「なし」）。アプリで聞いたときのメモは「気になったこと」に箇条書きで。Word の TTS確認レポートは任意'
   ]
 };
 
@@ -1242,7 +1244,7 @@ var TASK_APP_GUIDE = {
   TRANSLATE:    'EFATranslator（翻訳アプリ）だけです（制作マニュアル Ch.5）。DAISYアプリ・OCRアプリは使いません',
   PROOFREADING: 'Wordだけです。アプリの準備は不要です（制作マニュアル Ch.6）',
   DAISY:        'EFAOurDaisyBilingual（DAISYアプリ）です（制作マニュアル Ch.7）',
-  TTS:          'アプリは要りません。スマホ・タブレットで「📱 スマホで聞いて確かめる」から聞くのがおすすめです（パソコンのリーダーアプリで聞く方法も使えます。制作マニュアル Ch.8）'
+  TTS:          'アプリは要りません。「🔊 聞いて確かめる」から、パソコンでもスマホでも聞くのがおすすめです（これまでのリーダーアプリで聞く方法も使えます。制作マニュアル Ch.8）'
 };
 
 // 書籍IDの先頭 → 言語名（古いGASの応答でも言語を表示するため）
@@ -2083,7 +2085,7 @@ function showReserveComplete(res, picked) {
     (TASK_APP_GUIDE[type] ? '<div class="next-step-item" style="margin-top:8px;"><span class="step-num">🛠</span><div><strong>この作業で使うアプリ</strong><br>' + TASK_APP_GUIDE[type] + '</div></div>' : '') +
     (type === 'PROOFREADING' ? '<div class="next-step-item" style="margin-top:8px;"><span class="step-num">📝</span><div><strong>確認のときの注意</strong><br>' + PROOF_NOTE_HTML + '</div></div>' : '') +
     (type === 'TTS' ? '<div class="next-step-item" style="margin-top:8px;"><span class="step-num">🔊</span><div><strong>音声の確認の進め方</strong><br>' + TTS_NOTE_HTML + '</div></div>' +
-      '<button type="button" class="btn-primary" style="margin:6px 0 4px;" onclick="openVoiceCheck(\'' + esc(taskId) + '\')">📱 スマホで聞いて確かめる（おすすめ）</button>' : '') +   // v24・v25・v25.2
+      '<button type="button" class="btn-primary" style="margin:6px 0 4px;" onclick="openVoiceCheck(\'' + esc(taskId) + '\')">🔊 聞いて確かめる（おすすめ・アプリ不要）</button>' : '') +   // v24・v25・v25.2
     (steps.length ? '<div style="margin-top:10px;font-weight:700;font-size:0.84rem;color:var(--blue-d);">✅ 進め方（チェックしながら進められます）</div><div class="steps-check">' + stepsHtml + '</div>' : '') +
     (folderUrl ? '<div class="next-step-item"><span class="step-num">💡</span><div>作業フォルダは、Googleにログインした状態で開いてください。ファイルは右クリック→「ダウンロード」で1つずつ保存し、名前は変えずに使ってください。</div></div>' +
       '<a class="btn-primary" style="margin:6px 0 4px;" href="' + esc(folderUrl) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">📁 Googleドライブの作業フォルダを開く</a>' : '') +
@@ -2150,7 +2152,7 @@ function loadMyTask() {
         $('notes').placeholder = '気になったことがあれば書いてください。一文40字は目安なので、分けられなかった文は書かなくても大丈夫です。';
       // v21：日本語の版が2つある作業では、どの版の話かを選べる（選ばなくても送れる）
       if (['PROOFREADING', 'DAISY', 'TTS'].indexOf(res.task_type) >= 0) $('noteTarget').style.display = 'flex';
-      if (res.task_type === 'TTS') { $('notes').placeholder = 'スマホで送ったものは書かなくて大丈夫です。パソコンで聞いたときは、気づいた読みのまちがいを箇条書きで（ページ・どう読まれたか）。なければ「なし」。'; loadVoiceCheckCount(); }   // v25
+      if (res.task_type === 'TTS') { $('notes').placeholder = '専用リンクで送ったものは書かなくて大丈夫です。アプリで聞いたときは、気づいた読みのまちがいを箇条書きで（ページ・どう読まれたか）。なければ「なし」。'; loadVoiceCheckCount(); }   // v25
     } else if (res.status === 'ok') {
       showNoTask();
     } else {
@@ -2174,8 +2176,8 @@ function showMyTask(task) {
       '<p style="text-align:right;margin-top:8px;"><button type="button" class="btn-link" onclick="toggleExt(true)">🗓 期限の相談・続けるのが難しいとき</button></p>' +
     '</div>';
   if (task.folder_url) { $('folderLinkBtn').href = task.folder_url; $('folderLinkSection').style.display = 'block'; }
-  $('folderLinkHint').textContent = task.task_type === 'TTS'   // v25.2：スマホで聞いた人は、フォルダに入れるものはない
-    ? '↑ パソコンで聞くとき・Word のレポートを書いたときだけ使います。スマホで聞いたときは、そのまま下の報告を送信してください'
+  $('folderLinkHint').textContent = task.task_type === 'TTS'   // v25.2：専用リンクで聞いた人は、フォルダに入れるものはない
+    ? '↑ アプリで聞くとき・Word のレポートを書いたときだけ使います。専用リンクで聞いたときは、そのまま下の報告を送信してください'
     : '↑ このボタンでフォルダを開いてファイルを入れてから、下の報告を送信してください';
   var guideId = TASK_GUIDE_MAP[task.task_type];
   if (guideId && $(guideId)) $(guideId).style.display = 'block';
@@ -2491,7 +2493,7 @@ function openVoiceCheck(taskId) {
     }
     if (w && !w.closed) { try { w.close(); } catch (e) {} }
     var msg = /不明なアクション/.test(res.message || '')
-      ? 'スマホで聞く方法は、まだ準備中です。作業フォルダから EPUB をダウンロードして、リーダーアプリで聞いてください。'
+      ? '専用リンクで聞く方法は、まだ準備中です。作業フォルダから EPUB をダウンロードして、リーダーアプリで聞いてください。'
       : ('開けませんでした。' + (res.message || 'もう一度お試しください。'));
     toast(msg, 'error', 8000);
   });
@@ -2501,7 +2503,7 @@ function loadVoiceCheckCount() {
   note.textContent = '';
   gasCall({ action_type: 'vchk_ticket', member_id: state.memberId, task_id: state.currentTask.task_id, token: FORM_TOKEN }, function(res) {
     if (res.status !== 'ok' || typeof res.sent !== 'number') { if (/不明なアクション/.test(res.message || '')) $('vcCard').style.display = 'none'; return; }
-    note.textContent = res.sent ? '📋 スマホから送った気づき：' + res.sent + '件（下の「気になったこと」に書き直さなくて大丈夫です）' : '';
+    note.textContent = res.sent ? '📋 専用リンクから送った気づき：' + res.sent + '件（下の「気になったこと」に書き直さなくて大丈夫です）' : '';
   });
 }
 
