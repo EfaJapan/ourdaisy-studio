@@ -1,0 +1,13 @@
+{
+  "name": "OurDAISY 管理サイト",
+  "short_name": "OurDAISY管理",
+  "start_url": "../staff-form.html",
+  "scope": "../",
+  "display": "browser",
+  "background_color": "#F5F8FC",
+  "theme_color": "#005EAD",
+  "icons": [
+    { "src": "admin-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "admin-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
