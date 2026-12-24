@@ -2020,6 +2020,7 @@ function renderInquiries() {
 //   ・目標のある数（会員・図書館の検索の表示）は、2027年3月末の目標（実行計画の案）に向けた「今ごろの目安」と比べる
 //   ・そのほかは、下の evLv の境目（この画面で決めた目安）で分ける。境目を変えるときは、ものさしの文（rule）も直す
 //   ・数が少なくて言えないときは「まだ判断できない」にする
+//   ・検索は、目標との比較・水準（クリックの割合、順位）・過去との比較（前の28日、3か月の流れ）の3つで見る
 // ════════════════════════════════════════════════════════
 var EV_GOAL = { from: '2026-12-20', to: '2027-03-31', members: [70, 300], impr: [23, 1000] };   // [出発点, 目標]
 var EV_LV = { good: ['◎ よい', 3], ok: ['○ 順調', 2], warn: ['△ 気をつけたい', 1], bad: ['！ 手を打ちたい', 0], na: ['― まだ判断できない', 9] };
@@ -2056,6 +2057,30 @@ function evHtml(items) {
     '<br>3月末の目標は実行計画の案です。ほかの境目は、この画面で決めた目安です。</details></div>';
 }
 
+// 前の28日との比較。両方とも少ないうちは、偶然の増減と区別できないので判断しない
+function evTrend(name, cur, prev, min, unit, next) {
+  var it = { name: name, next: next, rule: '前の28日の120%以上＝よい、80%以上＝順調（横ばい）、50%以上＝気をつけたい。両方とも' + min + unit + '未満なら判断しない' };
+  if (prev === null || prev === undefined) { it.lv = 'na'; it.text = '前の28日の数字がまだありません。'; return it; }
+  var few = Math.max(cur, prev) < min, d = cur - prev;
+  it.lv = few ? 'na' : prev ? evLv(cur / prev, 1.2, 0.8, 0.5) : 'good';
+  it.text = '前の28日 ' + scFmt(prev) + unit + ' → いま ' + scFmt(cur) + unit + '（' + (d > 0 ? '+' : d < 0 ? '' : '±') + scFmt(d) + (prev && !few ? '、前の' + Math.round(cur / prev * 100) + '%' : '') + '）。' +
+    (few ? '数が少なく、偶然の増減と見分けられません。' : '');
+  return it;
+}
+// 3か月の流れ：直近4週の平均と、その前の12週までの平均。1か月だけの上下に振り回されないため
+function evFlow(weeks, min) {
+  var first = 0; while (first < weeks.length && !weeks[first].i) first++;   // まだ検索に出ていなかった週は数えない
+  var w = weeks.slice(first), last = w.slice(-4), past = w.slice(-16, -4);
+  var sum = function (a) { return a.reduce(function (t, x) { return t + x.i; }, 0); };
+  var it = { name: '3か月の流れは上向きか', next: '一時的な波ではなく、続けて減っている。入口のページと言葉を見直す',
+    rule: '直近4週の週平均が、その前の最大12週の120%以上＝よい、80%以上＝順調（横ばい）、50%以上＝気をつけたい。前の週が8週に足りない、または表示の合計が' + min + '回未満なら判断しない' };
+  if (past.length < 8) { it.lv = 'na'; it.text = '検索に出始めてから ' + w.length + '週。比べるには12週分が要ります。'; return it; }
+  var a = sum(last) / last.length, b = sum(past) / past.length, few = sum(w.slice(-16)) < min;
+  it.lv = few ? 'na' : b ? evLv(a / b, 1.2, 0.8, 0.5) : 'good';
+  it.text = '週の平均は、その前の' + past.length + '週 ' + b.toFixed(1) + '回 → 直近4週 ' + a.toFixed(1) + '回。' + (few ? '数が少なく、まだ流れとは言えません。' : '');
+  return it;
+}
+
 function evSearchSite(s) {
   var c = s.cur || {}, p = s.prev || {}, out = [], im = c.impr || 0, isLib = /ourdaisy\.efa-japan\.org/.test(s.url), MIN = 100;
   if (s.error) return [{ name: '検索の数字', lv: 'na', text: 'このサイトの数字を読めていません。', rule: '数字が読めてから評価します' }];
@@ -2064,20 +2089,24 @@ function evSearchSite(s) {
       text: '28日で ' + scFmt(im) + '回。今ごろの目安は ' + scFmt(evPace(EV_GOAL.impr)) + '回（3月末の目標 ' + scFmt(EV_GOAL.impr[1]) + '回）です。',
       next: '検索に出る入口（本ごとのページ、言葉ごとの紹介）を増やす',
       rule: '今ごろの目安の110%以上＝よい、90%以上＝順調、60%以上＝気をつけたい' });
-  } else {
-    var big = Math.max(im, p.impr || 0) >= MIN, r = p.impr ? im / p.impr : null;
-    out.push({ name: '検索で見られている量', lv: !big || r === null ? 'na' : evLv(r, 1.2, 0.8, 0.5),
-      text: '28日で ' + scFmt(im) + '回、その前は ' + scFmt(p.impr) + '回。' + (!big ? '数が少なく、増減はまだ偶然の範囲です。' : ''),
-      next: '募集の言葉と、検索されている語がずれていないか見る',
-      rule: '前の28日の120%以上＝よい、80%以上＝順調、50%以上＝気をつけたい。どちらも' + MIN + '回未満なら判断しない' });
   }
+  // 過去と比べて（前の28日／3か月の流れ）
+  out.push(evTrend('表示は前より増えているか', im, p.impr, MIN, '回', '見えなくなった語・減った語を下の表で確かめる'));
+  out.push(evTrend('クリックは前より増えているか', c.clicks || 0, p.clicks, 20, '回', '表示が減ったのか、選ばれにくくなったのかを、上の表示回数と見比べる'));
+  out.push(evFlow(s.weeks || [], MIN));
   var few = im < MIN, note = '表示が' + MIN + '回に届くまでは判断しません。';
   out.push({ name: '見た人に選ばれているか', lv: few ? 'na' : evLv(c.ctr || 0, 0.05, 0.02, 0.01),
-    text: '表示のうちクリックは ' + scPct(c.ctr) + '。' + (few ? note : ''), next: '検索結果に出るページの題と説明文を、探している人の言葉に直す',
+    text: '表示のうちクリックは ' + scPct(c.ctr) + (p.ctr === null || p.ctr === undefined ? '' : '（前の28日は ' + scPct(p.ctr) + '）') + '。' + (few ? note : ''), next: '検索結果に出るページの題と説明文を、探している人の言葉に直す',
     rule: '5%以上＝よい、2%以上＝順調、1%以上＝気をつけたい' });
   out.push({ name: '見つけやすい位置か', lv: few || !c.pos ? 'na' : evLv(c.pos, 3, 10, 20),
-    text: (c.pos ? '平均 ' + c.pos.toFixed(1) + '位。' : '順位はまだありません。') + (few ? note : ''), next: '「11位より下」の語を見て、その語に答えるページの中身を足す',
+    text: (c.pos ? '平均 ' + c.pos.toFixed(1) + '位' + (p.pos ? '（前の28日は ' + p.pos.toFixed(1) + '位）' : '') + '。' : '順位はまだありません。') + (few ? note : ''), next: '「11位より下」の語を見て、その語に答えるページの中身を足す',
     rule: '3位まで＝よい、10位まで（1ページ目）＝順調、20位まで＝気をつけたい' });
+  if (c.pos && p.pos) {
+    var few2 = Math.min(im, p.impr || 0) < MIN, up = p.pos - c.pos;   // 数字が小さくなるほど上位
+    out.push({ name: '順位は前より上がっているか', lv: few2 ? 'na' : evLv(up, 1, -1, -3),
+      text: Math.abs(up) < 0.05 ? '変わりません。' : Math.abs(up).toFixed(1) + '位 ' + (up > 0 ? '上がりました。' : '下がりました。') + (few2 ? note : ''),
+      next: '下の表で、順位が下がった語を確かめる', rule: '前の28日より1位以上上がった＝よい、1位未満の上下＝順調（横ばい）、3位までの下がり＝気をつけたい。どちらかの表示が' + MIN + '回未満なら判断しない' });
+  }
   return out;
 }
 
