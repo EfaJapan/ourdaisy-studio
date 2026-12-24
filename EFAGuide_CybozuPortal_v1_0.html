@@ -2,7 +2,7 @@
 <!--
 ================================================================
   OurDAISY 管理サイト（日本・ラオス・カンボジアの3つのライブラリの入口）
-  ver.2.0  /  2026-12-24  /  認定NPO法人 エファジャパン
+  ver.2.1  /  2026-12-24  /  認定NPO法人 エファジャパン
 ================================================================
   ・ファイル名とアドレスは変えない（サイボウズの会社ポータルがこのアドレスを表示しているため）
       https://efajapan.github.io/ourdaisy-studio/EFAGuide_CybozuPortal_v1_0.html
@@ -40,18 +40,22 @@ h3 { font-size:.95rem; margin:0; }
 a { color:var(--blue); }
 a:focus-visible, button:focus-visible, select:focus-visible { outline:3px solid #F39800; outline-offset:2px; }
 
+/* ピクトグラム */
+.ic { flex:none; width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.lang .ic { color:var(--blue); }
+
 /* 管理画面 */
 .admin { background:var(--blue-d); color:#fff; border-radius:12px; padding:16px; }
 .admin h2 { color:#fff; margin:0 0 12px; }
 .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
 .tabs a {
-  display:flex; align-items:center; min-height:48px; padding:8px 14px; border-radius:8px;
+  display:flex; align-items:center; gap:10px; min-height:56px; padding:8px 14px; border-radius:8px;
   background:#fff; color:var(--blue-d); font-weight:700; text-decoration:none;
 }
 .tabs a:hover { background:var(--blue-l); }
 .tabs a.main { grid-column:1 / -1; background:#F39800; color:#1A2E45; font-size:1.05rem; }
 .tabs a.main:hover { background:#FFB133; }
-.tabs a.main span { font-weight:400; font-size:.85rem; margin-left:12px; }
+.tabs a.main span { font-weight:400; font-size:.85rem; }
 
 /* リンクの一覧 */
 .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; align-items:start; }
@@ -63,10 +67,11 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline:3px solid 
 .row { display:flex; align-items:stretch; border-top:1px solid #E3EDF4; }
 .row:first-child { border-top:0; }
 .row a {
-  flex:1; min-width:0; min-height:56px; padding:8px 14px; text-decoration:none;
-  display:flex; flex-direction:column; justify-content:center;
+  flex:1; min-width:0; min-height:60px; padding:8px 14px; text-decoration:none;
+  display:flex; align-items:center; gap:12px; color:var(--c, var(--blue));
 }
 .row a:hover { background:var(--blue-l); }
+.tx { display:flex; flex-direction:column; min-width:0; }
 .row b { color:var(--ink); }
 .row small { color:var(--sub); font-size:.8rem; }
 .copy {
@@ -88,28 +93,50 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline:3px solid 
 @media (max-width:760px) {
   body { padding:12px; }
   .tabs { grid-template-columns:repeat(2,1fr); }
-  .tabs a.main { flex-direction:column; align-items:flex-start; }
-  .tabs a.main span { margin-left:0; }
+  .tabs a.main { flex-wrap:wrap; }
+  .tabs a:not(.main) { padding:8px 10px; gap:8px; }
   .cols, .cols.two { grid-template-columns:1fr; }
 }
 </style>
 </head>
 <body>
+<!-- ピクトグラム。足すときは <symbol> を1つ書き、使う所で <svg class="ic"><use href="#i-名前"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-publish" viewBox="0 0 24 24"><path d="M12 7C9.500 5 6.500 5 4 5.500V18c2.500-.5 5.500-.5 8 1.500 2.500-2 5.500-2 8-1.500v-4"/><path d="M12 7v12.500"/><path d="m14.500 6.500 2.500 2.500 4-5"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24"><path d="M4 20V14M10 20V10M16 20V6M3 20h18"/><path d="m18 6 3-3"/><path d="M18.500 3H21v2.500"/></symbol>
+  <symbol id="i-addbook" viewBox="0 0 24 24"><path d="M5 4h12v9"/><path d="M5 4v16h7"/><path d="M8 8h6"/><path d="M18 15v6M15 18h6"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 0 1 5-3.800L17 5.200l1.800 1.800 2.500-2.500a4 4 0 0 1-5.300 5L8 17.500A2 2 0 0 1 5.200 14.700l8-8z" transform="translate(-1 2)"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6"/><path d="M15.500 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.500" cy="11" r="2"/><path d="M5.500 16c.3-1.700 1.500-2.500 3-2.500s2.700.8 3 2.500M14.500 10h4M14.500 13.500h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/><path d="M8 12.500v-2M10.500 12.500v-4M13 12.500v-3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C9.500 4.500 6 4.500 3 5v13.500c3-.5 6.500-.5 9 1.500 2.500-2 6-2 9-1.500V5c-3-.5-6.500-.5-9 1.500z"/><path d="M12 6.500V20"/></symbol>
+  <symbol id="i-join" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6.500 7-6.500 1.500 0 2.800.3 4 1"/><path d="M18 14v6M15 17h6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M4 4.500h16v12h-8l-5 4v-4H4z"/><path d="M12 13.500c-2.500-1.700-3.500-2.800-3.500-4.200a1.800 1.800 0 0 1 3.500-.6 1.800 1.800 0 0 1 3.500.6c0 1.400-1 2.500-3.500 4.200z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="4" height="4" rx=".5"/><rect x="4" y="10" width="4" height="4" rx=".5"/><rect x="4" y="16" width="4" height="4" rx=".5"/><path d="M11 6h9M11 12h9M11 18h9"/></symbol>
+  <symbol id="i-horn" viewBox="0 0 24 24"><path d="M4 10v5h3l9 4V6l-9 4z"/><path d="m7.500 15 1.500 5h2.500L10 16"/><path d="M19 10.500a3 3 0 0 1 0 4"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2.500h6V6H9z"/><path d="m8.500 13.500 2.500 2.500 4.500-5"/></symbol>
+  <symbol id="i-word" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 11h6M9 14h6M9 17h3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11 12 15.500 16.500 11"/><path d="M4 16v4h16v-4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.500 4 5.500 4 9s-1 6.500-4 9c-3-2.500-4-5.500-4-9s1-6.500 4-9z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
+</svg>
 <div class="wrap">
   <h1>OurDAISY 管理サイト</h1>
 
   <section class="admin">
     <h2>管理画面（国内版）</h2>
     <nav class="tabs" aria-label="管理画面">
-      <a class="main" href="staff-form.html" target="_blank" rel="noopener">全体を開く<span>運用管理者の番と、いまの状況</span></a>
-      <a href="staff-form.html#inquiries" target="_blank" rel="noopener">問い合わせ</a>
-      <a href="staff-form.html#publish" target="_blank" rel="noopener">ライブラリ公開</a>
-      <a href="staff-form.html#dashboard" target="_blank" rel="noopener">進捗</a>
-      <a href="staff-form.html#register" target="_blank" rel="noopener">書籍登録</a>
-      <a href="staff-form.html#proposals" target="_blank" rel="noopener">改修提案</a>
-      <a href="staff-form.html#members" target="_blank" rel="noopener">ボランティア</a>
-      <a href="staff-form.html#libmembers" target="_blank" rel="noopener">図書館の会員</a>
-      <a href="staff-form.html#search" target="_blank" rel="noopener">検索の数字</a>
+      <a class="main" href="staff-form.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>全体を開く<span>評価のまとめと、運用管理者の番</span></a>
+      <a href="staff-form.html#inquiries" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>問い合わせ</a>
+      <a href="staff-form.html#publish" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-publish"/></svg>ライブラリ公開</a>
+      <a href="staff-form.html#dashboard" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-steps"/></svg>進捗</a>
+      <a href="staff-form.html#register" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-addbook"/></svg>書籍登録</a>
+      <a href="staff-form.html#proposals" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg>改修提案</a>
+      <a href="staff-form.html#members" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg>ボランティア</a>
+      <a href="staff-form.html#libmembers" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg>図書館の会員</a>
+      <a href="staff-form.html#search" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>検索の評価</a>
     </nav>
   </section>
 
@@ -118,25 +145,25 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline:3px solid 
     <section class="card jp">
       <h3>日本（多言語）</h3>
       <ul>
-        <li class="row"><a href="https://ourdaisy.efa-japan.org/" target="_blank" rel="noopener"><b>ライブラリ</b><small>トップと本の一覧</small></a></li>
-        <li class="row"><a href="https://ourdaisy.efa-japan.org/?register" target="_blank" rel="noopener"><b>会員登録</b><small>登録の画面がすぐ開く</small></a></li>
-        <li class="row"><a href="https://ourdaisy.efa-japan.org/?feedback" target="_blank" rel="noopener"><b>感想を送る</b><small>感想の画面がすぐ開く</small></a></li>
+        <li class="row"><a href="https://ourdaisy.efa-japan.org/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span class="tx"><b>ライブラリ</b><small>トップと本の一覧</small></span></a></li>
+        <li class="row"><a href="https://ourdaisy.efa-japan.org/?register" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-join"/></svg><span class="tx"><b>会員登録</b><small>登録の画面がすぐ開く</small></span></a></li>
+        <li class="row"><a href="https://ourdaisy.efa-japan.org/?feedback" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span class="tx"><b>感想を送る</b><small>感想の画面がすぐ開く</small></span></a></li>
       </ul>
     </section>
     <section class="card lo">
       <h3>ラオス</h3>
       <ul>
-        <li class="row"><a href="https://efajapan.github.io/lao-daisy-library/lao_library_landing.html" target="_blank" rel="noopener"><b>ライブラリ</b><small>トップページ</small></a></li>
-        <li class="row"><a href="https://efajapan.github.io/lao-daisy-library/register.html" target="_blank" rel="noopener"><b>会員登録</b><small>登録ページ</small></a></li>
-        <li class="row"><a href="https://efajapan.github.io/lao-daisy-library/library_lo.html" target="_blank" rel="noopener"><b>本の一覧</b><small>カタログ</small></a></li>
+        <li class="row"><a href="https://efajapan.github.io/lao-daisy-library/lao_library_landing.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span class="tx"><b>ライブラリ</b><small>トップページ</small></span></a></li>
+        <li class="row"><a href="https://efajapan.github.io/lao-daisy-library/register.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-join"/></svg><span class="tx"><b>会員登録</b><small>登録ページ</small></span></a></li>
+        <li class="row"><a href="https://efajapan.github.io/lao-daisy-library/library_lo.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span class="tx"><b>本の一覧</b><small>カタログ</small></span></a></li>
       </ul>
     </section>
     <section class="card km">
       <h3>カンボジア</h3>
       <ul>
-        <li class="row"><a href="https://efajapan.github.io/khmer-daisy-library/khmer_library_landing.html" target="_blank" rel="noopener"><b>ライブラリ</b><small>トップページ</small></a></li>
-        <li class="row"><a href="https://efajapan.github.io/khmer-daisy-library/register_km.html" target="_blank" rel="noopener"><b>会員登録</b><small>登録ページ</small></a></li>
-        <li class="row"><a href="https://efajapan.github.io/khmer-daisy-library/library_km.html" target="_blank" rel="noopener"><b>本の一覧</b><small>カタログ</small></a></li>
+        <li class="row"><a href="https://efajapan.github.io/khmer-daisy-library/khmer_library_landing.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span class="tx"><b>ライブラリ</b><small>トップページ</small></span></a></li>
+        <li class="row"><a href="https://efajapan.github.io/khmer-daisy-library/register_km.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-join"/></svg><span class="tx"><b>会員登録</b><small>登録ページ</small></span></a></li>
+        <li class="row"><a href="https://efajapan.github.io/khmer-daisy-library/library_km.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span class="tx"><b>本の一覧</b><small>カタログ</small></span></a></li>
       </ul>
     </section>
   </div>
@@ -146,23 +173,23 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline:3px solid 
     <section class="card">
       <h3>参加と作業の窓口（国内版）</h3>
       <ul>
-        <li class="row"><a href="https://efajapan.github.io/ourdaisy-studio/" target="_blank" rel="noopener"><b>ボランティア募集サイト</b><small>はじめての人に送る</small></a></li>
-        <li class="row"><a href="https://efajapan.github.io/ourdaisy-studio/volunteer-form.html" target="_blank" rel="noopener"><b>ボランティアフォーム</b><small>登録・作業の予約・完了報告</small></a></li>
-        <li class="row"><a href="https://efajapan.github.io/ourdaisy-studio/local-staff-form.html" target="_blank" rel="noopener"><b>現地スタッフフォーム</b><small>Word 原文の確認</small></a></li>
+        <li class="row"><a href="https://efajapan.github.io/ourdaisy-studio/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-horn"/></svg><span class="tx"><b>ボランティア募集サイト</b><small>はじめての人に送る</small></span></a></li>
+        <li class="row"><a href="https://efajapan.github.io/ourdaisy-studio/volunteer-form.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-form"/></svg><span class="tx"><b>ボランティアフォーム</b><small>登録・作業の予約・完了報告</small></span></a></li>
+        <li class="row"><a href="https://efajapan.github.io/ourdaisy-studio/local-staff-form.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-word"/></svg><span class="tx"><b>現地スタッフフォーム</b><small>Word 原文の確認</small></span></a></li>
       </ul>
     </section>
     <section class="card">
       <h3>アプリとマニュアルの配布</h3>
       <ul>
-        <li class="row"><a href="https://efajapan.github.io/ourdaisy-bilingual-updates/" target="_blank" rel="noopener"><b>国内版</b><small>ボランティア向け。翻訳アプリ・DAISYアプリ</small></a></li>
-        <li class="row"><a href="https://efajapan.github.io/ourdaisy-updates/" target="_blank" rel="noopener"><b>海外版</b><small>ラオス・カンボジア共通（英語）</small></a></li>
+        <li class="row"><a href="https://efajapan.github.io/ourdaisy-bilingual-updates/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span class="tx"><b>国内版</b><small>ボランティア向け。翻訳アプリ・DAISYアプリ</small></span></a></li>
+        <li class="row"><a href="https://efajapan.github.io/ourdaisy-updates/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span class="tx"><b>海外版</b><small>ラオス・カンボジア共通（英語）</small></span></a></li>
       </ul>
     </section>
   </div>
 
   <h2>案内に使う</h2>
   <div class="lang">
-    <label for="lang">その言葉で開く図書館（国内版）</label>
+    <svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><label for="lang">その言葉で開く図書館（国内版）</label>
     <select id="lang">
       <option value="zh">中国語</option>
       <option value="pt">ポルトガル語</option>
@@ -184,7 +211,7 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline:3px solid 
   </div>
   <div class="card" style="margin-top:12px">
     <ul>
-      <li class="row"><a href="https://www.youtube.com/@ourdaisy-library" target="_blank" rel="noopener"><b>YouTube「OurDAISY 多言語絵本」</b><small>公開しているチャンネルのページ</small></a></li>
+      <li class="row"><a href="https://www.youtube.com/@ourdaisy-library" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span class="tx"><b>YouTube「OurDAISY 多言語絵本」</b><small>公開しているチャンネルのページ</small></span></a></li>
     </ul>
   </div>
 </div>
