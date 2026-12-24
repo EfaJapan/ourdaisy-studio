@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- OurDAISY 管理サイト：開いた本（ライブラリ）と、上向きの棒（管理・評価） -->
+  <rect width="64" height="64" rx="14" fill="#005EAD"/>
+  <g fill="#F39800"><rect x="14" y="21" width="9" height="13" rx="2"/><rect x="27.500" y="14" width="9" height="20" rx="2"/><rect x="41" y="7" width="9" height="27" rx="2"/></g>
+  <path d="M7 37c9-2 18-1 25 4 7-5 16-6 25-4v17c-9-2-18-1-25 4-7-5-16-6-25-4z" fill="#fff"/>
+  <path d="M32 41v17" stroke="#005EAD" stroke-width="3"/>
+</svg>

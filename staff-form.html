@@ -12,6 +12,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>OurDAISY 管理サイト</title>
+<link rel="icon" href="icons/admin.svg" type="image/svg+xml">
+<link rel="icon" href="icons/admin-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/admin-180.png">
+<link rel="manifest" href="icons/admin.webmanifest">
+<meta name="theme-color" content="#005EAD">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -80,20 +85,25 @@ body {
 .lk > summary { display:none; }
 .lk-in { display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:12px; align-items:start; }
 .lk-card { background:var(--white); border:1px solid var(--blue-m); border-radius:10px; overflow:hidden; }
-.lk-card h3 { font-size:0.84rem; padding:7px 12px; color:#fff; background:var(--c, var(--blue)); }
-.lk-card.lo { --c:#B0470C; } .lk-card.km { --c:#1C6B3A; }
-.lk-card ul { list-style:none; }
-.lk-card li { display:flex; border-top:1px solid #E5EFF8; }
-.lk-card li:first-child { border-top:0; }
-.lk-card a { flex:1; min-width:0; min-height:44px; display:flex; align-items:center; gap:10px; padding:4px 12px; color:var(--c, var(--blue)); text-decoration:none; font-size:0.84rem; }
-.lk-card a span { color:var(--text); font-weight:700; }
-.lk-card a small { display:block; color:var(--gray); font-weight:400; font-size:0.72rem; }
+.lk-card h3 { display:flex; align-items:center; gap:8px; font-size:0.84rem; padding:6px 10px; color:#fff; background:var(--c, var(--blue)); }
+.mk { flex:none; display:grid; place-items:center; width:26px; height:26px; border-radius:7px; background:#fff; color:var(--c, var(--blue)); font-style:normal; font-size:0.95rem; line-height:1; }
+.mk .ic { width:18px; height:18px; }
+.lk-card.lo { --c:#B0470C; --cl:#FBEEE6; } .lk-card.km { --c:#1C6B3A; --cl:#E8F3EC; }
+.lk-card ul { list-style:none; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); }
+.lk-card li { display:flex; flex-direction:column; border-left:1px solid #E5EFF8; }
+.lk-card li:first-child { border-left:0; }
+.lk-card a { color:var(--c, var(--blue)); text-decoration:none; font-size:0.76rem; line-height:1.35; }
+.lk-card li a { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 4px 6px; text-align:center; }
+.lk-card li a .ic { width:46px; height:46px; padding:9px; border-radius:14px; background:var(--cl, var(--blue-l)); }
+.lk-card a span { color:var(--text); font-weight:700; word-break:keep-all; overflow-wrap:anywhere; }
+.lk-card a small { display:block; color:var(--gray); font-weight:400; font-size:0.7rem; }
 .lk-card a:hover, .copy:hover { background:var(--blue-l); }
-.copy { flex:none; width:70px; min-height:44px; border:0; border-left:1px solid #E5EFF8; background:none; color:var(--blue); font:inherit; font-size:0.74rem; cursor:pointer; }
+.lk-card li a:hover .ic { background:var(--c, var(--blue)); color:#fff; }
+.copy { flex:none; min-width:60px; min-height:34px; border:0; background:none; color:var(--blue); font:inherit; font-size:0.72rem; cursor:pointer; }
 .copy.done { background:var(--green-l); color:#1A5C38; font-weight:700; }
 .lk-lang { display:flex; align-items:stretch; border-top:1px solid #E5EFF8; }
 .lk-lang select { flex:1; min-width:0; margin:6px 8px 6px 12px; font:inherit; font-size:0.84rem; border:1px solid #8FA9BC; border-radius:6px; background:#fff; color:var(--text); }
-.lk-lang a { flex:none; min-width:60px; justify-content:center; border-left:1px solid #E5EFF8; }
+.lk-lang a { flex:none; min-width:60px; min-height:44px; display:grid; place-items:center; border-left:1px solid #E5EFF8; }
 .home.solo { display:block; }
 .home.solo > .lk { margin-bottom:16px; }
 [hidden] { display:none !important; }
@@ -355,12 +365,31 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 .ev-row .nx { display:block; color:var(--blue-d); font-weight:700; }
 .ev details { border-top:1px solid #E5EFF8; padding:8px 14px; font-size:0.76rem; color:var(--gray); line-height:1.7; }
 .ev summary { cursor:pointer; }
-.ev-sum { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-bottom:18px; }
-.ev-sum button { text-align:left; font:inherit; font-size:0.8rem; line-height:1.6; background:#fff; border:1px solid var(--blue-m); border-radius:10px; padding:12px; cursor:pointer; color:inherit; }
-.ev-sum button:hover { background:var(--blue-l); }
-.ev-sum strong { display:block; margin-bottom:6px; font-size:0.88rem; color:var(--blue-d); }
-.ev-sum .ev-b { margin-bottom:6px; }
-@media(max-width: 600px) { .ev-row { grid-template-columns:1fr; } .ev-row .ev-b { justify-self:start; } }
+.ev-sum { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; margin-bottom:20px; }
+.ev-sum button { --s:#8A94A0; display:flex; flex-direction:column; gap:8px; text-align:left; font:inherit; font-size:0.8rem; line-height:1.5; background:#fff; border:1px solid var(--blue-m); border-top:6px solid var(--s); border-radius:10px; padding:12px; cursor:pointer; color:inherit; }
+.ev-sum button:hover { background:var(--gray-l); box-shadow:var(--shadow); }
+.ev-sum .s-good { --s:var(--green); } .ev-sum .s-ok { --s:var(--blue); } .ev-sum .s-warn { --s:#E8920C; } .ev-sum .s-bad { --s:var(--red); }
+.ev-h { display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.88rem; color:var(--blue-d); }
+.ev-h .ev-b { margin-left:auto; min-width:0; }
+.ev-num { font-size:0.8rem; font-weight:700; color:var(--gray); } .ev-num b { font-size:2rem; line-height:1.1; color:var(--text); margin-right:2px; }
+.ev-bar { --s:#6B8CAB; position:relative; display:block; height:10px; border-radius:5px; background:#E3E9EF; }
+.ev-bar i { position:absolute; left:0; top:0; bottom:0; border-radius:5px; background:var(--s); }
+.ev-bar u { position:absolute; top:-4px; bottom:-4px; width:3px; margin-left:-1px; background:var(--text); border-radius:2px; }
+.ev-dots { display:flex; gap:4px; }
+.ev-dots i { flex:1; max-width:44px; text-align:center; font-style:normal; font-weight:700; font-size:0.72rem; line-height:20px; border-radius:4px; }
+.ev-steps { display:flex; gap:3px; margin-top:6px; }
+.ev-steps i { flex:1; height:6px; border-radius:3px; background:#E3E9EF; }
+.ev-steps i.on.g-bad { background:var(--red); } .ev-steps i.on.g-warn { background:#E8920C; } .ev-steps i.on.g-ok { background:var(--blue); } .ev-steps i.on.g-good { background:var(--green); }
+.ev-dir { display:inline-block; width:1.4em; font-weight:700; font-size:1.1em; line-height:1; }
+.ev-dir.good, .ev-dir.up { color:#1A7A45; } .ev-dir.down { color:#A32020; } .ev-dir.flat { color:var(--blue); }
+.ov-todo { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; margin-bottom:20px; }
+.ov-todo button { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 10px; font:inherit; font-size:0.8rem; font-weight:700; line-height:1.35; padding:10px 6px; border-radius:10px; border:2px solid #F39800; background:#FFF6E6; color:var(--text); cursor:pointer; }
+.ov-todo b { font-size:1.9rem; line-height:1; } .ov-todo .ic { width:28px; height:28px; color:#A85A00; } .ov-todo span { flex-basis:100%; text-align:center; }
+.ov-todo button.zero { border:1px solid #DDE3E9; background:#fff; color:var(--gray); } .ov-todo button.zero .ic { color:var(--gray); }
+.tab-btn .dot { min-width:18px; height:18px; padding:0 4px; border-radius:9px; font-size:0.68rem; line-height:18px; text-align:center; color:#fff; background:var(--red); }
+.tab-btn .dot.warn { background:#B45F00; }
+.card-header h2 .ic, .ov-sec h3 .ic { margin-right:2px; vertical-align:-5px; }
+@media(max-width: 600px) { .ev-row { grid-template-columns:1fr; } .ev-row > div:first-child { justify-self:start; } }
 
 /* ── 🔍 検索（2026-12-07） ── */
 .sc-sites { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
@@ -384,6 +413,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 <!-- ピクトグラム。足すときは <symbol> を1つ書き、使う所で <svg class="ic"><use href="#i-名前"/></svg> -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c0-4.500 3.500-7 7.500-7s7.500 2.500 7.500 7"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></symbol>
   <symbol id="i-publish" viewBox="0 0 24 24"><path d="M12 7C9.500 5 6.500 5 4 5.500V18c2.500-.5 5.500-.5 8 1.500 2.500-2 5.500-2 8-1.500v-4"/><path d="M12 7v12.500"/><path d="m14.500 6.500 2.500 2.500 4-5"/></symbol>
   <symbol id="i-steps" viewBox="0 0 24 24"><path d="M4 20V14M10 20V10M16 20V6M3 20h18"/><path d="m18 6 3-3"/><path d="M18.500 3H21v2.500"/></symbol>
@@ -406,7 +436,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 
 <!-- ヘッダー -->
 <div class="app-header">
-  <svg class="ic" style="width:30px;height:30px;color:#fff" aria-hidden="true"><use href="#i-book"/></svg>
+  <img src="icons/admin.svg" width="36" height="36" alt="">
   <h1>OurDAISY 管理サイト</h1>
   <span class="ver">EFA Japan</span>
 </div>
@@ -427,7 +457,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 <!-- ══ タブ1：書籍登録 ══ -->
 <div class="tab-content" id="tab-register">
   <div class="card">
-    <div class="card-header"><h2>📥 新規書籍を登録する</h2></div>
+    <div class="card-header"><h2><svg class="ic" aria-hidden="true"><use href="#i-addbook"/></svg> 新規書籍を登録する</h2></div>
     <div class="card-body">
       <div class="alert alert-info">
         登録すると「図書管理シート」に追加され、DRAFTタスクを含む6タスクが自動生成されます。
@@ -537,7 +567,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 <div class="tab-content wide" id="tab-dashboard">
   <div class="card">
     <div class="card-header">
-      <h2>📊 進捗ダッシュボード</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-steps"/></svg> 進捗ダッシュボード</h2>
       <span class="sub" id="dash-gen" style="margin-left:12px;"></span>
       <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadDashboard()">🔄 更新</button>
     </div>
@@ -553,7 +583,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 <div class="tab-content wide" id="tab-members">
   <div class="card">
     <div class="card-header">
-      <h2>👥 ボランティア・現地スタッフの一覧</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg> ボランティア・現地スタッフの一覧</h2>
       <span class="sub" id="vm-gen" style="margin-left:12px;"></span>
       <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadMembers()">🔄 更新</button>
     </div>
@@ -569,7 +599,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 <div class="tab-content wide" id="tab-libmembers">
   <div class="card">
     <div class="card-header">
-      <h2>📖 図書館の会員（登録者）</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg> 図書館の会員（登録者）</h2>
       <span class="sub" id="lm-gen" style="margin-left:12px;"></span>
       <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadLibMembers()">🔄 更新</button>
     </div>
@@ -587,7 +617,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
     <summary><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>リンク（3つのライブラリ・フォーム・配布ページ）</summary>
     <div class="lk-in">
       <section class="lk-card">
-        <h3>日本のライブラリ（多言語）</h3>
+        <h3><i class="mk" aria-hidden="true">あ</i>日本のライブラリ（多言語）</h3>
         <ul>
         <li><a href="https://ourdaisy.efa-japan.org/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>ライブラリ</span></a></li>
         <li><a href="https://ourdaisy.efa-japan.org/?register" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-join"/></svg><span>会員登録</span></a></li>
@@ -614,7 +644,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
         </div>
       </section>
       <section class="lk-card lo">
-        <h3>ラオスのライブラリ</h3>
+        <h3><i class="mk" aria-hidden="true">ລ</i>ラオスのライブラリ</h3>
         <ul>
         <li><a href="https://efajapan.github.io/lao-daisy-library/lao_library_landing.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>ライブラリ</span></a></li>
         <li><a href="https://efajapan.github.io/lao-daisy-library/register.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-join"/></svg><span>会員登録</span></a></li>
@@ -622,7 +652,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
         </ul>
       </section>
       <section class="lk-card km">
-        <h3>カンボジアのライブラリ</h3>
+        <h3><i class="mk" aria-hidden="true">ក</i>カンボジアのライブラリ</h3>
         <ul>
         <li><a href="https://efajapan.github.io/khmer-daisy-library/khmer_library_landing.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>ライブラリ</span></a></li>
         <li><a href="https://efajapan.github.io/khmer-daisy-library/register_km.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-join"/></svg><span>会員登録</span></a></li>
@@ -630,26 +660,26 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
         </ul>
       </section>
       <section class="lk-card">
-        <h3>本づくりの窓口</h3>
+        <h3><i class="mk" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></i>本づくりの窓口</h3>
         <ul>
-        <li><a href="https://efajapan.github.io/ourdaisy-studio/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-horn"/></svg><span>ボランティア募集サイト</span></a></li>
-        <li><a href="https://efajapan.github.io/ourdaisy-studio/volunteer-form.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-form"/></svg><span>ボランティアフォーム</span></a></li>
-        <li><a href="https://efajapan.github.io/ourdaisy-studio/local-staff-form.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-word"/></svg><span>現地スタッフフォーム<small>Word 原文の確認</small></span></a></li>
+        <li><a href="https://efajapan.github.io/ourdaisy-studio/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-horn"/></svg><span>ボランティア<wbr>募集サイト</span></a></li>
+        <li><a href="https://efajapan.github.io/ourdaisy-studio/volunteer-form.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-form"/></svg><span>ボランティア<wbr>フォーム</span></a></li>
+        <li><a href="https://efajapan.github.io/ourdaisy-studio/local-staff-form.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-word"/></svg><span>現地スタッフ<wbr>フォーム<small>Word 原文<wbr>の確認</small></span></a></li>
         </ul>
       </section>
       <section class="lk-card">
-        <h3>配布と広報</h3>
+        <h3><i class="mk" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-horn"/></svg></i>配布と広報</h3>
         <ul>
-        <li><a href="https://efajapan.github.io/ourdaisy-bilingual-updates/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span>アプリとマニュアル（国内版）</span></a></li>
-        <li><a href="https://efajapan.github.io/ourdaisy-updates/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span>アプリとマニュアル（海外版）<small>ラオス・カンボジア共通</small></span></a></li>
-        <li><a href="https://www.youtube.com/@ourdaisy-library" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>YouTube 多言語絵本</span></a></li>
+        <li><a href="https://efajapan.github.io/ourdaisy-bilingual-updates/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span>アプリと<wbr>マニュアル<wbr>（国内版）</span></a></li>
+        <li><a href="https://efajapan.github.io/ourdaisy-updates/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span>アプリと<wbr>マニュアル<wbr>（海外版）<small>ラオス・<wbr>カンボジア<wbr>共通</small></span></a></li>
+        <li><a href="https://www.youtube.com/@ourdaisy-library" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>YouTube<wbr> 多言語絵本</span></a></li>
         </ul>
       </section>
     </div>
   </details>
   <div class="card">
     <div class="card-header">
-      <h2>全体</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg> 全体</h2>
       <span class="sub" id="ov-gen" style="margin-left:12px;"></span>
       <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadOverview()">🔄 更新</button>
     </div>
@@ -664,7 +694,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 <div class="tab-content wide" id="tab-inquiries">
   <div class="card">
     <div class="card-header">
-      <h2>💬 ボランティアからの問い合わせ・報告</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> ボランティアからの問い合わせ・報告</h2>
       <span class="sub" id="iq-gen" style="margin-left:12px;"></span>
       <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadInquiries()">🔄 更新</button>
     </div>
@@ -678,7 +708,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 <div class="tab-content wide" id="tab-proposals">
   <div class="card">
     <div class="card-header">
-      <h2>🛠 アプリ・システムの改修提案</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg> アプリ・システムの改修提案</h2>
       <span class="sub" id="pp-gen" style="margin-left:12px;"></span>
       <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadProposals()">🔄 更新</button>
     </div>
@@ -692,7 +722,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 <div class="tab-content wide" id="tab-search">
   <div class="card">
     <div class="card-header">
-      <h2>🔍 Google 検索での見え方</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg> Google 検索での見え方</h2>
       <span class="sub" id="sc-gen" style="margin-left:12px;"></span>
       <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadSearch()">🔄 更新</button>
     </div>
@@ -706,7 +736,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 <div class="tab-content" id="tab-publish">
   <!-- 2026-11-19：「06_完成_公開待ち」にある本の一覧 -->
   <div class="card">
-    <div class="card-header"><h2>📚 公開待ち（06_完成_公開待ち）の本</h2></div>
+    <div class="card-header"><h2><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> 公開待ち（06_完成_公開待ち）の本</h2></div>
     <div class="card-body">
       <p style="margin:0 0 8px">「点検に回す」を押すと、下の公開処理に書籍IDが入り、そのまま Claude の点検に回します。</p>
       <button class="btn btn-outline" onclick="loadReadyBooks()"><span id="ready-list-text">🔄 一覧を読み直す</span></button>
@@ -715,7 +745,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
   </div>
 
   <div class="card">
-    <div class="card-header"><h2>✅ DAISYライブラリへの公開処理</h2></div>
+    <div class="card-header"><h2><svg class="ic" aria-hidden="true"><use href="#i-publish"/></svg> DAISYライブラリへの公開処理</h2></div>
     <div class="card-body">
       <div class="alert alert-info">
         「06_完成_公開待ち」にある本を、会員向けライブラリ（OurDAISY）に公開します。<br>
@@ -758,7 +788,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 
   <!-- 2026-11-19：Claude の公開前の点検の状況 -->
   <div class="card">
-    <div class="card-header"><h2>🤖 公開前の点検（Claude）の状況</h2></div>
+    <div class="card-header"><h2><svg class="ic" aria-hidden="true"><use href="#i-form"/></svg> 公開前の点検（Claude）の状況</h2></div>
     <div class="card-body">
       <button class="btn btn-outline" onclick="loadPrepubList()"><span id="pp-list-text">🔄 最新の状況を見る</span></button>
       <div id="pp-list" style="margin-top:10px"></div>
@@ -767,7 +797,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 
   <!-- 公開済み書籍一覧（将来の拡張用プレースホルダー） -->
   <div class="card">
-    <div class="card-header"><h2>📖 最近公開された書籍</h2></div>
+    <div class="card-header"><h2><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> 最近公開された書籍</h2></div>
     <div class="card-body">
       <div id="published-list">
         <div class="alert alert-info">
@@ -2034,18 +2064,21 @@ function renderOverview() {
   var b = r.books || {}, inq = r.inquiries || [], props = r.proposals || [];
   var wait = inq.filter(function (q) { return q.status === '判断待ち' || (dpState[q.id] && dpState[q.id].step === 'done'); });
   var n = wait.length + (b.prepub_hold || []).length + (b.ready || []).length;
-  EV.inquiries = evInq();
-  var h = '<h3 class="sc-h">評価のまとめ（いちばん気になる所。押すとくわしく見られます）</h3><div class="ev-sum" id="ov-eval">' + evSumHtml() + '</div>' +
-    '<div class="ov-sec ov-turn"><h3>👤 運用管理者の番（' + n + '）</h3>';
-  if (!n) h += '<div class="ov-none">いま運用管理者の番はありません。</div>';
+  EV.inquiries = evInq(); evTabDots();
+  var todo = function (cnt, icon, label, act) { return '<button class="' + (cnt ? '' : 'zero') + '" onclick="' + act + '"><svg class="ic" aria-hidden="true"><use href="#i-' + icon + '"/></svg><b>' + cnt + '</b><span>' + label + '</span></button>'; };
+  var h = '<h3 class="sc-h">運用管理者の番</h3><div class="ov-todo">' +
+    todo(wait.length, 'chat', '判断待ちの問い合わせ', wait.length ? "document.getElementById('ov-turn').scrollIntoView({ behavior: 'smooth' })" : "goTab('inquiries')") +
+    todo((b.prepub_hold || []).length, 'form', '点検で「要確認」の本', "goTab('publish')") + todo((b.ready || []).length, 'publish', '公開待ちの本', "goTab('publish')") + '</div>' +
+    '<h3 class="sc-h">評価のまとめ（押すとくわしく見られます）</h3><p class="sub" style="margin:0 0 8px">◎ よい　○ 順調　△ 気をつけたい　！ 手を打ちたい　― まだ判断できない（数字は項目の数）</p><div class="ev-sum" id="ov-eval">' + evSumHtml() + '</div>';
+  if (n) h += '<div class="ov-sec ov-turn" id="ov-turn"><h3><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> いま答える・確かめるもの（' + n + '）</h3>';
   if (wait.length) h += '<h4>判断を待っている問い合わせ（' + wait.length + '）</h4><div class="lead">Claude が回答ルールで答えられなかったものです。判断を書いて「返事の文をつくる」→ 確かめて「この文で送る」。</div>' + wait.map(qCard).join('');
   if ((b.prepub_hold || []).length) h += '<h4>Claude の公開前点検で「要確認」になった本（' + b.prepub_hold.length + '）</h4><ul class="ov-list">' + b.prepub_hold.map(function (x) {
     return '<li><button class="lnk" onclick="goTab(\'publish\')">' + esc(x.book_id) + '</button> ' + esc(x.title) + (x.prepub && x.prepub.result ? '<br><small>' + esc(x.prepub.result) + '</small>' : '') + '</li>'; }).join('') + '</ul>';
   if ((b.ready || []).length) h += '<h4>公開待ちの本（「ライブラリ公開」で点検に回す）（' + b.ready.length + '）</h4><ul class="ov-list">' + b.ready.map(function (x) {
     return '<li><button class="lnk" onclick="goTab(\'publish\')">' + esc(x.book_id) + '</button> ' + esc(x.title) + '</li>'; }).join('') + '</ul>';
-  h += '</div>';
+  if (n) h += '</div>';
   var pw = props.filter(function (p) { return p.state === 'wait'; });
-  h += '<div class="ov-sec ov-later"><h3>🗂 急がないもの：改修提案（' + pw.length + '）</h3>' +
+  h += '<div class="ov-sec ov-later"><h3><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg> 急がないもの：改修提案（' + pw.length + '）</h3>' +
        '<div class="lead">問い合わせから Claude がまとめた、アプリ・マニュアル・フォームの直しの候補です。「進めてよい」にしたものを、月に1回の配布版でまとめて直します。決めなくても、ほかの作業は止まりません。' + (r.prop_next ? '次のメールは早くて ' + esc(r.prop_next) + ' です。' : '') + '</div>';
   h += pw.length ? pw.map(ppCard).join('') : '<div class="ov-none">決めてほしい提案はありません。</div>';
   h += '</div>';
@@ -2190,12 +2223,20 @@ function evWorst(items) {
   return items.reduce(function (w, it) { return EV_LV[it.lv][1] < EV_LV[w.lv][1] ? it : w; }, items[0]);
 }
 function evBadge(lv) { return '<span class="ev-b ev-' + lv + '">' + EV_LV[lv][0] + '</span>'; }
+var EV_MARK = { bad: '！', warn: '△', ok: '○', good: '◎', na: '―' };
+function evSteps(lv) {   // 左が「手を打ちたい」、右が「よい」の4段の目盛り
+  return '<div class="ev-steps" aria-hidden="true">' + ['bad', 'warn', 'ok', 'good'].map(function (k) { return '<i class="g-' + k + (k === lv ? ' on' : '') + '"></i>'; }).join('') + '</div>';
+}
+function evArrow(it) {   // 過去と比べる項目：増えた・横ばい・減った
+  return it.dir ? '<span class="ev-dir ' + it.dir + '" aria-hidden="true">' + { up: '↗', flat: '→', down: '↘' }[it.dir] + '</span>' : '';
+}
+function evDir(lv) { return { good: 'up', ok: 'flat', warn: 'down', bad: 'down' }[lv]; }
 // items：[{ name:見ていること, lv:評価, text:そう言える理由, next:次の一手（△と！のときだけ出す）, rule:ものさし }]
 function evHtml(items) {
   if (!items.length) return '';
   return '<div class="ev"><div class="ev-top"><b>評価</b>' + evBadge(evWorst(items).lv) + '<span>いちばん気になる所：' + esc(evWorst(items).name) + '</span></div>' +
     items.map(function (it) {
-      return '<div class="ev-row">' + evBadge(it.lv) + '<div><b>' + esc(it.name) + '</b>　' + esc(it.text) +
+      return '<div class="ev-row"><div>' + evBadge(it.lv) + evSteps(it.lv) + '</div><div><b>' + esc(it.name) + '</b>　' + evArrow(it) + esc(it.text) +
         (it.next && (it.lv === 'warn' || it.lv === 'bad') ? '<span class="nx">→ ' + esc(it.next) + '</span>' : '') + '</div></div>';
     }).join('') +
     '<details><summary>評価のものさし</summary>' + items.map(function (it) { return esc(it.name) + '：' + esc(it.rule); }).join('<br>') +
@@ -2208,6 +2249,7 @@ function evTrend(name, cur, prev, min, unit, next) {
   if (prev === null || prev === undefined) { it.lv = 'na'; it.text = '前の28日の数字がまだありません。'; return it; }
   var few = Math.max(cur, prev) < min, d = cur - prev;
   it.lv = few ? 'na' : prev ? evLv(cur / prev, 1.2, 0.8, 0.5) : 'good';
+  it.dir = evDir(it.lv);
   it.text = '前の28日 ' + scFmt(prev) + unit + ' → いま ' + scFmt(cur) + unit + '（' + (d > 0 ? '+' : d < 0 ? '' : '±') + scFmt(d) + (prev && !few ? '、前の' + Math.round(cur / prev * 100) + '%' : '') + '）。' +
     (few ? '数が少なく、偶然の増減と見分けられません。' : '');
   return it;
@@ -2222,6 +2264,7 @@ function evFlow(weeks, min) {
   if (past.length < 8) { it.lv = 'na'; it.text = '検索に出始めてから ' + w.length + '週。比べるには12週分が要ります。'; return it; }
   var a = sum(last) / last.length, b = sum(past) / past.length, few = sum(w.slice(-16)) < min;
   it.lv = few ? 'na' : b ? evLv(a / b, 1.2, 0.8, 0.5) : 'good';
+  it.dir = evDir(it.lv);
   it.text = '週の平均は、その前の' + past.length + '週 ' + b.toFixed(1) + '回 → 直近4週 ' + a.toFixed(1) + '回。' + (few ? '数が少なく、まだ流れとは言えません。' : '');
   return it;
 }
@@ -2248,7 +2291,7 @@ function evSearchSite(s) {
     rule: '3位まで＝よい、10位まで（1ページ目）＝順調、20位まで＝気をつけたい' });
   if (c.pos && p.pos) {
     var few2 = Math.min(im, p.impr || 0) < MIN, up = p.pos - c.pos;   // 数字が小さくなるほど上位
-    out.push({ name: '順位は前より上がっているか', lv: few2 ? 'na' : evLv(up, 1, -1, -3),
+    out.push({ name: '順位は前より上がっているか', lv: few2 ? 'na' : evLv(up, 1, -1, -3), dir: few2 ? '' : evDir(evLv(up, 1, -1, -3)),
       text: Math.abs(up) < 0.05 ? '変わりません。' : Math.abs(up).toFixed(1) + '位 ' + (up > 0 ? '上がりました。' : '下がりました。') + (few2 ? note : ''),
       next: '下の表で、順位が下がった語を確かめる', rule: '前の28日より1位以上上がった＝よい、1位未満の上下＝順調（横ばい）、3位までの下がり＝気をつけたい。どちらかの表示が' + MIN + '回未満なら判断しない' });
   }
@@ -2334,26 +2377,51 @@ function evInq() {
 
 // 全体の画面の「評価のまとめ」。ほかのタブの数字は、全体を読み終えてから1つずつ読む（同時に読んで GAS を混ませない）
 var EV_SUM = [['libmembers', 'card', '図書館の会員'], ['search', 'search', '検索'], ['dashboard', 'steps', '本づくりの進捗'], ['members', 'people', 'ボランティア'], ['inquiries', 'chat', '問い合わせ']];
-function evFact(tab) {   // 評価の上に小さく出す実績
+function evFact(tab) {   // 札の大きな数字と棒。{ n:数字, unit:単位, bar:棒の長さ(0〜1), mark:今ごろの目安の位置, cap:棒の説明, lv:棒が表す項目の評価（なければ灰色） }
   var b = (OV && OV.books) || {}, q = (OV && OV.inq_30) || {};
-  if (tab === 'libmembers') return EV[tab] ? '会員 ' + allLib.length + '人' : '';
-  if (tab === 'search') return EV[tab] ? scData.sites.map(function (x) { return (x.label || x.url) + ' ' + scFmt((x.cur || {}).impr) + '回'; }).join('・') : '';
-  if (tab === 'dashboard') return '公開済み ' + (b.published || 0) + '・全 ' + (b.total || 0) + '冊';
-  if (tab === 'members') return EV[tab] ? '登録 ' + allMembers.filter(vmShown).length + '人' : '';
-  return '30日で ' + (q.total || 0) + '件';
+  if (tab !== 'dashboard' && tab !== 'inquiries' && !EV[tab]) return null;
+  var goal = function (x, g, unit) { return { n: scFmt(x), unit: unit, bar: x / g[1], mark: evPace(g) / g[1], lv: evGoal(x, g), cap: '縦線＝今ごろの目安 ' + scFmt(evPace(g)) + unit + '／目標 ' + scFmt(g[1]) + unit }; };
+  if (tab === 'libmembers') return goal(allLib.length, EV_GOAL.members, '人');
+  if (tab === 'search') {
+    var lib = scData.sites.filter(function (x) { return /ourdaisy\.efa-japan\.org/.test(x.url); })[0], im = lib && !lib.error ? (lib.cur || {}).impr || 0 : null;
+    return im === null ? null : goal(im, EV_GOAL.impr, '回');
+  }
+  if (tab === 'dashboard') return { n: b.published || 0, unit: '冊 公開済み', bar: evRate(b.published || 0, b.total), cap: '登録した ' + (b.total || 0) + '冊のうち' };
+  if (tab === 'members') {
+    var ms = allMembers.filter(vmShown), mv = ms.filter(function (m) { return /^(busy|overdue|active)$/.test(vmStateOf(m)); }).length;
+    return { n: mv, unit: '人 活動中', bar: evRate(mv, ms.length), lv: evVol()[0].lv, cap: '登録 ' + ms.length + '人のうち' };
+  }
+  var tot = (q.claude || 0) + (q.sekii || 0);
+  return { n: q.total || 0, unit: '件 この30日', bar: evRate(q.claude || 0, tot), lv: evInq()[1].lv, cap: '返事をした ' + tot + '件のうち、Claude だけで済んだ ' + (q.claude || 0) + '件' };
+}
+function evDots(items) {   // 項目ごとの評価を、気になる順に並べる。「まだ判断できない」は数だけ
+  var na = items.filter(function (it) { return it.lv === 'na'; }).length;
+  return items.filter(function (it) { return it.lv !== 'na'; }).sort(function (x, y) { return EV_LV[x.lv][1] - EV_LV[y.lv][1]; }).map(function (it) {
+    return '<i class="ev-' + it.lv + '" title="' + esc(it.name) + '">' + EV_MARK[it.lv] + '</i>'; }).join('') + (na ? '<i class="ev-na" title="まだ判断できない項目の数">―' + na + '</i>' : '');
 }
 function evSumHtml() {
+  var pc = function (x) { return Math.round(Math.min(1, Math.max(0, x)) * 1000) / 10 + '%'; };
   return EV_SUM.map(function (t) {
     var items = EV[t[0]], w = items && items.length ? evWorst(items) : null, f = evFact(t[0]);
-    return '<button onclick="goTab(\'' + t[0] + '\')"><strong><svg class="ic" aria-hidden="true"><use href="#i-' + t[1] + '"/></svg> ' + t[2] + '</strong>' +
-      (f ? '<span class="sub">' + esc(f) + '</span><br>' : '') +
-      (w ? evBadge(w.lv) + '<br>' + esc((w.site ? w.site + '：' : '') + w.name) + '<br><span class="sub">' + esc(w.text) + '</span>'
+    return '<button class="' + (w ? 's-' + w.lv : '') + '" onclick="goTab(\'' + t[0] + '\')"><span class="ev-h"><svg class="ic" aria-hidden="true"><use href="#i-' + t[1] + '"/></svg>' + t[2] + (w ? evBadge(w.lv) : '') + '</span>' +
+      (f ? '<span class="ev-num"><b>' + f.n + '</b>' + esc(f.unit) + '</span><span class="ev-bar s-' + (f.lv || '') + '" aria-hidden="true"><i style="width:' + pc(f.bar) + '"></i>' + (f.mark ? '<u style="left:' + pc(f.mark) + '"></u>' : '') + '</span><span class="sub">' + esc(f.cap) + '</span>' : '') +
+      (w ? '<span class="ev-dots" role="img" aria-label="' + items.length + '項目の評価">' + evDots(items) + '</span>' +
+          '<span><b>' + esc((w.site ? w.site + '：' : '') + w.name) + '</b><br><span class="sub">' + esc(w.text) + '</span></span>'
          : '<span class="sub">' + (EV[t[0]] === null ? '読めませんでした。押すとタブを開きます' : '読み込み中...') + '</span>') + '</button>';
   }).join('');
+}
+function evTabDots() {   // タブに「！」「△」の項目の数を出す。どこを開けばよいか、並びで分かるように
+  EV_SUM.forEach(function (t) {
+    var btn = document.querySelector('.tab-btn[onclick*="\'' + t[0] + '\'"]'), old = btn.querySelector('.dot'), items = EV[t[0]] || [];
+    var cnt = function (lv) { return items.filter(function (it) { return it.lv === lv; }).length; }, bad = cnt('bad'), warn = cnt('warn');
+    if (old) old.remove();
+    if (bad || warn) btn.insertAdjacentHTML('beforeend', '<span class="dot' + (bad ? '' : ' warn') + '" title="' + (bad ? '手を打ちたい' : '気をつけたい') + '項目の数">' + (bad ? '！' + bad : '△' + warn) + '</span>');
+  });
 }
 function evSet(tab, items) {
   EV[tab] = items;
   var el = document.getElementById('ov-eval'); if (el) el.innerHTML = evSumHtml();
+  evTabDots();
 }
 var evStarted = false;
 function evPrefetch() {
