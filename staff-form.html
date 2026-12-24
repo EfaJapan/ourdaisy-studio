@@ -1988,8 +1988,10 @@ function renderInquiries() {
   document.querySelectorAll('#iq-container .dp').forEach(function (el) { el.addEventListener('click', function (ev) { ev.stopPropagation(); }); });
 }
 
-// 開いたときは「全体」から
-loadOverview();
+// 開いたときは「全体」から。#inquiries のようにタブの名前が付いていれば、そのタブから（管理サイトのボタン。2026-12-24）
+var startTab = location.hash.slice(1);
+if (startTab !== 'overview' && document.querySelector('.tab-btn[onclick="switchTab(\'' + CSS.escape(startTab) + '\', this)"]')) goTab(startTab);
+else loadOverview();
 </script>
 </body>
 </html>
