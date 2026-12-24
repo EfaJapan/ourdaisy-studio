@@ -1,281 +1,234 @@
+<!DOCTYPE html>
 <!--
 ================================================================
-  OurDAISY 運用リンク集 — サイボウズ会社ポータル用
-  ver.1.3  /  2026-05  /  EFA Japan
+  OurDAISY 管理サイト（日本・ラオス・カンボジアの3つのライブラリの入口）
+  ver.2.0  /  2026-12-24  /  認定NPO法人 エファジャパン
 ================================================================
-
-  URLリスト（全確定）
-  ──────────────────────────────────────────────────
-  ■ JPバイリンガル版（国内用）ブロック
-  [A] スタッフフォーム
-      https://efajapan.github.io/ourdaisy-studio/staff-form.html
-
-  [B] ボランティアフォーム
-      https://efajapan.github.io/ourdaisy-studio/volunteer-form.html
-
-  [C] ワード原文チェック作業用フォーム（現地スタッフ作業）
-      https://efajapan.github.io/ourdaisy-studio/local-staff-form.html
-
-  [D] 管理スプレッドシート
-      https://docs.google.com/spreadsheets/d/1q9ShKbvVi6_E6Lk8WSUv71efDG96MPFUNYlqvCb-1Zc/edit
-
-  [E] Google Drive（efa.platform@gmail.com）
-      https://drive.google.com/drive/folders/1iBvjTJTiosQx4g-h_EoL7loFDwpYlIWj
-
-  [E2] シャンティ提供書籍管理シート（著作権許諾・二者間）
-       https://docs.google.com/spreadsheets/d/1kXIwbsK733xvD_FOAVuzikOhcpIzPNJ20q8DMCn61Ho/edit
-
-  [F] アプリ＆マニュアル最新版DLサイト（国内用）
-      https://efajapan.github.io/ourdaisy-bilingual-updates/
-
-  [G] ライブラリー（会員向け公開）
-      https://efajapan.github.io/ourdaisy/
-
-  ■ Laoブロック
-  [H1] Lao 作業フォルダ
-       https://drive.google.com/drive/folders/1SvcRBTGK-Ep3u2lvZWrXmzNPrz-dWZiw
-  [H2] Lao Library DB
-       https://docs.google.com/spreadsheets/d/1sWP2wer8Vz6z36qJWfuOAZ9ifbkZD4GQV3fkl2qWt2k
-  [H3] Lao EPUB フォルダ
-       https://drive.google.com/drive/folders/1J31ZT91Ge_wchf82OWwXv7EYhDXrqi32
-  [H4] Lao Landing Page
-       https://efajapan.github.io/lao-daisy-library/lao_library_landing.html
-  [H5] Lao Library Catalog
-       https://efajapan.github.io/lao-daisy-library/library_lo.html
-  [H6] アプリ＆マニュアル最新版DLサイト（Lao/Khmer共通）
-       https://efajapan.github.io/ourdaisy-updates/
-
-  ■ Khmerブロック
-  [I1] Khmer 作業フォルダ
-       https://drive.google.com/drive/folders/1SjIuzA2ILpC0uNSiFa-hq57rqVmCuqux
-  [I2] Khmer Library DB
-       https://docs.google.com/spreadsheets/d/1vL4TlnOWP3FznKHkCEXmo3nGAyzrIMD9swv8wI3NrKk/edit
-  [I3] Khmer EPUB フォルダ
-       https://drive.google.com/drive/folders/1Z2xvWTDRNye7rZz-3mQg3Xpd2jpiUkBa
-  [I4] Khmer Library Catalog
-       https://efajapan.github.io/khmer-daisy-library/library_km.html
-  [I5] アプリ＆マニュアル最新版DLサイト（Lao/Khmer共通）
-       https://efajapan.github.io/ourdaisy-updates/
-
-  【設置手順：サイボウズOffice クラウド版】
-  1. 管理者でログイン → 右上⚙️ → システム管理
-  2. 左メニュー「ポータル」→「会社ポータルの設定」
-  3. 「（任意のURL）」パーツを追加
-  4. URL: https://efajapan.github.io/ourdaisy-studio/EFAGuide_CybozuPortal_v1_0.html
-     ※またはこのHTMLをGitHub Pagesに portal.html として置いてそのURLを使用
-
+  ・ファイル名とアドレスは変えない（サイボウズの会社ポータルがこのアドレスを表示しているため）
+      https://efajapan.github.io/ourdaisy-studio/EFAGuide_CybozuPortal_v1_0.html
+  ・このページはだれでも開けるので、作業フォルダ・スプレッドシート・GAS のアドレスと
+    アカウント名は載せない（各アカウントの Chrome の起動時のタブで開く。2026-12-24）
+  ・リンクを足すとき：<li class="row"> を1つ写し、href と名前・説明を直す。
+    「コピー」は、同じ行のリンクのアドレスを写すので、ほかに直す所はない
 ================================================================
 -->
-
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>OurDAISY 管理サイト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
 <style>
-/* ── OurDAISY ポータルリンク集（プレフィックス .od-） ── */
-.od-wrap {
-  font-family: 'BIZ UDPGothic', 'Meiryo', 'Hiragino Kaku Gothic ProN', sans-serif;
-  padding: 6px 0 2px;
-  max-width: 900px;
+:root {
+  --blue:#0065A4; --blue-d:#004070; --blue-l:#E6F2FA; --line:#C9DDEB;
+  --ink:#1A2E45; --sub:#4F6275; --bg:#F5F9FC;
+  --jp:#0065A4; --lo:#B0470C; --km:#1C6B3A;
 }
-.od-block {
-  background: #ffffff;
-  border: 1px solid #C5DEFF;
-  border-radius: 10px;
-  margin-bottom: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0,94,173,0.09);
+* { box-sizing:border-box; }
+body {
+  margin:0; padding:16px; background:var(--bg); color:var(--ink);
+  font-family:'BIZ UDPGothic','BIZ UDPゴシック','Meiryo','Hiragino Kaku Gothic ProN',sans-serif;
+  font-size:15px; line-height:1.5;
 }
-.od-head {
-  padding: 10px 18px;
-  color: #ffffff;
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.od-head.common { background: linear-gradient(90deg, #005EAD 0%, #003A70 100%); }
-.od-head.lao    { background: linear-gradient(90deg, #BF4E10 0%, #7A2E00 100%); }
-.od-head.khmer  { background: linear-gradient(90deg, #1C6B3A 0%, #0C3D21 100%); }
+.wrap { max-width:1080px; margin:0 auto; }
+h1 { font-size:1.2rem; margin:0 0 14px; color:var(--blue-d); }
+h2 { font-size:1rem; margin:26px 0 10px; color:var(--blue-d); }
+h3 { font-size:.95rem; margin:0; }
+a { color:var(--blue); }
+a:focus-visible, button:focus-visible, select:focus-visible { outline:3px solid #F39800; outline-offset:2px; }
 
-.od-body {
-  padding: 12px 14px 14px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: flex-start;
+/* 管理画面 */
+.admin { background:var(--blue-d); color:#fff; border-radius:12px; padding:16px; }
+.admin h2 { color:#fff; margin:0 0 12px; }
+.tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.tabs a {
+  display:flex; align-items:center; min-height:48px; padding:8px 14px; border-radius:8px;
+  background:#fff; color:var(--blue-d); font-weight:700; text-decoration:none;
 }
-.od-row-label {
-  width: 100%;
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: #9AAABB;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 8px 0 2px;
-}
-.od-row-label:first-child { margin-top: 0; }
-.od-divider {
-  width: 100%;
-  border: none;
-  border-top: 1px solid #EEF5FF;
-  margin: 4px 0;
-}
-.od-note {
-  padding: 2px 14px 10px;
-  font-size: 0.69rem;
-  color: #9AAABB;
-}
+.tabs a:hover { background:var(--blue-l); }
+.tabs a.main { grid-column:1 / -1; background:#F39800; color:#1A2E45; font-size:1.05rem; }
+.tabs a.main:hover { background:#FFB133; }
+.tabs a.main span { font-weight:400; font-size:.85rem; margin-left:12px; }
 
-/* ── ボタン共通 ── */
-.od-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-size: 0.8rem;
-  font-weight: 700;
-  border: 2px solid transparent;
-  white-space: nowrap;
-  transition: background 0.15s, transform 0.1s;
+/* リンクの一覧 */
+.cols { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; align-items:start; }
+.cols.two { grid-template-columns:repeat(2,1fr); }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.card > h3 { padding:10px 14px; color:#fff; background:var(--c, var(--blue)); }
+.card.jp { --c:var(--jp); } .card.lo { --c:var(--lo); } .card.km { --c:var(--km); }
+.card ul { list-style:none; margin:0; padding:0; }
+.row { display:flex; align-items:stretch; border-top:1px solid #E3EDF4; }
+.row:first-child { border-top:0; }
+.row a {
+  flex:1; min-width:0; min-height:56px; padding:8px 14px; text-decoration:none;
+  display:flex; flex-direction:column; justify-content:center;
 }
-.od-btn:hover { transform: translateY(-1px); }
+.row a:hover { background:var(--blue-l); }
+.row b { color:var(--ink); }
+.row small { color:var(--sub); font-size:.8rem; }
+.copy {
+  flex:none; width:76px; border:0; border-left:1px solid #E3EDF4; background:none;
+  color:var(--blue); font:inherit; font-size:.8rem; cursor:pointer;
+}
+.copy:hover { background:var(--blue-l); }
+.copy.done { background:#E3F3E8; color:#14532B; font-weight:700; }
 
-.od-btn.p   { background: #005EAD; color: #fff; border-color: #005EAD; }
-.od-btn.p:hover { background: #003A70; }
-.od-btn.s   { background: #EEF5FF; color: #003A70; border-color: #C5DEFF; }
-.od-btn.s:hover { background: #C5DEFF; }
+/* 言葉ごとのアドレス */
+.lang { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.lang label { font-weight:700; }
+.lang select { font:inherit; min-height:44px; padding:6px 10px; border:1px solid #8FA9BC; border-radius:8px; background:#fff; color:var(--ink); }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:104px; padding:6px 16px; border-radius:8px; border:1px solid var(--blue); background:#fff; color:var(--blue); font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
+.btn:hover { background:var(--blue-l); }
+.btn.done { background:#E3F3E8; border-color:#14532B; color:#14532B; }
+#lang-url { color:var(--sub); font-size:.85rem; overflow-wrap:anywhere; }
 
-.od-btn.lp  { background: #BF4E10; color: #fff; border-color: #BF4E10; }
-.od-btn.lp:hover { background: #7A2E00; }
-.od-btn.ls  { background: #FFF0E8; color: #7A2E00; border-color: #F4B48A; }
-.od-btn.ls:hover { background: #F4D0B8; }
-
-.od-btn.kp  { background: #1C6B3A; color: #fff; border-color: #1C6B3A; }
-.od-btn.kp:hover { background: #0C3D21; }
-.od-btn.ks  { background: #EAFBF1; color: #0C3D21; border-color: #7DCFA0; }
-.od-btn.ks:hover { background: #BAEFD2; }
+@media (max-width:760px) {
+  body { padding:12px; }
+  .tabs { grid-template-columns:repeat(2,1fr); }
+  .tabs a.main { flex-direction:column; align-items:flex-start; }
+  .tabs a.main span { margin-left:0; }
+  .cols, .cols.two { grid-template-columns:1fr; }
+}
 </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>OurDAISY 管理サイト</h1>
 
-<div class="od-wrap">
+  <section class="admin">
+    <h2>管理画面（国内版）</h2>
+    <nav class="tabs" aria-label="管理画面">
+      <a class="main" href="staff-form.html" target="_blank" rel="noopener">全体を開く<span>運用管理者の番と、いまの状況</span></a>
+      <a href="staff-form.html#inquiries" target="_blank" rel="noopener">問い合わせ</a>
+      <a href="staff-form.html#publish" target="_blank" rel="noopener">ライブラリ公開</a>
+      <a href="staff-form.html#dashboard" target="_blank" rel="noopener">進捗</a>
+      <a href="staff-form.html#register" target="_blank" rel="noopener">書籍登録</a>
+      <a href="staff-form.html#proposals" target="_blank" rel="noopener">改修提案</a>
+      <a href="staff-form.html#members" target="_blank" rel="noopener">ボランティア</a>
+      <a href="staff-form.html#libmembers" target="_blank" rel="noopener">図書館の会員</a>
+      <a href="staff-form.html#search" target="_blank" rel="noopener">検索の数字</a>
+    </nav>
+  </section>
 
-  <!-- ▼ JP バイリンガル版（国内用） ────────────────────── -->
-  <div class="od-block">
-    <div class="od-head common">🇯🇵 JP バイリンガル版（国内用）</div>
-    <div class="od-body">
-
-      <div class="od-row-label">フォーム</div>
-      <a class="od-btn p"
-         href="https://efajapan.github.io/ourdaisy-studio/staff-form.html"
-         target="_blank" rel="noopener noreferrer">⚙️ スタッフフォーム</a>
-      <a class="od-btn p"
-         href="https://efajapan.github.io/ourdaisy-studio/volunteer-form.html"
-         target="_blank" rel="noopener noreferrer">🙋 ボランティアフォーム</a>
-      <a class="od-btn p"
-         href="https://efajapan.github.io/ourdaisy-studio/local-staff-form.html"
-         target="_blank" rel="noopener noreferrer">📝 ワード原文チェック作業用フォーム（現地スタッフ作業）</a>
-
-      <div class="od-divider"></div>
-      <div class="od-row-label">管理・データ</div>
-      <a class="od-btn s"
-         href="https://docs.google.com/spreadsheets/d/1q9ShKbvVi6_E6Lk8WSUv71efDG96MPFUNYlqvCb-1Zc/edit"
-         target="_blank" rel="noopener noreferrer">📊 管理スプレッドシート</a>
-      <a class="od-btn s"
-         href="https://docs.google.com/spreadsheets/d/1kXIwbsK733xvD_FOAVuzikOhcpIzPNJ20q8DMCn61Ho/edit"
-         target="_blank" rel="noopener noreferrer">🤝 シャンティ提供書籍管理シート</a>
-      <a class="od-btn s"
-         href="https://drive.google.com/drive/folders/1iBvjTJTiosQx4g-h_EoL7loFDwpYlIWj"
-         target="_blank" rel="noopener noreferrer">🗂️ Google Drive（efa.platform）</a>
-
-      <div class="od-divider"></div>
-      <div class="od-row-label">公開サイト・配布</div>
-      <a class="od-btn s"
-         href="https://efajapan.github.io/ourdaisy-bilingual-updates/"
-         target="_blank" rel="noopener noreferrer">⬇️ アプリ &amp; マニュアル 最新版DLサイト</a>
-      <a class="od-btn s"
-         href="https://efajapan.github.io/ourdaisy/"
-         target="_blank" rel="noopener noreferrer">📚 ライブラリー（会員向け公開）</a>
-
-    </div>
+  <h2>3つのライブラリ</h2>
+  <div class="cols">
+    <section class="card jp">
+      <h3>日本（多言語）</h3>
+      <ul>
+        <li class="row"><a href="https://ourdaisy.efa-japan.org/" target="_blank" rel="noopener"><b>ライブラリ</b><small>トップと本の一覧</small></a></li>
+        <li class="row"><a href="https://ourdaisy.efa-japan.org/?register" target="_blank" rel="noopener"><b>会員登録</b><small>登録の画面がすぐ開く</small></a></li>
+        <li class="row"><a href="https://ourdaisy.efa-japan.org/?feedback" target="_blank" rel="noopener"><b>感想を送る</b><small>感想の画面がすぐ開く</small></a></li>
+      </ul>
+    </section>
+    <section class="card lo">
+      <h3>ラオス</h3>
+      <ul>
+        <li class="row"><a href="https://efajapan.github.io/lao-daisy-library/lao_library_landing.html" target="_blank" rel="noopener"><b>ライブラリ</b><small>トップページ</small></a></li>
+        <li class="row"><a href="https://efajapan.github.io/lao-daisy-library/register.html" target="_blank" rel="noopener"><b>会員登録</b><small>登録ページ</small></a></li>
+        <li class="row"><a href="https://efajapan.github.io/lao-daisy-library/library_lo.html" target="_blank" rel="noopener"><b>本の一覧</b><small>カタログ</small></a></li>
+      </ul>
+    </section>
+    <section class="card km">
+      <h3>カンボジア</h3>
+      <ul>
+        <li class="row"><a href="https://efajapan.github.io/khmer-daisy-library/khmer_library_landing.html" target="_blank" rel="noopener"><b>ライブラリ</b><small>トップページ</small></a></li>
+        <li class="row"><a href="https://efajapan.github.io/khmer-daisy-library/register_km.html" target="_blank" rel="noopener"><b>会員登録</b><small>登録ページ</small></a></li>
+        <li class="row"><a href="https://efajapan.github.io/khmer-daisy-library/library_km.html" target="_blank" rel="noopener"><b>本の一覧</b><small>カタログ</small></a></li>
+      </ul>
+    </section>
   </div>
 
-  <!-- ▼ Laoブロック ───────────────────────────────────── -->
-  <div class="od-block">
-    <div class="od-head lao">🇱🇦 ラオス語版（Lao）</div>
-    <div class="od-body">
-
-      <div class="od-row-label">管理・データ</div>
-      <a class="od-btn ls"
-         href="https://drive.google.com/drive/folders/1SvcRBTGK-Ep3u2lvZWrXmzNPrz-dWZiw"
-         target="_blank" rel="noopener noreferrer">🗂️ Lao 作業フォルダ</a>
-      <a class="od-btn ls"
-         href="https://docs.google.com/spreadsheets/d/1sWP2wer8Vz6z36qJWfuOAZ9ifbkZD4GQV3fkl2qWt2k"
-         target="_blank" rel="noopener noreferrer">📊 Lao Library DB</a>
-      <a class="od-btn ls"
-         href="https://drive.google.com/drive/folders/1J31ZT91Ge_wchf82OWwXv7EYhDXrqi32"
-         target="_blank" rel="noopener noreferrer">📦 Lao EPUB フォルダ</a>
-
-      <div class="od-divider"></div>
-      <div class="od-row-label">公開サイト・配布</div>
-      <a class="od-btn ls"
-         href="https://efajapan.github.io/lao-daisy-library/lao_library_landing.html"
-         target="_blank" rel="noopener noreferrer">🏠 Lao ランディングページ</a>
-      <a class="od-btn ls"
-         href="https://efajapan.github.io/lao-daisy-library/library_lo.html"
-         target="_blank" rel="noopener noreferrer">📚 Lao ライブラリーカタログ</a>
-      <a class="od-btn ls"
-         href="https://efajapan.github.io/ourdaisy-updates/"
-         target="_blank" rel="noopener noreferrer">⬇️ アプリ &amp; マニュアル 最新版DLサイト</a>
-
-    </div>
-    <div class="od-note">書籍ID：LAO-001〜　アカウント：laosmultimediadaisy@gmail.com</div>
+  <h2>本づくり</h2>
+  <div class="cols two">
+    <section class="card">
+      <h3>参加と作業の窓口（国内版）</h3>
+      <ul>
+        <li class="row"><a href="https://efajapan.github.io/ourdaisy-studio/" target="_blank" rel="noopener"><b>ボランティア募集サイト</b><small>はじめての人に送る</small></a></li>
+        <li class="row"><a href="https://efajapan.github.io/ourdaisy-studio/volunteer-form.html" target="_blank" rel="noopener"><b>ボランティアフォーム</b><small>登録・作業の予約・完了報告</small></a></li>
+        <li class="row"><a href="https://efajapan.github.io/ourdaisy-studio/local-staff-form.html" target="_blank" rel="noopener"><b>現地スタッフフォーム</b><small>Word 原文の確認</small></a></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>アプリとマニュアルの配布</h3>
+      <ul>
+        <li class="row"><a href="https://efajapan.github.io/ourdaisy-bilingual-updates/" target="_blank" rel="noopener"><b>国内版</b><small>ボランティア向け。翻訳アプリ・DAISYアプリ</small></a></li>
+        <li class="row"><a href="https://efajapan.github.io/ourdaisy-updates/" target="_blank" rel="noopener"><b>海外版</b><small>ラオス・カンボジア共通（英語）</small></a></li>
+      </ul>
+    </section>
   </div>
 
-  <!-- ▼ Khmerブロック ─────────────────────────────────── -->
-  <div class="od-block">
-    <div class="od-head khmer">🇰🇭 クメール語版（Khmer）</div>
-    <div class="od-body">
-
-      <div class="od-row-label">管理・データ</div>
-      <a class="od-btn ks"
-         href="https://drive.google.com/drive/folders/1SjIuzA2ILpC0uNSiFa-hq57rqVmCuqux"
-         target="_blank" rel="noopener noreferrer">🗂️ Khmer 作業フォルダ</a>
-      <a class="od-btn ks"
-         href="https://docs.google.com/spreadsheets/d/1vL4TlnOWP3FznKHkCEXmo3nGAyzrIMD9swv8wI3NrKk/edit"
-         target="_blank" rel="noopener noreferrer">📊 Khmer Library DB</a>
-      <a class="od-btn ks"
-         href="https://drive.google.com/drive/folders/1Z2xvWTDRNye7rZz-3mQg3Xpd2jpiUkBa"
-         target="_blank" rel="noopener noreferrer">📦 Khmer EPUB フォルダ</a>
-
-      <div class="od-divider"></div>
-      <div class="od-row-label">公開サイト・配布</div>
-      <a class="od-btn ks"
-         href="https://efajapan.github.io/khmer-daisy-library/library_km.html"
-         target="_blank" rel="noopener noreferrer">📚 Khmer ライブラリーカタログ</a>
-      <a class="od-btn ks"
-         href="https://efajapan.github.io/ourdaisy-updates/"
-         target="_blank" rel="noopener noreferrer">⬇️ アプリ &amp; マニュアル 最新版DLサイト</a>
-
-    </div>
-    <div class="od-note">書籍ID：KHM-001〜　アカウント：cambodiamultimediadaisy@gmail.com</div>
+  <h2>案内に使う</h2>
+  <div class="lang">
+    <label for="lang">その言葉で開く図書館（国内版）</label>
+    <select id="lang">
+      <option value="zh">中国語</option>
+      <option value="pt">ポルトガル語</option>
+      <option value="es">スペイン語</option>
+      <option value="tl">タガログ語</option>
+      <option value="vi">ベトナム語</option>
+      <option value="ne">ネパール語</option>
+      <option value="my">ミャンマー語</option>
+      <option value="id">インドネシア語</option>
+      <option value="th">タイ語</option>
+      <option value="km">クメール語</option>
+      <option value="lo">ラオス語</option>
+      <option value="si">シンハラ語</option>
+      <option value="hi">ヒンディー語</option>
+    </select>
+    <a class="btn" id="lang-open" href="https://ourdaisy.efa-japan.org/?lang=zh" target="_blank" rel="noopener">開く</a>
+    <button class="btn" id="lang-copy" type="button">コピー</button>
+    <span id="lang-url"></span>
   </div>
-
-  <!--
-    ▼ ブロック追加テンプレート（Nepali・Myanmar 等）
-    <div class="od-block">
-      <div class="od-head" style="background:linear-gradient(90deg,#6B3FA0,#3B1A6B);">🇳🇵 ネパール語版（Nepali）</div>
-      <div class="od-body">
-        <div class="od-row-label">管理・データ</div>
-        <a class="od-btn s" href="[作業フォルダURL]" ...>🗂️ Nepali 作業フォルダ</a>
-        <a class="od-btn s" href="[SpreadsheetURL]" ...>📊 Nepali Library DB</a>
-        <a class="od-btn s" href="[EPUBフォルダURL]" ...>📦 Nepali EPUB フォルダ</a>
-        <div class="od-divider"></div>
-        <div class="od-row-label">公開サイト・配布</div>
-        <a class="od-btn s" href="[CatalogURL]" ...>📚 Nepali ライブラリーカタログ</a>
-        <a class="od-btn s" href="https://efajapan.github.io/ourdaisy-updates/" ...>⬇️ アプリ &amp; マニュアル 最新版DLサイト</a>
-      </div>
-      <div class="od-note">書籍ID：NEP-001〜　アカウント：[アカウント名]</div>
-    </div>
-  -->
-
+  <div class="card" style="margin-top:12px">
+    <ul>
+      <li class="row"><a href="https://www.youtube.com/@ourdaisy-library" target="_blank" rel="noopener"><b>YouTube「OurDAISY 多言語絵本」</b><small>公開しているチャンネルのページ</small></a></li>
+    </ul>
+  </div>
 </div>
+
+<script>
+// サイボウズの枠の中では navigator.clipboard が使えないことがあるので、昔ながらの方法も試す
+function legacyCopy(text) {
+  var t = document.createElement('textarea');
+  t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+  document.body.appendChild(t); t.select();
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  t.remove();
+  return ok;
+}
+function copyFrom(btn, url) {
+  function done() {
+    btn.textContent = 'コピー済み'; btn.classList.add('done');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () { btn.textContent = 'コピー'; btn.classList.remove('done'); }, 1800);
+  }
+  function fallback() {
+    if (legacyCopy(url)) done();
+    else window.prompt('このアドレスをコピーしてください', url);
+    btn.focus();
+  }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback);
+  else fallback();
+}
+document.querySelectorAll('.row').forEach(function (row) {
+  var a = row.querySelector('a'), b = document.createElement('button');
+  b.type = 'button'; b.className = 'copy'; b.textContent = 'コピー';
+  b.setAttribute('aria-label', a.querySelector('b').textContent + 'のアドレスをコピー');
+  b.addEventListener('click', function () { copyFrom(b, a.href); });
+  row.appendChild(b);
+});
+var sel = document.getElementById('lang'), openLink = document.getElementById('lang-open');
+function setLang() {
+  openLink.href = 'https://ourdaisy.efa-japan.org/?lang=' + sel.value;
+  document.getElementById('lang-url').textContent = openLink.href;
+}
+sel.addEventListener('change', setLang);
+setLang();
+document.getElementById('lang-copy').addEventListener('click', function () { copyFrom(this, openLink.href); });
+</script>
+</body>
+</html>
