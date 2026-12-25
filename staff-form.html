@@ -2286,7 +2286,11 @@ function evYt() {
     { name: '1本ずつ見られているか', lv: few ? 'na' : evLv(mid, 100, 30, 10),
       text: old.length ? '公開から7日たった ' + old.length + '本の、まん中の再生は ' + scFmt(mid) + '回。' + (few ? '5本そろうまでは判断しません。' : '') : '公開から7日たった動画がまだありません。',
       next: '題とサムネイルに母語をはっきり出す。教室や保護者への案内に動画のリンクを添える', rule: '公開から7日たった動画の再生の中央値が100回以上＝よい、30回以上＝順調、10回以上＝気をつけたい。5本未満なら判断しない' },
-    tr
+    tr,
+    { name: '動画から図書館へ来ているか', lv: !d.lib || d.cur < 100 ? 'na' : evLv(d.lib.visit / d.cur, 0.05, 0.02, 0.01),
+      text: !d.lib ? 'まだ記録がありません（図書館の GAS が、動画から来た数を残します）。'
+        : 'この28日に ' + d.lib.visit + '人が来て、' + d.lib.register + '人が会員登録しました。' + (d.cur < 100 ? '再生が100回に届くまでは判断しません。' : '再生100回あたり ' + (d.lib.visit / d.cur * 100).toFixed(1) + '人です。'),
+      next: '説明欄の1行目と動画の最後の画面で、図書館で読めることをはっきり伝える', rule: 'この28日の再生に対して、来た人が5%以上＝よい、2%以上＝順調、1%以上＝気をつけたい（ログインしていない人。同じ端末は30日に1回）' }
   ];
 }
 function renderYoutube() {
@@ -2307,7 +2311,7 @@ function renderYoutube() {
       return '<a href="https://www.youtube.com/' + (v.short ? 'shorts/' : 'watch?v=') + encodeURIComponent(v.id) + '" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/mqdefault.jpg">' +
         '<div><span class="tag ' + (v.short ? 't-org' : 't-blu') + '">' + (v.short ? 'ショート' : '本編') + '</span><span class="tag t-gry">' + esc(ytLang(v.title)) + '</span><strong>' + esc(ytName(v.title)) + '</strong>' +
         '<span class="ev-num"><b>' + scFmt(v.views) + '</b>回</span> <span class="sub">この28日 +' + scFmt(v.d28) + '・高評価 ' + scFmt(v.likes) + '・' + esc(v.day) + ' 公開</span></div></a>'; }).join('') + '</div>' +
-    '<p class="note-s">YouTube が公開している数字です（自分たちで開いた分も入ります。反映は数時間から2日ほどおくれることがあります）。予約中の動画は、公開されると出ます。登録者数・見られた時間・図書館へ移った人の数は、ここには出ません。</p>';
+    '<p class="note-s">YouTube が公開している数字です（自分たちで開いた分も入ります。反映は数時間から2日ほどおくれることがあります）。予約中の動画は、公開されると出ます。登録者数・見られた時間は、ここには出ません。</p>';
   document.getElementById('yt-container').innerHTML = h;
 }
 
