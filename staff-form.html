@@ -65,8 +65,8 @@ body {
   overflow-x: auto;
 }
 .tab-btn {
-  display:flex; align-items:center; gap:6px;
-  padding: 12px 7px;
+  position:relative; display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding: 9px 11px 8px;
   background: none; border: none; border-bottom: 3px solid transparent;
   font-family: inherit; font-size: 0.82rem; font-weight: 700;
   color: var(--gray); cursor: pointer; white-space: nowrap;
@@ -386,7 +386,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 .ov-todo button { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 10px; font:inherit; font-size:0.8rem; font-weight:700; line-height:1.35; padding:10px 6px; border-radius:10px; border:2px solid #F39800; background:#FFF6E6; color:var(--text); cursor:pointer; }
 .ov-todo b { font-size:1.9rem; line-height:1; } .ov-todo .ic { width:28px; height:28px; color:#A85A00; } .ov-todo span { flex-basis:100%; text-align:center; }
 .ov-todo button.zero { border:1px solid #DDE3E9; background:#fff; color:var(--gray); } .ov-todo button.zero .ic { color:var(--gray); }
-.tab-btn .dot { min-width:18px; height:18px; padding:0 4px; border-radius:9px; font-size:0.68rem; line-height:18px; text-align:center; color:#fff; background:var(--red); }
+.tab-btn .dot { position:absolute; top:4px; left:calc(50% + 6px); min-width:18px; height:18px; padding:0 4px; border-radius:9px; font-size:0.68rem; line-height:18px; text-align:center; color:#fff; background:var(--red); }
 .tab-btn .dot.warn { background:#B45F00; }
 .card-header h2 .ic, .ov-sec h3 .ic { margin-right:2px; vertical-align:-5px; }
 @media(max-width: 600px) { .ev-row { grid-template-columns:1fr; } .ev-row > div:first-child { justify-self:start; } }
@@ -403,6 +403,25 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 .sc-bars div.c { background:var(--green); }
 .sc-bars div:hover { opacity:.75; }
 .sc-axis { display:flex; justify-content:space-between; font-size:0.66rem; color:var(--gray); margin-top:3px; }
+.rk-cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:20px; align-items:start; }
+.rk-cols h3 { font-size:0.95rem; color:#fff; background:var(--c); padding:9px 14px; border-radius:10px 10px 0 0; } .rk-cols h3 small { display:block; font-weight:400; font-size:0.72rem; }
+.rk-cols .a, .rk-top .a { --c:#005EAD; } .rk-cols .b, .rk-top .b { --c:#8A4B00; }
+.rk { display:grid; grid-template-columns:36px 72px minmax(0, 1fr); gap:10px; padding:12px; border:1px solid var(--blue-m); border-top:0; font-size:0.78rem; line-height:1.6; }
+.rk:last-child { border-radius:0 0 10px 10px; }
+.rk-n { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:1rem; line-height:1; background:#EDF1F5; color:var(--text); }
+.rk-n.n1 { background:#F6C945; } .rk-n.n2 { background:#CBD3DB; } .rk-n.n3 { background:#E3AE7C; }
+.rk-mv { display:block; text-align:center; font-size:0.68rem; font-weight:700; margin-top:4px; white-space:nowrap; }
+.rk-pic { position:relative; width:72px; height:72px; border-radius:8px; overflow:hidden; display:grid; place-items:center; background:var(--blue-l); color:var(--c); }
+.rk-pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.rk strong { font-size:0.92rem; } .rk .ev-num b { font-size:1.4rem; }
+.rk-parts { display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin:4px 0 6px; font-size:0.66rem; line-height:1.3; color:var(--gray); }
+.rk-parts .ev-bar { --s:var(--c); height:6px; margin-bottom:3px; }
+.rk .copy { min-width:0; margin-top:5px; padding:0 8px; border:1px solid var(--blue-m); border-radius:6px; }
+.rk-warn { display:block; background:var(--org-l); color:#7A4200; border-radius:6px; padding:4px 8px; margin:4px 0; }
+.rk-top { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:20px; }
+.rk-top button { text-align:left; font:inherit; font-size:0.84rem; line-height:1.5; background:#fff; border:1px solid var(--blue-m); border-left:6px solid var(--c); border-radius:10px; padding:10px 12px; cursor:pointer; color:inherit; }
+.rk-top button:hover { background:var(--gray-l); box-shadow:var(--shadow); } .rk-top b { color:var(--c); }
+.rk-top span { display:flex; align-items:center; gap:8px; margin-top:6px; } .rk-top .rk-n { flex:none; width:24px; height:24px; font-size:0.78rem; margin:0; }
 .yt-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:12px; }
 .yt-list a { display:flex; flex-direction:column; border:1px solid var(--blue-m); border-radius:10px; overflow:hidden; color:inherit; text-decoration:none; font-size:0.78rem; line-height:1.5; }
 .yt-list a:hover { background:var(--gray-l); box-shadow:var(--shadow); }
@@ -437,6 +456,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
   <symbol id="i-word" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 11h6M9 14h6M9 17h3"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11 12 15.500 16.500 11"/><path d="M4 16v4h16v-4"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.500 4 5.500 4 9s-1 6.500-4 9c-3-2.500-4-5.500-4-9s1-6.500 4-9z"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18 3 8l5 4 4-7 4 7 5-4-1 10z"/><path d="M4 21h16"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
 </svg>
 
@@ -459,6 +479,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
   <button class="tab-btn" onclick="switchTab('libmembers', this)"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg>図書館の会員</button>
   <button class="tab-btn" onclick="switchTab('search', this)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>検索</button>
   <button class="tab-btn" onclick="switchTab('youtube', this)"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>YouTube</button>
+  <button class="tab-btn" onclick="switchTab('ranking', this)"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg>絵本ランキング</button>
 </div>
 
 <!-- ══ タブ1：書籍登録 ══ -->
@@ -739,6 +760,20 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
   </div>
 </div>
 
+<!-- ══ 絵本ランキング（2026-12-25） ══ -->
+<div class="tab-content wide" id="tab-ranking">
+  <div class="card">
+    <div class="card-header">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg> 絵本ランキング</h2>
+      <span class="sub" id="rk-gen" style="margin-left:12px;"></span>
+      <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadRanking()">🔄 更新</button>
+    </div>
+    <div class="card-body">
+      <div id="rk-container"><div class="spinner-wrap">データを読み込み中...</div></div>
+    </div>
+  </div>
+</div>
+
 <!-- ══ YouTube（2026-12-25） ══ -->
 <div class="tab-content wide" id="tab-youtube">
   <div class="card">
@@ -860,6 +895,7 @@ function switchTab(tabId, btn) {
   if (tabId === 'libmembers' && !lmLoaded)     { loadLibMembers(); }
   if (tabId === 'search'     && !scLoaded)     { loadSearch(); }
   if (tabId === 'youtube'    && !ytLoaded)     { loadYoutube(); }
+  if (tabId === 'ranking'    && !rkLoaded)     { loadRanking(); }
   if (tabId === 'overview'   && !ovLoaded)     { loadOverview(); }
   if (tabId === 'overview'   && ovLoaded)      { evPrefetch(); }
   if (tabId === 'inquiries'  && !iqLoaded)     { loadInquiries(); }
@@ -2091,7 +2127,7 @@ function renderOverview() {
   var h = '<h3 class="sc-h">運用管理者の番</h3><div class="ov-todo">' +
     todo(wait.length, 'chat', '判断待ちの問い合わせ', wait.length ? "document.getElementById('ov-turn').scrollIntoView({ behavior: 'smooth' })" : "goTab('inquiries')") +
     todo((b.prepub_hold || []).length, 'form', '点検で「要確認」の本', "goTab('publish')") + todo((b.ready || []).length, 'publish', '公開待ちの本', "goTab('publish')") + '</div>' +
-    '<h3 class="sc-h">評価のまとめ（押すとくわしく見られます）</h3><p class="sub" style="margin:0 0 8px">◎ よい　○ 順調　△ 気をつけたい　！ 手を打ちたい　― まだ判断できない（数字は項目の数）</p><div class="ev-sum" id="ov-eval">' + evSumHtml() + '</div>';
+    '<h3 class="sc-h">評価のまとめ（押すとくわしく見られます）</h3><p class="sub" style="margin:0 0 8px">◎ よい　○ 順調　△ 気をつけたい　！ 手を打ちたい　― まだ判断できない（数字は項目の数）</p><div class="ev-sum" id="ov-eval">' + evSumHtml() + '</div><div id="ov-rank">' + rkTopHtml() + '</div>';
   if (n) h += '<div class="ov-sec ov-turn" id="ov-turn"><h3><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> いま答える・確かめるもの（' + n + '）</h3>';
   if (wait.length) h += '<h4>判断を待っている問い合わせ（' + wait.length + '）</h4><div class="lead">Claude が回答ルールで答えられなかったものです。判断を書いて「返事の文をつくる」→ 確かめて「この文で送る」。</div>' + wait.map(qCard).join('');
   if ((b.prepub_hold || []).length) h += '<h4>Claude の公開前点検で「要確認」になった本（' + b.prepub_hold.length + '）</h4><ul class="ov-list">' + b.prepub_hold.map(function (x) {
@@ -2245,6 +2281,61 @@ function evWorst(items) {
   return items.reduce(function (w, it) { return EV_LV[it.lv][1] < EV_LV[w.lv][1] ? it : w; }, items[0]);
 }
 function evBadge(lv) { return '<span class="ev-b ev-' + lv + '">' + EV_LV[lv][0] + '</span>'; }
+// ── 絵本ランキング（2026-12-25）：3か月ごとの予定タスクが作業管理の「絵本ランキング」に足した順位を出す ──
+var RK_GROUPS = [   // 部門の名前（シートの書き方）、見出し、説明、内訳の名前と満点
+  { key: '完成度', cls: 'a', name: '絵本としての完成度', lead: '子どもの目で見て、絵の力とめくる楽しさがきわだつ本', parts: [['絵の技', 25], ['絵が語る', 25], ['めくり', 15], ['入りこめる', 25], ['ことば', 10]] },
+  { key: 'おとなも面白い', cls: 'b', name: 'おとなが読んでも面白い', lead: 'ひとりの読者として、笑い・ひねり・余韻が残る本', parts: [['おかしみ', 30], ['深さ', 25], ['絵の読み解き', 20], ['余韻', 15], ['ことば', 10]] }];
+var rkData = null, rkLoaded = false;
+function loadRanking() {
+  rkLoaded = false;
+  spin('rk-container', 'データを読み込み中...');
+  gasCall({ action_type: 'get_library_members', view: 'ranking', token: FORM_TOKEN }, function (res) {
+    rkLoaded = true;
+    if (res.status === 'ok' && res.ranks && res.ranks.length) {
+      rkData = res;
+      document.getElementById('rk-gen').textContent = '（' + res.round + '・' + res.day.replace(/-/g, '/') + '）';
+      renderRanking();
+      var top = document.getElementById('ov-rank'); if (top) top.innerHTML = rkTopHtml();
+    } else {
+      document.getElementById('rk-container').innerHTML = res.status !== 'ok' ? '<div class="alert alert-error">データの取得に失敗しました: ' + esc(res.message || '') + '</div>'
+        : '<div class="alert alert-warn">' + (res.ranks ? esc(res.message || 'まだ順位がありません。') : '作業管理の GAS の staff_admin.gs を v1.5.0 にすると、順位が出ます。') + '</div>';
+    }
+  });
+}
+function rkOf(g) { return rkData.ranks.filter(function (r) { return r.group === g.key; }); }
+function rkNum(r) { return '<i class="rk-n n' + r.rank + '" style="font-style:normal">' + r.rank + '</i>'; }
+function rkMove(r) {   // 前の回との比較
+  if (!rkData.prev) return '';
+  if (!r.was) return '<span class="rk-mv" style="color:#A85A00">初登場</span>';
+  var d = r.was - r.rank;
+  return '<span class="rk-mv" style="color:' + (d > 0 ? '#1A7A45' : d < 0 ? '#A32020' : 'var(--gray)') + '">' + (d > 0 ? '▲' + d : d < 0 ? '▼' + (-d) : '→') + '</span>';
+}
+function rkTopHtml() {   // 全体の画面：2つの部門の3位まで
+  if (!rkData) return '';
+  return '<h3 class="sc-h">絵本ランキング（' + esc(rkData.round) + '。押すと10位まで見られます）</h3><div class="rk-top">' + RK_GROUPS.map(function (g) {
+    return '<button class="' + g.cls + '" onclick="goTab(\'ranking\')"><b>' + g.name + '</b>' + rkOf(g).slice(0, 3).map(function (r) { return '<span>' + rkNum(r) + esc(r.title) + '</span>'; }).join('') + '</button>';
+  }).join('') + '</div>';
+}
+function rkCopy(btn, lib) {
+  var r = rkData.ranks.filter(function (x) { return x.lib === lib; })[0];
+  copyFrom(btn, '『' + r.title + '』（' + r.lang + '＋日本語）\n' + r.text + '\nhttps://ourdaisy.efa-japan.org/');
+}
+function renderRanking() {
+  var h = '<p class="note-s" style="margin:0 0 14px">点は Claude の下案です（日本語の本文と絵で評価。子どもや母語話者の声は入っていません）。外に出す前に、上位の本に目を通してください。受賞・推薦と読める書き方はしません。' +
+    (/^https:\/\/claude\.ai\//.test(rkData.doc) ? '<br><a href="' + esc(rkData.doc) + '" target="_blank" rel="noopener">SNS・メールの宣伝文、絵のクレジット、選び方を見る</a>' : '') + '</p><div class="rk-cols">' +
+    RK_GROUPS.map(function (g) {
+      return '<section class="' + g.cls + '"><h3>' + g.name + ' ベスト10<small>' + g.lead + '</small></h3>' + rkOf(g).map(function (r) {
+        return '<div class="rk"><div>' + rkNum(r) + rkMove(r) + '</div>' +
+          '<a class="rk-pic" href="https://ourdaisy.efa-japan.org/?book=' + encodeURIComponent(r.lib) + '-EJ" target="_blank" rel="noopener" aria-label="' + esc(r.title) + 'を図書館で開く"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>' +
+          '<img loading="lazy" alt="" src="https://ourdaisy.efa-japan.org/books/img/' + encodeURIComponent(r.lib) + '.jpg" onerror="this.remove()"></a>' +
+          '<div><strong>' + esc(r.title) + '</strong> <span class="ev-num"><b>' + r.score + '</b>点</span><br><span class="tag t-blu">' + esc(r.lang) + '</span><span class="sub">' + esc(r.id || r.lib) + '</span>' + (r.art ? '' : ' <span class="tag t-org">絵は宣伝に使えない</span>') +
+          '<div class="rk-parts">' + g.parts.map(function (p, i) { return '<span title="' + p[0] + ' ' + r.parts[i] + '／' + p[1] + '"><span class="ev-bar" aria-hidden="true"><i style="width:' + Math.round(r.parts[i] / p[1] * 100) + '%"></i></span>' + p[0] + ' ' + r.parts[i] + '</span>'; }).join('') + '</div>' +
+          (r.note ? '<span class="rk-warn">△ ' + esc(r.note) + '</span>' : '') + esc(r.text) + '<br><button type="button" class="copy" onclick="rkCopy(this, \'' + esc(r.lib) + '\')">おすすめの文をコピー</button></div></div>';
+      }).join('') + '</section>';
+    }).join('') + '</div><p class="note-s">3月・6月・9月・12月の8日に、新しい本を加えて選び直します。訳の直しが済んでいない本は、直るまで対象から外しています。</p>';
+  document.getElementById('rk-container').innerHTML = h;
+}
+
 // ── YouTube（2026-12-25）：公開中の動画の再生数・高評価。作業管理の GAS（staff_admin.gs v1.5.0）が YouTube の公開の一覧から読む ──
 var YT_URL = 'https://www.youtube.com/@ourdaisy-library', YT_WEEKLY = 2;   // 投稿のめやす：週2本（投稿の決まり 2026-12-21）
 var ytData = null, ytLoaded = false;
@@ -2523,7 +2614,7 @@ var evStarted = false;
 function evPrefetch() {
   if (evStarted) return;
   evStarted = true;
-  var jobs = [['libmembers', function () { return lmLoaded; }, loadLibMembers], ['search', function () { return scLoaded; }, loadSearch], ['youtube', function () { return ytLoaded; }, loadYoutube],
+  var jobs = [['libmembers', function () { return lmLoaded; }, loadLibMembers], ['search', function () { return scLoaded; }, loadSearch], ['youtube', function () { return ytLoaded; }, loadYoutube], ['ranking', function () { return rkLoaded; }, loadRanking],
               ['dashboard', function () { return dashLoaded; }, loadDashboard], ['members', function () { return membersLoaded; }, loadMembers]];
   (function next() {
     var j = jobs.shift(); if (!j) return;
@@ -2531,7 +2622,7 @@ function evPrefetch() {
     var t0 = Date.now(), t = setInterval(function () {
       if (!j[1]() && Date.now() - t0 < 60000) return;
       clearInterval(t);
-      if (!EV[j[0]]) evSet(j[0], null);   // 読めなかった・準備前
+      if (!EV[j[0]] && j[0] !== 'ranking') evSet(j[0], null);   // 読めなかった・準備前
       next();
     }, 200);
   })();
@@ -2557,13 +2648,14 @@ function legacyCopy(text) {
 }
 function copyFrom(btn, url) {
   function done() {
+    btn._label = btn._label || btn.textContent;
     btn.textContent = 'コピー済み'; btn.classList.add('done');
     clearTimeout(btn._t);
-    btn._t = setTimeout(function () { btn.textContent = 'コピー'; btn.classList.remove('done'); }, 1800);
+    btn._t = setTimeout(function () { btn.textContent = btn._label; btn.classList.remove('done'); }, 1800);
   }
   function fallback() {
     if (legacyCopy(url)) done();
-    else window.prompt('このアドレスをコピーしてください', url);
+    else window.prompt('コピーしてください', url);
     btn.focus();
   }
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback);
