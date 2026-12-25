@@ -418,6 +418,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 .rk-parts .ev-bar { --s:var(--c); height:6px; margin-bottom:3px; }
 .rk .copy { min-width:0; margin-top:5px; padding:0 8px; border:1px solid var(--blue-m); border-radius:6px; }
 .rk-warn { display:block; background:var(--org-l); color:#7A4200; border-radius:6px; padding:4px 8px; margin:4px 0; }
+.rk-why { display:block; background:var(--gray-l); border-left:3px solid var(--c); border-radius:0 6px 6px 0; padding:5px 10px; margin:4px 0 6px; } .rk-why b, .rk-l { display:block; font-size:0.7rem; color:var(--c); }
 .rk-top { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:20px; }
 .rk-top button { text-align:left; font:inherit; font-size:0.84rem; line-height:1.5; background:#fff; border:1px solid var(--blue-m); border-left:6px solid var(--c); border-radius:10px; padding:10px 12px; cursor:pointer; color:inherit; }
 .rk-top button:hover { background:var(--gray-l); box-shadow:var(--shadow); } .rk-top b { color:var(--c); }
@@ -2330,7 +2331,7 @@ function renderRanking() {
           '<img loading="lazy" alt="" src="https://ourdaisy.efa-japan.org/books/img/' + encodeURIComponent(r.lib) + '.jpg" onerror="this.remove()"></a>' +
           '<div><strong>' + esc(r.title) + '</strong> <span class="ev-num"><b>' + r.score + '</b>点</span><br><span class="tag t-blu">' + esc(r.lang) + '</span><span class="sub">' + esc(r.id || r.lib) + '</span>' + (r.art ? '' : ' <span class="tag t-org">絵は宣伝に使えない</span>') +
           '<div class="rk-parts">' + g.parts.map(function (p, i) { return '<span title="' + p[0] + ' ' + r.parts[i] + '／' + p[1] + '"><span class="ev-bar" aria-hidden="true"><i style="width:' + Math.round(r.parts[i] / p[1] * 100) + '%"></i></span>' + p[0] + ' ' + r.parts[i] + '</span>'; }).join('') + '</div>' +
-          (r.note ? '<span class="rk-warn">△ ' + esc(r.note) + '</span>' : '') + esc(r.text) + '<br><button type="button" class="copy" onclick="rkCopy(this, \'' + esc(r.lib) + '\')">おすすめの文をコピー</button></div></div>';
+          (r.note ? '<span class="rk-warn">△ ' + esc(r.note) + '</span>' : '') + (r.why ? '<span class="rk-why"><b>評価の理由</b>' + esc(r.why) + '</span><b class="rk-l">おすすめの文</b>' : '') + esc(r.text) + '<br><button type="button" class="copy" onclick="rkCopy(this, \'' + esc(r.lib) + '\')">おすすめの文をコピー</button></div></div>';
       }).join('') + '</section>';
     }).join('') + '</div><p class="note-s">3月・6月・9月・12月の8日に、新しい本を加えて選び直します。訳の直しが済んでいない本は、直るまで対象から外しています。</p>';
   document.getElementById('rk-container').innerHTML = h;
