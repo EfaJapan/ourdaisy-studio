@@ -65,8 +65,8 @@ body {
   overflow-x: auto;
 }
 .tab-btn {
-  display:flex; align-items:center; gap:6px;
-  padding: 12px 11px;
+  position:relative; display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding: 9px 11px 8px;
   background: none; border: none; border-bottom: 3px solid transparent;
   font-family: inherit; font-size: 0.82rem; font-weight: 700;
   color: var(--gray); cursor: pointer; white-space: nowrap;
@@ -386,7 +386,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 .ov-todo button { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 10px; font:inherit; font-size:0.8rem; font-weight:700; line-height:1.35; padding:10px 6px; border-radius:10px; border:2px solid #F39800; background:#FFF6E6; color:var(--text); cursor:pointer; }
 .ov-todo b { font-size:1.9rem; line-height:1; } .ov-todo .ic { width:28px; height:28px; color:#A85A00; } .ov-todo span { flex-basis:100%; text-align:center; }
 .ov-todo button.zero { border:1px solid #DDE3E9; background:#fff; color:var(--gray); } .ov-todo button.zero .ic { color:var(--gray); }
-.tab-btn .dot { min-width:18px; height:18px; padding:0 4px; border-radius:9px; font-size:0.68rem; line-height:18px; text-align:center; color:#fff; background:var(--red); }
+.tab-btn .dot { position:absolute; top:4px; left:calc(50% + 6px); min-width:18px; height:18px; padding:0 4px; border-radius:9px; font-size:0.68rem; line-height:18px; text-align:center; color:#fff; background:var(--red); }
 .tab-btn .dot.warn { background:#B45F00; }
 .card-header h2 .ic, .ov-sec h3 .ic { margin-right:2px; vertical-align:-5px; }
 @media(max-width: 600px) { .ev-row { grid-template-columns:1fr; } .ev-row > div:first-child { justify-self:start; } }
@@ -403,6 +403,32 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
 .sc-bars div.c { background:var(--green); }
 .sc-bars div:hover { opacity:.75; }
 .sc-axis { display:flex; justify-content:space-between; font-size:0.66rem; color:var(--gray); margin-top:3px; }
+.rk-cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:20px; align-items:start; }
+.rk-cols h3 { font-size:0.95rem; color:#fff; background:var(--c); padding:9px 14px; border-radius:10px 10px 0 0; } .rk-cols h3 small { display:block; font-weight:400; font-size:0.72rem; }
+.rk-cols .a, .rk-top .a { --c:#005EAD; } .rk-cols .b, .rk-top .b { --c:#8A4B00; }
+.rk { display:grid; grid-template-columns:36px 72px minmax(0, 1fr); gap:10px; padding:12px; border:1px solid var(--blue-m); border-top:0; font-size:0.78rem; line-height:1.6; }
+.rk:last-child { border-radius:0 0 10px 10px; }
+.rk-n { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:1rem; line-height:1; background:#EDF1F5; color:var(--text); }
+.rk-n.n1 { background:#F6C945; } .rk-n.n2 { background:#CBD3DB; } .rk-n.n3 { background:#E3AE7C; }
+.rk-mv { display:block; text-align:center; font-size:0.68rem; font-weight:700; margin-top:4px; white-space:nowrap; }
+.rk-pic { position:relative; width:72px; height:72px; border-radius:8px; overflow:hidden; display:grid; place-items:center; background:var(--blue-l); color:var(--c); }
+.rk-pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.rk strong { font-size:0.92rem; } .rk .ev-num b { font-size:1.4rem; }
+.rk-parts { display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin:4px 0 6px; font-size:0.66rem; line-height:1.3; color:var(--gray); }
+.rk-parts .ev-bar { --s:var(--c); height:6px; margin-bottom:3px; }
+.rk .copy { min-width:0; margin-top:5px; padding:0 8px; border:1px solid var(--blue-m); border-radius:6px; }
+.rk-warn { display:block; background:var(--org-l); color:#7A4200; border-radius:6px; padding:4px 8px; margin:4px 0; }
+.rk-why { display:block; background:var(--gray-l); border-left:3px solid var(--c); border-radius:0 6px 6px 0; padding:5px 10px; margin:4px 0 6px; } .rk-why b, .rk-l { display:block; font-size:0.7rem; color:var(--c); }
+.rk-top { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:20px; }
+.rk-top button { text-align:left; font:inherit; font-size:0.84rem; line-height:1.5; background:#fff; border:1px solid var(--blue-m); border-left:6px solid var(--c); border-radius:10px; padding:10px 12px; cursor:pointer; color:inherit; }
+.rk-top button:hover { background:var(--gray-l); box-shadow:var(--shadow); } .rk-top b { color:var(--c); }
+.rk-top span { display:flex; align-items:center; gap:8px; margin-top:6px; } .rk-top .rk-n { flex:none; width:24px; height:24px; font-size:0.78rem; margin:0; }
+.yt-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:12px; }
+.yt-list a { display:flex; flex-direction:column; border:1px solid var(--blue-m); border-radius:10px; overflow:hidden; color:inherit; text-decoration:none; font-size:0.78rem; line-height:1.5; }
+.yt-list a:hover { background:var(--gray-l); box-shadow:var(--shadow); }
+.yt-list img { width:100%; aspect-ratio:16/9; object-fit:cover; background:#E3E9EF; }
+.yt-list div { padding:8px 10px 10px; } .yt-list strong { display:block; margin:4px 0; }
+.yt-list .ev-num b { font-size:1.4rem; }
 .sc-ideas { display:grid; gap:8px; margin-bottom:14px; }
 .sc-idea { border:1px solid var(--blue-m); border-left:4px solid var(--blue); border-radius:8px; padding:8px 12px; font-size:0.8rem; line-height:1.6; }
 .sc-idea .f { color:var(--gray); font-size:0.74rem; }
@@ -431,6 +457,7 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
   <symbol id="i-word" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 11h6M9 14h6M9 17h3"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11 12 15.500 16.500 11"/><path d="M4 16v4h16v-4"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.500 4 5.500 4 9s-1 6.500-4 9c-3-2.500-4-5.500-4-9s1-6.500 4-9z"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18 3 8l5 4 4-7 4 7 5-4-1 10z"/><path d="M4 21h16"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
 </svg>
 
@@ -452,6 +479,8 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
   <button class="tab-btn" onclick="switchTab('members', this)"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg>ボランティア</button>
   <button class="tab-btn" onclick="switchTab('libmembers', this)"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg>図書館の会員</button>
   <button class="tab-btn" onclick="switchTab('search', this)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>検索</button>
+  <button class="tab-btn" onclick="switchTab('youtube', this)"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>YouTube</button>
+  <button class="tab-btn" onclick="switchTab('ranking', this)"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg>絵本ランキング</button>
 </div>
 
 <!-- ══ タブ1：書籍登録 ══ -->
@@ -732,6 +761,34 @@ table.dtab tr.detail td { background:#F7FAFE; cursor:default; }
   </div>
 </div>
 
+<!-- ══ 絵本ランキング（2026-12-25） ══ -->
+<div class="tab-content wide" id="tab-ranking">
+  <div class="card">
+    <div class="card-header">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg> 絵本ランキング</h2>
+      <span class="sub" id="rk-gen" style="margin-left:12px;"></span>
+      <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadRanking()">🔄 更新</button>
+    </div>
+    <div class="card-body">
+      <div id="rk-container"><div class="spinner-wrap">データを読み込み中...</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ YouTube（2026-12-25） ══ -->
+<div class="tab-content wide" id="tab-youtube">
+  <div class="card">
+    <div class="card-header">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> YouTube チャンネル</h2>
+      <span class="sub" id="yt-gen" style="margin-left:12px;"></span>
+      <button class="btn btn-outline" style="margin-left:auto;padding:5px 12px;font-size:0.78rem;" onclick="loadYoutube()">🔄 更新</button>
+    </div>
+    <div class="card-body">
+      <div id="yt-container"><div class="spinner-wrap">データを読み込み中...</div></div>
+    </div>
+  </div>
+</div>
+
 <!-- ══ タブ4：ライブラリ公開 ══ -->
 <div class="tab-content" id="tab-publish">
   <!-- 2026-11-19：「06_完成_公開待ち」にある本の一覧 -->
@@ -838,6 +895,8 @@ function switchTab(tabId, btn) {
   if (tabId === 'publish'   && !readyLoaded)   { loadReadyBooks(); }
   if (tabId === 'libmembers' && !lmLoaded)     { loadLibMembers(); }
   if (tabId === 'search'     && !scLoaded)     { loadSearch(); }
+  if (tabId === 'youtube'    && !ytLoaded)     { loadYoutube(); }
+  if (tabId === 'ranking'    && !rkLoaded)     { loadRanking(); }
   if (tabId === 'overview'   && !ovLoaded)     { loadOverview(); }
   if (tabId === 'overview'   && ovLoaded)      { evPrefetch(); }
   if (tabId === 'inquiries'  && !iqLoaded)     { loadInquiries(); }
@@ -2069,7 +2128,7 @@ function renderOverview() {
   var h = '<h3 class="sc-h">運用管理者の番</h3><div class="ov-todo">' +
     todo(wait.length, 'chat', '判断待ちの問い合わせ', wait.length ? "document.getElementById('ov-turn').scrollIntoView({ behavior: 'smooth' })" : "goTab('inquiries')") +
     todo((b.prepub_hold || []).length, 'form', '点検で「要確認」の本', "goTab('publish')") + todo((b.ready || []).length, 'publish', '公開待ちの本', "goTab('publish')") + '</div>' +
-    '<h3 class="sc-h">評価のまとめ（押すとくわしく見られます）</h3><p class="sub" style="margin:0 0 8px">◎ よい　○ 順調　△ 気をつけたい　！ 手を打ちたい　― まだ判断できない（数字は項目の数）</p><div class="ev-sum" id="ov-eval">' + evSumHtml() + '</div>';
+    '<h3 class="sc-h">評価のまとめ（押すとくわしく見られます）</h3><p class="sub" style="margin:0 0 8px">◎ よい　○ 順調　△ 気をつけたい　！ 手を打ちたい　― まだ判断できない（数字は項目の数）</p><div class="ev-sum" id="ov-eval">' + evSumHtml() + '</div><div id="ov-rank">' + rkTopHtml() + '</div>';
   if (n) h += '<div class="ov-sec ov-turn" id="ov-turn"><h3><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> いま答える・確かめるもの（' + n + '）</h3>';
   if (wait.length) h += '<h4>判断を待っている問い合わせ（' + wait.length + '）</h4><div class="lead">Claude が回答ルールで答えられなかったものです。判断を書いて「返事の文をつくる」→ 確かめて「この文で送る」。</div>' + wait.map(qCard).join('');
   if ((b.prepub_hold || []).length) h += '<h4>Claude の公開前点検で「要確認」になった本（' + b.prepub_hold.length + '）</h4><ul class="ov-list">' + b.prepub_hold.map(function (x) {
@@ -2223,6 +2282,131 @@ function evWorst(items) {
   return items.reduce(function (w, it) { return EV_LV[it.lv][1] < EV_LV[w.lv][1] ? it : w; }, items[0]);
 }
 function evBadge(lv) { return '<span class="ev-b ev-' + lv + '">' + EV_LV[lv][0] + '</span>'; }
+// ── 絵本ランキング（2026-12-25）：3か月ごとの予定タスクが作業管理の「絵本ランキング」に足した順位を出す ──
+var RK_GROUPS = [   // 部門の名前（シートの書き方）、見出し、説明、内訳の名前と満点
+  { key: '完成度', cls: 'a', name: '絵本としての完成度', lead: '子どもの目で見て、絵の力とめくる楽しさがきわだつ本', parts: [['絵の技', 25], ['絵が語る', 25], ['めくり', 15], ['入りこめる', 25], ['ことば', 10]] },
+  { key: 'おとなも面白い', cls: 'b', name: 'おとなが読んでも面白い', lead: 'ひとりの読者として、笑い・ひねり・余韻が残る本', parts: [['おかしみ', 30], ['深さ', 25], ['絵の読み解き', 20], ['余韻', 15], ['ことば', 10]] }];
+var rkData = null, rkLoaded = false;
+function loadRanking() {
+  rkLoaded = false;
+  spin('rk-container', 'データを読み込み中...');
+  gasCall({ action_type: 'get_library_members', view: 'ranking', token: FORM_TOKEN }, function (res) {
+    rkLoaded = true;
+    if (res.status === 'ok' && res.ranks && res.ranks.length) {
+      rkData = res;
+      document.getElementById('rk-gen').textContent = '（' + res.round + '・' + res.day.replace(/-/g, '/') + '）';
+      renderRanking();
+      var top = document.getElementById('ov-rank'); if (top) top.innerHTML = rkTopHtml();
+    } else {
+      document.getElementById('rk-container').innerHTML = res.status !== 'ok' ? '<div class="alert alert-error">データの取得に失敗しました: ' + esc(res.message || '') + '</div>'
+        : '<div class="alert alert-warn">' + (res.ranks ? esc(res.message || 'まだ順位がありません。') : '作業管理の GAS の staff_admin.gs を v1.5.0 にすると、順位が出ます。') + '</div>';
+    }
+  });
+}
+function rkOf(g) { return rkData.ranks.filter(function (r) { return r.group === g.key; }); }
+function rkNum(r) { return '<i class="rk-n n' + r.rank + '" style="font-style:normal">' + r.rank + '</i>'; }
+function rkMove(r) {   // 前の回との比較
+  if (!rkData.prev) return '';
+  if (!r.was) return '<span class="rk-mv" style="color:#A85A00">初登場</span>';
+  var d = r.was - r.rank;
+  return '<span class="rk-mv" style="color:' + (d > 0 ? '#1A7A45' : d < 0 ? '#A32020' : 'var(--gray)') + '">' + (d > 0 ? '▲' + d : d < 0 ? '▼' + (-d) : '→') + '</span>';
+}
+function rkTopHtml() {   // 全体の画面：2つの部門の3位まで
+  if (!rkData) return '';
+  return '<h3 class="sc-h">絵本ランキング（' + esc(rkData.round) + '。押すと10位まで見られます）</h3><div class="rk-top">' + RK_GROUPS.map(function (g) {
+    return '<button class="' + g.cls + '" onclick="goTab(\'ranking\')"><b>' + g.name + '</b>' + rkOf(g).slice(0, 3).map(function (r) { return '<span>' + rkNum(r) + esc(r.title) + '</span>'; }).join('') + '</button>';
+  }).join('') + '</div>';
+}
+function rkCopy(btn, lib) {
+  var r = rkData.ranks.filter(function (x) { return x.lib === lib; })[0];
+  copyFrom(btn, '『' + r.title + '』（' + r.lang + '＋日本語）\n' + r.text + '\nhttps://ourdaisy.efa-japan.org/');
+}
+function renderRanking() {
+  var h = '<p class="note-s" style="margin:0 0 14px">点は Claude の下案です（日本語の本文と絵で評価。子どもや母語話者の声は入っていません）。外に出す前に、上位の本に目を通してください。受賞・推薦と読める書き方はしません。' +
+    (/^https:\/\/claude\.ai\//.test(rkData.doc) ? '<br><a href="' + esc(rkData.doc) + '" target="_blank" rel="noopener">SNS・メールの宣伝文、絵のクレジット、選び方を見る</a>' : '') + '</p><div class="rk-cols">' +
+    RK_GROUPS.map(function (g) {
+      return '<section class="' + g.cls + '"><h3>' + g.name + ' ベスト10<small>' + g.lead + '</small></h3>' + rkOf(g).map(function (r) {
+        return '<div class="rk"><div>' + rkNum(r) + rkMove(r) + '</div>' +
+          '<a class="rk-pic" href="https://ourdaisy.efa-japan.org/?book=' + encodeURIComponent(r.lib) + '-EJ" target="_blank" rel="noopener" aria-label="' + esc(r.title) + 'を図書館で開く"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>' +
+          '<img loading="lazy" alt="" src="https://ourdaisy.efa-japan.org/books/img/' + encodeURIComponent(r.lib) + '.jpg" onerror="this.remove()"></a>' +
+          '<div><strong>' + esc(r.title) + '</strong> <span class="ev-num"><b>' + r.score + '</b>点</span><br><span class="tag t-blu">' + esc(r.lang) + '</span><span class="sub">' + esc(r.id || r.lib) + '</span>' + (r.art ? '' : ' <span class="tag t-org">絵は宣伝に使えない</span>') +
+          '<div class="rk-parts">' + g.parts.map(function (p, i) { return '<span title="' + p[0] + ' ' + r.parts[i] + '／' + p[1] + '"><span class="ev-bar" aria-hidden="true"><i style="width:' + Math.round(r.parts[i] / p[1] * 100) + '%"></i></span>' + p[0] + ' ' + r.parts[i] + '</span>'; }).join('') + '</div>' +
+          (r.note ? '<span class="rk-warn">△ ' + esc(r.note) + '</span>' : '') + (r.why ? '<span class="rk-why"><b>評価の理由</b>' + esc(r.why) + '</span><b class="rk-l">おすすめの文</b>' : '') + esc(r.text) + '<br><button type="button" class="copy" onclick="rkCopy(this, \'' + esc(r.lib) + '\')">おすすめの文をコピー</button></div></div>';
+      }).join('') + '</section>';
+    }).join('') + '</div><p class="note-s">3月・6月・9月・12月の8日に、新しい本を加えて選び直します。訳の直しが済んでいない本は、直るまで対象から外しています。</p>';
+  document.getElementById('rk-container').innerHTML = h;
+}
+
+// ── YouTube（2026-12-25）：公開中の動画の再生数・高評価。作業管理の GAS（staff_admin.gs v1.5.0）が YouTube の公開の一覧から読む ──
+var YT_URL = 'https://www.youtube.com/@ourdaisy-library', YT_WEEKLY = 2;   // 投稿のめやす：週2本（投稿の決まり 2026-12-21）
+var ytData = null, ytLoaded = false;
+function loadYoutube() {
+  ytLoaded = false;
+  spin('yt-container', 'データを読み込み中...');
+  gasCall({ action_type: 'get_library_members', view: 'youtube', token: FORM_TOKEN }, function (res) {
+    ytLoaded = true;
+    var box = document.getElementById('yt-container'), link = '<p style="margin-top:12px"><a class="btn btn-primary" style="text-decoration:none" href="' + YT_URL + '" target="_blank" rel="noopener">チャンネルを開く</a></p>';
+    if (res.status === 'ok' && res.videos) {
+      ytData = res;
+      document.getElementById('yt-gen').textContent = '（' + res.updated + ' 時点）';
+      evSet('youtube', evYt());
+      renderYoutube();
+    } else {
+      evSet('youtube', null);
+      box.innerHTML = (res.status === 'ok' ? '<div class="alert alert-warn">作業管理の GAS の staff_admin.gs を v1.5.0 にすると、再生数と評価が出ます。</div>'
+        : '<div class="alert alert-error">データの取得に失敗しました: ' + esc(res.message || '') + '</div>') + link;
+    }
+  });
+}
+function ytAge(day) { return Math.max(0, Math.floor((new Date() - new Date(day.replace(/\//g, '-') + 'T00:00:00+09:00')) / 86400000)); }   // 公開から何日たったか
+function ytLang(t) { var m = t.match(/【(.+?)×/) || t.match(/^(.+?)とにほんご/); return m ? m[1] : 'そのほか'; }
+function ytName(t) { var m = t.match(/「(.+?)」/); return m ? m[1] : t.replace(/^【.+?】/, '').replace(/｜.*$/, ''); }
+function ytPace() {   // 直近28日（始めてからそれより短ければ、その日数）に公開した本数と、めやす
+  var span = Math.min(28, ytAge(ytData.first)), n = ytData.videos.filter(function (v) { return ytAge(v.day) <= span; }).length;
+  return { span: span, n: n, goal: Math.max(1, Math.round(span / 7 * YT_WEEKLY)) };
+}
+function evYt() {
+  var d = ytData, p = ytPace(), last = Math.min.apply(null, d.videos.map(function (v) { return ytAge(v.day); }));
+  var old = d.videos.filter(function (v) { return ytAge(v.day) >= 7; }).map(function (v) { return v.views; }).sort(function (a, b) { return a - b; });
+  var h = old.length >> 1, mid = !old.length ? 0 : old.length % 2 ? old[h] : (old[h - 1] + old[h]) / 2, few = old.length < 5;
+  var tr = evTrend('再生は前より増えているか', d.cur, d.prev, 100, '回', '再生の多い動画の言語と題を手がかりに、次の本と題を選ぶ');
+  if (d.prev === null) tr.text = 'この28日の再生は ' + scFmt(d.cur) + '回。比べるには、チャンネルを始めてから56日分の記録が要ります。';
+  return [
+    { name: '投稿は続いているか', lv: p.span < 7 ? 'na' : evLv(p.n / p.goal, 1, 0.75, 0.5),
+      text: '直近' + p.span + '日で ' + p.n + '本（めやす ' + p.goal + '本）。最後の公開は ' + (last ? last + '日前' : '今日') + '。' + (p.span < 7 ? '始めてから7日たつまでは判断しません。' : ''),
+      next: '次の月の動画を作って予約する', rule: '週' + YT_WEEKLY + '本のめやすの100%以上＝よい、75%以上＝順調、50%以上＝気をつけたい' },
+    { name: '1本ずつ見られているか', lv: few ? 'na' : evLv(mid, 100, 30, 10),
+      text: old.length ? '公開から7日たった ' + old.length + '本の、まん中の再生は ' + scFmt(mid) + '回。' + (few ? '5本そろうまでは判断しません。' : '') : '公開から7日たった動画がまだありません。',
+      next: '題とサムネイルに母語をはっきり出す。教室や保護者への案内に動画のリンクを添える', rule: '公開から7日たった動画の再生の中央値が100回以上＝よい、30回以上＝順調、10回以上＝気をつけたい。5本未満なら判断しない' },
+    tr,
+    { name: '動画から図書館へ来ているか', lv: !d.lib || d.cur < 100 ? 'na' : evLv(d.lib.visit / d.cur, 0.05, 0.02, 0.01),
+      text: !d.lib ? 'まだ記録がありません（図書館の GAS が、動画から来た数を残します）。'
+        : 'この28日に ' + d.lib.visit + '人が来て、' + d.lib.register + '人が会員登録しました。' + (d.cur < 100 ? '再生が100回に届くまでは判断しません。' : '再生100回あたり ' + (d.lib.visit / d.cur * 100).toFixed(1) + '人です。'),
+      next: '説明欄の1行目と動画の最後の画面で、図書館で読めることをはっきり伝える', rule: 'この28日の再生に対して、来た人が5%以上＝よい、2%以上＝順調、1%以上＝気をつけたい（ログインしていない人。同じ端末は30日に1回）' }
+  ];
+}
+function renderYoutube() {
+  var d = ytData, by = {}, wk = [];
+  d.videos.forEach(function (v) { var k = ytLang(v.title), o = by[k] = by[k] || { n: 0, v: 0 }; o.n++; o.v += v.views; });
+  var kpi = function (n, l, x) { return '<div class="kpi" style="cursor:default"><div class="n">' + n + '</div><div class="l">' + l + '</div>' + (x || '') + '</div>'; };
+  var ma = d.videos.filter(function (v) { return !v.short; }).length;
+  for (var i = d.days.length - 1; i >= 7; i -= 7) wk.unshift({ w: d.days[i - 7].d, n: Math.max(0, d.days[i].v - d.days[i - 7].v) });
+  var h = (d.stale ? '<div class="alert alert-warn">いま YouTube を読めなかったので、前に読んだ数字です（' + esc(d.stale) + '）。</div>' : '') +
+    (d.daily === false ? '<div class="alert alert-warn">毎日の記録を自動にできませんでした。この画面を開いた日だけ記録します。</div>' : '') +
+    '<p style="margin-bottom:14px"><a class="btn btn-primary" style="text-decoration:none" href="' + YT_URL + '" target="_blank" rel="noopener">チャンネルを開く</a></p>' + evHtml(evYt()) +
+    '<div class="kpis">' + kpi(scFmt(d.cur), '再生（この28日）', scDelta(d.cur, d.prev, false)) + kpi(scFmt(d.total), '再生（合計）') + kpi(scFmt(d.likes), '高評価（合計）') +
+    kpi(d.videos.length, '公開中の動画（本編 ' + ma + '・ショート ' + (d.videos.length - ma) + '）') + '</div>' +
+    (wk.length > 1 ? '<div class="sc-charts"><div class="sc-chart"><h3>週ごとの再生</h3>' + scBars(wk, 'n') + '</div></div>' : '') +
+    '<p class="sc-h">言語ごとの再生</p><div class="chips">' + Object.keys(by).sort(function (a, b) { return by[b].v - by[a].v; }).map(function (k) {
+      return '<button style="cursor:default">' + esc(k) + ' ' + scFmt(by[k].v) + '回（' + by[k].n + '本）</button>'; }).join('') + '</div>' +
+    '<p class="sc-h">動画（再生の多い順。押すと YouTube で開きます）</p><div class="yt-list">' + d.videos.slice().sort(function (a, b) { return b.views - a.views || (a.day < b.day ? 1 : -1); }).map(function (v) {
+      return '<a href="https://www.youtube.com/' + (v.short ? 'shorts/' : 'watch?v=') + encodeURIComponent(v.id) + '" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/mqdefault.jpg">' +
+        '<div><span class="tag ' + (v.short ? 't-org' : 't-blu') + '">' + (v.short ? 'ショート' : '本編') + '</span><span class="tag t-gry">' + esc(ytLang(v.title)) + '</span><strong>' + esc(ytName(v.title)) + '</strong>' +
+        '<span class="ev-num"><b>' + scFmt(v.views) + '</b>回</span> <span class="sub">この28日 +' + scFmt(v.d28) + '・高評価 ' + scFmt(v.likes) + '・' + esc(v.day) + ' 公開</span></div></a>'; }).join('') + '</div>' +
+    '<p class="note-s">YouTube が公開している数字です（自分たちで開いた分も入ります。反映は数時間から2日ほどおくれることがあります）。予約中の動画は、公開されると出ます。登録者数・見られた時間は、ここには出ません。</p>';
+  document.getElementById('yt-container').innerHTML = h;
+}
+
 var EV_MARK = { bad: '！', warn: '△', ok: '○', good: '◎', na: '―' };
 function evSteps(lv) {   // 左が「手を打ちたい」、右が「よい」の4段の目盛り
   return '<div class="ev-steps" aria-hidden="true">' + ['bad', 'warn', 'ok', 'good'].map(function (k) { return '<i class="g-' + k + (k === lv ? ' on' : '') + '"></i>'; }).join('') + '</div>';
@@ -2376,7 +2560,7 @@ function evInq() {
 }
 
 // 全体の画面の「評価のまとめ」。ほかのタブの数字は、全体を読み終えてから1つずつ読む（同時に読んで GAS を混ませない）
-var EV_SUM = [['libmembers', 'card', '図書館の会員'], ['search', 'search', '検索'], ['dashboard', 'steps', '本づくりの進捗'], ['members', 'people', 'ボランティア'], ['inquiries', 'chat', '問い合わせ']];
+var EV_SUM = [['libmembers', 'card', '図書館の会員'], ['search', 'search', '検索'], ['youtube', 'play', 'YouTube'], ['dashboard', 'steps', '本づくりの進捗'], ['members', 'people', 'ボランティア'], ['inquiries', 'chat', '問い合わせ']];
 function evFact(tab) {   // 札の大きな数字と棒。{ n:数字, unit:単位, bar:棒の長さ(0〜1), mark:今ごろの目安の位置, cap:棒の説明, lv:棒が表す項目の評価（なければ灰色） }
   var b = (OV && OV.books) || {}, q = (OV && OV.inq_30) || {};
   if (tab !== 'dashboard' && tab !== 'inquiries' && !EV[tab]) return null;
@@ -2385,6 +2569,10 @@ function evFact(tab) {   // 札の大きな数字と棒。{ n:数字, unit:単�
   if (tab === 'search') {
     var lib = scData.sites.filter(function (x) { return /ourdaisy\.efa-japan\.org/.test(x.url); })[0], im = lib && !lib.error ? (lib.cur || {}).impr || 0 : null;
     return im === null ? null : goal(im, EV_GOAL.impr, '回');
+  }
+  if (tab === 'youtube') {
+    var yp = ytPace();
+    return { n: scFmt(ytData.cur), unit: '回再生 この28日', bar: yp.n / yp.goal, lv: EV.youtube[0].lv, cap: '投稿 ' + yp.n + '本／めやす ' + yp.goal + '本（直近' + yp.span + '日）' };
   }
   if (tab === 'dashboard') return { n: b.published || 0, unit: '冊 公開済み', bar: evRate(b.published || 0, b.total), cap: '登録した ' + (b.total || 0) + '冊のうち' };
   if (tab === 'members') {
@@ -2427,7 +2615,7 @@ var evStarted = false;
 function evPrefetch() {
   if (evStarted) return;
   evStarted = true;
-  var jobs = [['libmembers', function () { return lmLoaded; }, loadLibMembers], ['search', function () { return scLoaded; }, loadSearch],
+  var jobs = [['libmembers', function () { return lmLoaded; }, loadLibMembers], ['search', function () { return scLoaded; }, loadSearch], ['youtube', function () { return ytLoaded; }, loadYoutube], ['ranking', function () { return rkLoaded; }, loadRanking],
               ['dashboard', function () { return dashLoaded; }, loadDashboard], ['members', function () { return membersLoaded; }, loadMembers]];
   (function next() {
     var j = jobs.shift(); if (!j) return;
@@ -2435,7 +2623,7 @@ function evPrefetch() {
     var t0 = Date.now(), t = setInterval(function () {
       if (!j[1]() && Date.now() - t0 < 60000) return;
       clearInterval(t);
-      if (!EV[j[0]]) evSet(j[0], null);   // 読めなかった・準備前
+      if (!EV[j[0]] && j[0] !== 'ranking') evSet(j[0], null);   // 読めなかった・準備前
       next();
     }, 200);
   })();
@@ -2461,13 +2649,14 @@ function legacyCopy(text) {
 }
 function copyFrom(btn, url) {
   function done() {
+    btn._label = btn._label || btn.textContent;
     btn.textContent = 'コピー済み'; btn.classList.add('done');
     clearTimeout(btn._t);
-    btn._t = setTimeout(function () { btn.textContent = 'コピー'; btn.classList.remove('done'); }, 1800);
+    btn._t = setTimeout(function () { btn.textContent = btn._label; btn.classList.remove('done'); }, 1800);
   }
   function fallback() {
     if (legacyCopy(url)) done();
-    else window.prompt('このアドレスをコピーしてください', url);
+    else window.prompt('コピーしてください', url);
     btn.focus();
   }
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback);
