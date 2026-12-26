@@ -8,7 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+Lao:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <!--
-  OurDAISY ボランティアフォーム v25.4（2026-12-21）
+  OurDAISY ボランティアフォーム v25.5（2026-12-26）
+  v25.5（2026-12-26）：やさしい日本語の確認の「進め方」が、やさしい版のWordだけの手順になっていた。制作マニュアル v3.28 Ch.6 に合わせ、
+         「_日本語（やさしい）」「_日本語（標準）」の2つをダウンロードし、やさしい版はじっくり、標準版は軽く確認して、2つとも上書きアップロードする手順に直した。
+         作業の種類の説明と、完了報告の画面の案内もそろえた。
   v25.4（2026-12-21）：事務局長「作業フォルダはアプリで聞くときだけ使うもの。新方式を先に、従来方式の人に作業フォルダを見せる」。
          音声の確認では、ホームの「いま担当中」と予約完了の画面で「🔊 聞いて確かめる」を先に出し、作業フォルダは
          「アプリで聞くとき（これまでの方法）」として後ろに小さく置く（作業管理GAS v71 の予約確認メールとそろえる）。
@@ -527,7 +530,7 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
         </div>
         <div class="type-card">
           <h3>🟢 タイプB：やさしい日本語の確認</h3>
-          <p>アプリが訳した「やさしい日本語」を読んで、子どもにわかりやすい表現に直します。</p>
+          <p>アプリが訳した「やさしい日本語」を読んで、子どもにわかりやすい表現に直します。「標準日本語」の版も、決まった点だけ軽く確認します。</p>
           <div class="type-meta"><span class="pill">📄 Wordが使えるパソコン</span><span class="pill gray">アプリの準備は不要</span></div>
         </div>
         <div class="type-card">
@@ -585,7 +588,7 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
             <input type="checkbox" id="typeB">
             <div>
               <div class="check-text">🟢 タイプB：やさしい日本語の確認</div>
-              <div class="check-sub">やさしい日本語の確認・修正を担当します</div>
+              <div class="check-sub">やさしい日本語の確認・修正を担当します（標準日本語の版も軽く確認します）</div>
             </div>
           </label>
           <label class="check-item" id="typeC-wrap">
@@ -863,7 +866,7 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
         </div>
         <div class="tip-box">
           💡 <strong>確認・修正が終わったら</strong><br>
-          ① 修正したWordファイルを作業フォルダに上書きアップロード<br>
+          ① Wordファイル2つ（「_日本語（やさしい）」と「_日本語（標準）」）を、作業フォルダに上書きアップロード<br>
           ② 元のファイルを削除せず、同じ名前で上書き保存してください
         </div>
       </div>
@@ -1223,9 +1226,10 @@ var TASK_STEPS = {
     'このフォームから「作業完了を報告する」'
   ],
   PROOFREADING: [
-    '作業フォルダから、やさしい日本語のWordファイルをダウンロードする',
-    '子どもにわかりやすい表現か確認して、直す（制作マニュアル Ch.6。一文40字は目安です。分けられない文はそのままで大丈夫です）',
-    '同じファイル名のまま、作業フォルダに上書きアップロードする',
+    '作業フォルダから、Wordファイルを2つダウンロードする（名前の終わりが「_日本語（やさしい）」と「_日本語（標準）」のもの。母語だけのファイルは使いません）',
+    '「やさしい」の版をじっくり確認する：子どもにわかりやすい表現か見て、直す（制作マニュアル Ch.6。一文40字は目安です。分けられない文はそのままで大丈夫です）',
+    '「標準」の版を軽く確認する：4点（助数詞・文体・硬い語・不自然な言い回し）と意味の誤りだけを見て、直す',
+    '2つとも同じファイル名のまま、作業フォルダに上書きアップロードする',
     'このフォームから「作業完了を報告する」'
   ],
   DAISY: [
