@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+Lao:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <!--
-  OurDAISY ボランティアフォーム v25.5（2026-12-26）
+  OurDAISY ボランティアフォーム v25.6（2026-12-27）
+  v25.6（2026-12-27）：担当中の作業が2つあるとき、完了報告で報告する本を選べるように（作業管理GAS v77 から）。
+  　作業フォルダの自動の確かめに、どの本のフォルダを見たかを出す。GAS v76 までのときは、これまでどおり1つ目だけを出す
   v25.5（2026-12-26）：やさしい日本語の確認の「進め方」が、やさしい版のWordだけの手順になっていた。制作マニュアル v3.28 Ch.6 に合わせ、
          「_日本語（やさしい）」「_日本語（標準）」の2つをダウンロードし、やさしい版はじっくり、標準版は軽く確認して、2つとも上書きアップロードする手順に直した。
          作業の種類の説明と、完了報告の画面の案内もそろえた。
@@ -1688,6 +1690,7 @@ function loadHome() {
         '<div class="mytask-title">' + meta.icon + ' ' + esc(meta.name) + '</div>' +
         '<div class="mytask-meta">📚 ' + esc(res.book_id) + (lg.name ? '（' + esc(lg.name) + '）' : '') + '　' + esc(res.book_title || '') +
         '<br>期限：' + esc(fmtDate(res.deadline)) + 'の終わりまで</div>' +
+        (res.tasks && res.tasks.length > 1 ? '<p class="hint" style="margin:0 0 8px;">担当中の作業が' + res.tasks.length + 'つあります（' + esc(res.tasks.map(function(t) { return t.book_id; }).join('・')) + '）。「完了を報告」で、報告する本を選べます。</p>' : '') +
         journeyHtml(res.task_type) +
         (res.task_type === 'TTS'   // v25.4：音声の確認は「聞いて確かめる」が先。作業フォルダはアプリで聞くときだけ
           ? '<button type="button" class="btn-primary" style="margin-top:10px;" onclick="openVoiceCheck()">🔊 聞いて確かめる（おすすめ・アプリ不要）</button>' +
@@ -2141,7 +2144,7 @@ function calendarHtml(type, bookId, title, deadline, folderUrl) {
 }
 
 // ── Step 3B：完了報告 ────────────────────────────────
-function loadMyTask() {
+function loadMyTask(taskId) {   // v25.6：taskId は、担当中の作業が2つ以上あるときに選んだ作業
   var display = $('myTaskDisplay');
   display.innerHTML = '<p class="hint"><span class="loading dark"></span> 読み込み中...</p>';
   state.currentTask = null; state.autoCheck = null;
@@ -2157,7 +2160,7 @@ function loadMyTask() {
   setNoteTarget('');
   $('noteTarget').style.display = 'none';
 
-  gasCall({ action_type: 'get_my_task', member_id: state.memberId, token: FORM_TOKEN }, function(res) {
+  gasCall({ action_type: 'get_my_task', member_id: state.memberId, task_id: taskId || '', token: FORM_TOKEN }, function(res) {
     if (res.status === 'ok' && res.task_id) {
       state.currentTask = res;
       showMyTask(res);
@@ -2176,10 +2179,22 @@ function loadMyTask() {
   });
 }
 
+// v25.6：担当中の作業が2つ以上あるとき、報告する本を選ぶ
+function taskPickerHtml(task) {
+  if (!task.tasks || task.tasks.length < 2) return '';
+  return '<div class="warn-box" style="margin-bottom:10px;"><strong>担当中の作業が' + task.tasks.length + 'つあります。報告する本を選んでください。</strong>' +
+    '<div role="radiogroup" aria-label="報告する本" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">' +
+    task.tasks.map(function(t) {
+      var on = t.task_id === task.task_id, meta = TASK_META[t.task_type] || { icon: '🔧', name: t.task_type };
+      return '<button type="button" role="radio" aria-checked="' + on + '" class="chip' + (on ? ' on' : '') + '" style="text-align:left;white-space:normal;" data-task="' + esc(t.task_id) + '" onclick="loadMyTask(this.getAttribute(\'data-task\'))">' +
+        (on ? '✓ ' : '') + '<strong>' + esc(t.book_id) + '</strong>　' + esc(t.book_title || '') + '（' + esc(meta.name) + '）</button>';
+    }).join('') + '</div></div>';
+}
+
 function showMyTask(task) {
   var meta = TASK_META[task.task_type] || { icon: '🔧', name: task.task_label || task.task_type };
   var lg = langOf(task.book_id);
-  $('myTaskDisplay').innerHTML =
+  $('myTaskDisplay').innerHTML = taskPickerHtml(task) +
     '<div class="mytask">' +
       '<div class="mytask-head"><span class="pill sun">担当中の作業</span>' + dueBadge(task.deadline) + '</div>' +
       '<div class="mytask-title">' + meta.icon + ' ' + esc(meta.name) + '</div>' +
@@ -2208,9 +2223,13 @@ function showNoTask() {
 // アップロード済みファイルの自動確認（新しいGASのときだけ。古いGASでは手動のチェック欄を使う）
 function runAutoCheck(thenSubmit) {
   if (!state.currentTask) return;
-  var box = $('autoCheck');
+  var box = $('autoCheck'), checked = state.currentTask;
   if (thenSubmit === 'refresh') box.innerHTML = '<p class="hint"><span class="loading dark"></span> フォルダの中を確かめています...</p>';
-  gasCall({ action_type: 'check_task_files', member_id: state.memberId, task_id: state.currentTask.task_id, token: FORM_TOKEN }, function(res) {
+  gasCall({ action_type: 'check_task_files', member_id: state.memberId, task_id: checked.task_id, token: FORM_TOKEN }, function(res) {
+    if (!state.currentTask || state.currentTask.task_id !== checked.task_id) {   // v25.6：待つ間に別の本へ切り替えた
+      if (thenSubmit === true) setBtnLoading('completeBtnText', false);
+      return;
+    }
     if (res.status !== 'ok' || !res.files) {
       state.autoCheck = null;
       box.classList.add('hidden');
@@ -2218,7 +2237,8 @@ function runAutoCheck(thenSubmit) {
       return;
     }
     state.autoCheck = res;
-    var h = '<div class="file-checklist-title">🔍 作業フォルダの中を自動で確かめました</div>';
+    var h = '<div class="file-checklist-title">🔍 作業フォルダの中を自動で確かめました</div>' +
+      '<p style="margin:4px 0 8px;">確かめた本：<strong style="font-size:1.1rem;">' + esc(checked.book_id) + '</strong>　' + esc(checked.book_title || '') + '</p>';
     res.files.forEach(function(f) {
       var mark = f.found ? '✅' : (f.required ? '⚠️' : '➖');
       h += '<div class="auto-row' + (!f.found && f.required ? ' ng' : '') + '"><span class="auto-mark">' + mark + '</span><div>' + esc(f.label) +
