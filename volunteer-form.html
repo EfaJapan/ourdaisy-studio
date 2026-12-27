@@ -8,7 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+Lao:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <!--
-  OurDAISY ボランティアフォーム v25.6（2026-12-27）
+  OurDAISY ボランティアフォーム v25.7（2026-12-27）
+  v25.7（2026-12-27）：案内を Web の作業ガイドにつなぐ（作業管理GAS v79 の予約確認メールとそろえる）。
+  　予約完了・いま担当中・完了報告・困ったときは から、担当の作業のガイド（#translate など）を直接ひらく（guideUrl）。
+  　確認の注意を短くし、アプリが自動で直すこと（会話の終わりの「。」）と40字は頼まない。「制作マニュアル Ch.◯」は、ガイドのない DRAFT だけ残す。
+  　電子図書づくりで入れるファイルを、アプリの完了画面・自動の確かめと同じ4つ（EPUB 3種類と _books_import.tsv）にそろえた。
   v25.6（2026-12-27）：担当中の作業が2つあるとき、完了報告で報告する本を選べるように（作業管理GAS v77 から）。
   　作業フォルダの自動の確かめに、どの本のフォルダを見たかを出す。GAS v76 までのときは、これまでどおり1つ目だけを出す
   v25.5（2026-12-26）：やさしい日本語の確認の「進め方」が、やさしい版のWordだけの手順になっていた。制作マニュアル v3.28 Ch.6 に合わせ、
@@ -780,8 +784,8 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
       </div>
       <div class="error-msg" id="taskSelectErr">作業を選んでください</div>
       <div class="tip-box" style="margin-top:14px;">
-        📋 予約すると、作業フォルダのURLをメールでお送りします（ホームの「いま担当中」からも開けます）。作業マニュアルを読みながら進めてください。<br>
-        <a href="https://efajapan.github.io/ourdaisy-bilingual-updates/" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer" style="font-weight:700;">📥 マニュアルのダウンロードページを開く</a>
+        📋 予約すると、作業フォルダのURLをメールでお送りします（ホームの「いま担当中」からも開けます）。手順は、作業ガイドを見ながら進められます。<br>
+        <a href="https://efajapan.github.io/ourdaisy-bilingual-updates/guide/" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer" style="font-weight:700;">📘 作業ガイドを開く</a>
       </div>
       <div class="sticky-bar">
         <div class="sel-summary" id="selSummary"></div>
@@ -859,12 +863,8 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
       <!-- 日本語校正ガイド（PROOFREADING） -->
       <div id="proofGuideSection" style="display:none;">
         <div class="info-box" style="margin-bottom:10px;">
-          📝 <strong>確認のときの注意（制作マニュアル Ch.6）</strong><br>
-          ・会話（「」）の終わりには「。」を付けません（「？」「！」はそのまま）<br>
-          　例：「だめよ。」と言いました → 「だめよ」と言いました<br>
-          ・一文40字は目安です。自然に分けられない文は、そのままで大丈夫です（報告も要りません）<br>
-          ・標準日本語の版で直すのは、4点（助数詞・文体・硬い語・不自然な言い回し）と意味の誤りだけです。やさしい日本語の版に合わせて、省いたり言いかえたりしません（人の名前・題・生き物の名前はそろえます）<br>
-          ・ほかに気になった所は、下の「気になったこと」に、どの版の話かを選んで書いてください
+          📝 <strong>送る前の確かめ</strong><br>
+          <span id="proofNote"></span>
         </div>
         <div class="tip-box">
           💡 <strong>確認・修正が終わったら</strong><br>
@@ -879,15 +879,13 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
           <div class="file-checklist-title">✅ アップロード必須ファイルの確認<br><span style="font-weight:400;font-size:0.76rem;">以下のファイルをすべてGoogleドライブにアップロードしてから、チェックを入れてください</span></div>
           <div class="file-check-row"><input type="checkbox" id="fc1"><span>EPUBファイル × 3種類（やさしい日本語・標準・母語）</span></div>
           <div class="file-check-row"><input type="checkbox" id="fc2"><span>_books_import.tsv（ライブラリー登録用ファイル）</span></div>
-          <div class="file-check-row"><input type="checkbox" id="fc3"><span>_classify.json（分類情報ファイル）<br><span class="small-note">※母語本文が短い作品では、この仕様上ファイルが生成されないことがあります。フォルダに無い場合はチェック不要です（見落とし・削除ではありません。そのまま次に進んでください）。</span></span></div>
-          <div class="file-check-row"><input type="checkbox" id="fc4"><span>_proper_nouns.json（固有名詞ファイル ※絶対に削除しないでください）<br><span class="small-note">※カタカナの名前（人や動物の名前など）が少ない作品では、この仕様上ファイルが作られないことがあります。フォルダに無い場合はチェック不要です（見落とし・削除ではありません。そのまま次に進んでください）。</span></span></div>
         </div>
         <div class="warn-box">
           💡 <strong>アップロードの方法</strong><br>
           ① ファイルをすべて選択（Ctrl+A キー）<br>
           ② 選択したままGoogleドライブにドラッグ＆ドロップ<br>
           ③ 「フォルダにアップロード」を選択<br><br>
-          ⚠️ JSONファイルを削除・移動しないでください。次の作業に必要です。
+          ⚠️ もとからある Word や JSON は、消さずにそのまま残してください。
         </div>
       </div>
 
@@ -924,6 +922,8 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
         <a id="folderLinkBtn" href="#" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer" class="folder-btn">📁 Googleドライブの作業フォルダを開く</a>
         <p class="hint" id="folderLinkHint">↑ このボタンでフォルダを開いてファイルを入れてから、下の報告を送信してください</p>
       </div>
+
+      <p class="hint" id="completeGuide" style="display:none;margin:0 0 12px;">📘 迷ったときは <a id="completeGuideLink" href="#" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">作業ガイド</a></p>
 
       <div class="field" id="notesField">
         <label class="field-label" for="notes">気になったこと・特記事項<span class="opt">（任意）</span></label>
@@ -990,12 +990,12 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
       <div id="err-step3" style="display:none;">
         <div style="display:flex;align-items:center;gap:10px;margin:20px 0 14px;">
           <div style="flex:1;height:2px;background:#E0E0E0;"></div>
-          <div style="background:var(--orange);color:#fff;font-size:0.76rem;font-weight:700;padding:5px 14px;border-radius:20px;white-space:nowrap;">その2：マニュアルを確認</div>
+          <div style="background:var(--orange);color:#fff;font-size:0.76rem;font-weight:700;padding:5px 14px;border-radius:20px;white-space:nowrap;">その2：作業ガイドを確認</div>
           <div style="flex:1;height:2px;background:#E0E0E0;"></div>
         </div>
-        <div class="tip-box">制作マニュアルのトラブルシューティング（困ったときの対処）の章に、多くの解決策がのっています。下のボタンから開いて確認してください。</div>
-        <a href="https://efajapan.github.io/ourdaisy-bilingual-updates/" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer" class="folder-btn">📘 マニュアルを開く</a>
-        <p style="font-size:0.85rem;margin-bottom:12px;font-weight:700;">マニュアルを確認して解決しましたか？</p>
+        <div class="tip-box">作業ガイドの「迷ったとき」に、よくある質問と答えがのっています。「ふりがなは消すの？」のような言葉でも探せます。</div>
+        <a id="helpGuideLink" href="https://efajapan.github.io/ourdaisy-bilingual-updates/guide/" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer" class="folder-btn">📘 作業ガイドを開く</a>
+        <p style="font-size:0.85rem;margin-bottom:12px;font-weight:700;">作業ガイドで解決しましたか？</p>
         <div class="btn-row">
           <button class="btn-primary green-btn" onclick="resolveError()">解決した</button>
           <button class="btn-primary sun-btn" onclick="showErrorStep(4)">解決しない → 事務局に知らせる</button>
@@ -1054,11 +1054,11 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
           <div style="background:var(--sun);color:#fff;font-size:0.76rem;font-weight:700;padding:5px 14px;border-radius:20px;white-space:nowrap;">その3：事務局に知らせる</div>
           <div style="flex:1;height:2px;background:#E0E0E0;"></div>
         </div>
-        <div class="warn-box">マニュアルでも解決しないときは、次の内容を書いて事務局に知らせてください。</div>
+        <div class="warn-box">作業ガイドでも解決しないときは、次の内容を書いて事務局に知らせてください。</div>
         <div class="field">
           <label class="field-label" for="opDetail">わからないこと・止まっているところ<span class="req">（必須）</span></label>
-          <div class="tip-box" style="margin-bottom:8px;">どの作業をしようとしていたか・何がわからないか・マニュアルのどこを確認したか（ページ番号など）を書いてください。</div>
-          <textarea id="opDetail" placeholder="例：EFATranslatorを実行しようとしているが、どのボタンを押せばよいかわからない。マニュアルのP.12を読んだが解決しなかった。"></textarea>
+          <div class="tip-box" style="margin-bottom:8px;">どの作業をしようとしていたか・何がわからないか・作業ガイドのどこを見たかを書いてください。</div>
+          <textarea id="opDetail" placeholder="例：EFATranslatorを実行しようとしているが、どのボタンを押せばよいかわからない。作業ガイドの「アプリで翻訳する」を見たが解決しなかった。"></textarea>
           <div class="error-msg" id="opDetailErr">内容を入力してください</div>
         </div>
         <div class="field">
@@ -1169,6 +1169,9 @@ details.terms-more summary { cursor: pointer; font-weight: 700; color: var(--blu
 var GAS_URL    = 'https://script.google.com/macros/s/AKfycbyAKQeY8CP3MZN6MJllvSYUjO3FbwCrRLtQJBmhUFFM0UlLfKjhNXKc8zjn8Owdvra6/exec';
 var FORM_TOKEN = 'efa2026daisy';
 var MANUAL_URL = 'https://efajapan.github.io/ourdaisy-bilingual-updates/';
+// v25.7：作業ガイド。文章を直すのは ourdaisy-bilingual-updates の guide/content.js だけ（同じ説明をここに書き足さない）
+var GUIDE_URL = 'https://efajapan.github.io/ourdaisy-bilingual-updates/guide/';
+var GUIDE_ANCHOR = { TRANSLATE: '#translate', PROOFREADING: '#proof', DAISY: '#daisy', TTS: '#voice' };
 var LIBRARY_URL = 'https://ourdaisy.efa-japan.org/';
 
 // タスク種別 → 完了報告画面で表示するガイドセクションID（表示とリセットの唯一の定義）
@@ -1199,13 +1202,13 @@ var JOURNEY = [
   { key: 'PUBLISH',      icon: '📚', label: '公開' }
 ];
 
-// v21：確認の作業の注意（作業管理GAS v61 の PROOF_NOTE_JA・制作マニュアル v3.22 Ch.6 とそろえる）
+// v21 → v25.7：確認の作業の注意（作業管理GAS v79 の PROOF_NOTE_JA と同じ文。くわしくは作業ガイド #proof）
 var PROOF_NOTE_HTML =
-  '・会話（「」）の終わりには「。」を付けません（「？」「！」はそのまま）<br>' +
-  '・一文40字は目安です。自然に分けられない文は、そのままで大丈夫です（報告も要りません）<br>' +
-  '・標準日本語の版で直すのは、4点（助数詞・文体・硬い語・不自然な言い回し）と意味の誤りだけです。やさしい日本語の版に合わせて、省いたり言いかえたりしません（人の名前・題・生き物の名前はそろえます）';
+  '・使うのは、作業フォルダの Word 2つです（名前の終わりが「_日本語（やさしい）」と「_日本語（標準）」）。直したら、2つとも同じ名前のまま戻します<br>' +
+  '・「やさしい」は声に出して読み、ひっかかった所を直します。「標準」は、動物の数え方・です／ます・かたい言葉・不自然な言い回しの4点だけを見ます<br>' +
+  '・文の途中の空白は、読み上げの区切りです。消したり足したりしないでください';
 
-// v25.2：音声の確認の注意（作業管理GAS v70 の予約確認メール・制作マニュアル Ch.8 とそろえる。専用リンクがおすすめ、アプリも可）
+// v25.2：音声の確認の注意（作業管理GAS v70 の予約確認メール・作業ガイド #voice とそろえる。専用リンクがおすすめ、アプリも可）
 var TTS_NOTE_HTML =
   '・<strong>おすすめは、専用リンクで聞く方法です（アプリは要りません。パソコンでもスマホでも）。</strong>下の「🔊 聞いて確かめる」から、図書館と同じ画面で聞けます。予約確認メールの専用リンクからも開けます<br>' +
   '・気づいたら、その画面の「📝 気づいたことを送る」。本の下に書く欄がひらき、声を止めずに1件ずつ送れます（光っている文が自動で入ります）。送ったものは、完了報告に書き直さなくて大丈夫です<br>' +
@@ -1223,26 +1226,26 @@ var TASK_STEPS = {
   ],
   TRANSLATE: [
     '作業フォルダから、Word原稿と書籍情報ファイル（書籍ID_book_info.json）を、同じフォルダにダウンロードする（ファイル名は変えない。書籍情報が電子図書に入ります）',
-    'EFATranslator（翻訳アプリ）で実行する（制作マニュアル Ch.5）',
+    'EFATranslator（翻訳アプリ）で実行する',
     'できたWord 3種類とJSONファイルを、作業フォルダにアップロードする',
     'このフォームから「作業完了を報告する」'
   ],
   PROOFREADING: [
     '作業フォルダから、Wordファイルを2つダウンロードする（名前の終わりが「_日本語（やさしい）」と「_日本語（標準）」のもの。母語だけのファイルは使いません）',
-    '「やさしい」の版をじっくり確認する：子どもにわかりやすい表現か見て、直す（制作マニュアル Ch.6。一文40字は目安です。分けられない文はそのままで大丈夫です）',
-    '「標準」の版を軽く確認する：4点（助数詞・文体・硬い語・不自然な言い回し）と意味の誤りだけを見て、直す',
+    '「やさしい」の版をじっくり確認する：声に出して読み、ひっかかった所を直す',
+    '「標準」の版を軽く確認する：4点（動物の数え方・です／ます・かたい言葉・不自然な言い回し）と、はっきりした意味のまちがいだけを直す',
     '2つとも同じファイル名のまま、作業フォルダに上書きアップロードする',
     'このフォームから「作業完了を報告する」'
   ],
   DAISY: [
     '作業フォルダから、Word 3種類とJSONファイル（_classify.json・書籍ID_book_info.json など）を、同じフォルダにダウンロードする',
-    'EFAOurDaisyBilingual（DAISY図書アプリ）で電子図書をつくる（制作マニュアル Ch.7）',
-    'EPUB 3種類・_books_import.tsv・JSONファイルを、作業フォルダにアップロードする',
+    'EFAOurDaisyBilingual（DAISY図書アプリ）で電子図書をつくる',
+    'EPUB 3種類と _books_import.tsv を、作業フォルダにアップロードする',
     'このフォームから「作業完了を報告する」'
   ],
   TTS: [
     '「🔊 聞いて確かめる」を開き、聞く版を選ぶ（おすすめ。アプリ不要で、パソコンでもスマホでも。アプリで聞くときは作業フォルダから EPUB をダウンロード）',
-    '「▶ よむ」で1ページずつ聞き、気づいたら「📝 気づいたことを送る」で1件ずつ送る（アプリで聞くときは、ページとどう読まれたかをメモ。制作マニュアル Ch.8）',
+    '「▶ よむ」で1ページずつ聞き、気づいたら「📝 気づいたことを送る」で1件ずつ送る（アプリで聞くときは、ページとどう読まれたかをメモ）',
     'このフォームから「作業完了を報告する」。専用リンクで送ったものは書き直さなくてよい（なければ「なし」）。アプリで聞いたときのメモは「気になったこと」に箇条書きで。Word の TTS確認レポートは任意'
   ]
 };
@@ -1250,10 +1253,10 @@ var TASK_STEPS = {
 // 予約完了画面の「この作業で使うアプリ」（OCRアプリとの取り違え防止）
 var TASK_APP_GUIDE = {
   DRAFT:        'EFAOurDaisyOCR（OCRアプリ）とWord（制作マニュアル Ch.4）',
-  TRANSLATE:    'EFATranslator（翻訳アプリ）だけです（制作マニュアル Ch.5）。DAISYアプリ・OCRアプリは使いません',
-  PROOFREADING: 'Wordだけです。アプリの準備は不要です（制作マニュアル Ch.6）',
-  DAISY:        'EFAOurDaisyBilingual（DAISYアプリ）です（制作マニュアル Ch.7）',
-  TTS:          'アプリは要りません。「🔊 聞いて確かめる」から、パソコンでもスマホでも聞くのがおすすめです（これまでのリーダーアプリで聞く方法も使えます。制作マニュアル Ch.8）'
+  TRANSLATE:    'EFATranslator（翻訳アプリ）だけです。DAISYアプリ・OCRアプリは使いません',
+  PROOFREADING: 'Wordだけです。アプリの準備は不要です',
+  DAISY:        'EFAOurDaisyBilingual（DAISYアプリ）です',
+  TTS:          'アプリは要りません。「🔊 聞いて確かめる」から、パソコンでもスマホでも聞くのがおすすめです（これまでのリーダーアプリで聞く方法も使えます）'
 };
 
 // 書籍IDの先頭 → 言語名（古いGASの応答でも言語を表示するため）
@@ -1284,8 +1287,9 @@ var FAQ_APP_HTML =
   '(2) Wordファイルが別のウィンドウで開いたままになっていないか確認する<br>' +
   '&nbsp;&nbsp;&nbsp;&nbsp;→ Wordをすべて閉じてから、もう一度実行する<br>' +
   '(3) アプリは、ZIPを「すべて展開」したフォルダの中の「EFATranslator」「EFAOurDaisyBilingual」（青と黄色のヘビの絵）をダブルクリックして開く<br>' +
-  '&nbsp;&nbsp;&nbsp;&nbsp;→ 起動用のファイルの種類が「Windows バッチ ファイル」なら以前の版です。ダウンロードサイトから新しい版を入れ直してください（Python のインストールは要りません。制作マニュアル Ch.2-3）<br>' +
+  '&nbsp;&nbsp;&nbsp;&nbsp;→ 起動用のファイルの種類が「Windows バッチ ファイル」なら以前の版です。ダウンロードサイトから新しい版を入れ直してください（Python のインストールは要りません）<br>' +
   '&nbsp;&nbsp;&nbsp;&nbsp;→「このパソコンでは、アプリを使えないようです」と出たら、表示のいちばん下の行をこのフォームで知らせてください<br>' +
+  '&nbsp;&nbsp;&nbsp;&nbsp;→ <a href="' + GUIDE_URL + '#app-open" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">アプリが開かないとき（作業ガイド）</a><br>' +
   '(4) 作業に合ったアプリを開いているか確認する（翻訳アプリ実行＝EFATranslator、EPUB作成＝EFAOurDaisyBilingual）<br>' +
   '※ ファイルの名前は変えないでください（原書の題名のままで問題ありません）';
 var FAQ_OP_HTML =
@@ -1318,6 +1322,15 @@ function langOf(bookId) { var p = String(bookId || '').split('-')[0].toUpperCase
 function openInNewWindow(url) {
   if (!url || url === '#') return;
   window.open(url, '_blank', 'noopener,noreferrer,width=1200,height=800');
+}
+
+// v25.7：作業の種類から、作業ガイドの番地。わからないときはガイドの入口
+function guideUrl(type) { return GUIDE_URL + (GUIDE_ANCHOR[type] || ''); }
+// ガイドのない作業（DRAFT）だけ、これまでどおりマニュアルのダウンロードページへ
+function guideButton(type) {
+  var g = GUIDE_ANCHOR[type];
+  return '<a class="folder-btn" style="margin-top:8px;" href="' + (g ? guideUrl(type) : MANUAL_URL) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">' +
+    (g ? '📘 作業ガイドを開く（手順と、迷ったときの答え）' : '📘 マニュアルのダウンロードページを開く') + '</a>';
 }
 
 // 画面内メッセージ（ポップアップの代わり）
@@ -1696,6 +1709,7 @@ function loadHome() {
           ? '<button type="button" class="btn-primary" style="margin-top:10px;" onclick="openVoiceCheck()">🔊 聞いて確かめる（おすすめ・アプリ不要）</button>' +
             (res.folder_url ? '<p class="hint" style="margin-top:6px;">📲 アプリで聞くとき（これまでの方法）・Word のレポートを書いたときは <a href="' + esc(res.folder_url) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">作業フォルダ</a> を開きます</p>' : '')
           : (res.folder_url ? '<a class="folder-btn" style="margin-top:10px;" href="' + esc(res.folder_url) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">📁 作業フォルダを開く</a>' : '')) +
+        guideButton(res.task_type) +   // v25.7
         '<div class="btn-row" style="margin-top:12px;">' +
         '<button type="button" class="btn-primary" onclick="selectAction(\'complete\')">📤 完了を報告</button>' +
         '<button type="button" class="btn-primary gray-btn" onclick="openExtFromHome()">🗓 期限の相談</button></div>';
@@ -2106,7 +2120,7 @@ function showReserveComplete(res, picked) {
       '<a class="folder-btn" href="' + esc(folderUrl) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">📁 Googleドライブの作業フォルダを開く</a></details>' : '') +
     (folderUrl && type !== 'TTS' ? '<div class="next-step-item"><span class="step-num">💡</span><div>作業フォルダは、Googleにログインした状態で開いてください。ファイルは右クリック→「ダウンロード」で1つずつ保存し、名前は変えずに使ってください。</div></div>' +
       '<a class="btn-primary" style="margin:6px 0 4px;" href="' + esc(folderUrl) + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">📁 Googleドライブの作業フォルダを開く</a>' : '') +
-    '<a class="folder-btn" style="margin-top:8px;" href="' + MANUAL_URL + '" onclick="openInNewWindow(this.href); return false;" rel="noopener noreferrer">📘 マニュアルのダウンロードページを開く</a>' +
+    guideButton(type) +   // v25.7
     (res.deadline ? calendarHtml(type, bookId, title, res.deadline, folderUrl) : '') +
     '<p class="hint" style="margin-top:10px;">終わったら、このフォームの「作業完了を報告する」から知らせてください。予定どおりに進まないときは、そこから期限の相談もできます。</p>' +
     '<button type="button" class="btn-primary gray-btn" style="margin-top:12px;" onclick="goHome()">ホームに戻る</button>';
@@ -2156,6 +2170,7 @@ function loadMyTask(taskId) {   // v25.6：taskId は、担当中の作業が2�
   $('completeBtnWrapper').style.display = 'none';
   $('noTaskMsg').style.display = 'none';
   $('notesField').style.display = '';
+  $('completeGuide').style.display = 'none';
   $('notes').placeholder = '作業中に気になったこと、うまくいかなかったこと、エラーが出た場合は内容などを書いてください。';
   setNoteTarget('');
   $('noteTarget').style.display = 'none';
@@ -2165,8 +2180,11 @@ function loadMyTask(taskId) {   // v25.6：taskId は、担当中の作業が2�
       state.currentTask = res;
       showMyTask(res);
       runAutoCheck(false);
-      if (res.task_type === 'PROOFREADING')   // 提案4：40字は目安（分けられない文の報告は要らない）
-        $('notes').placeholder = '気になったことがあれば書いてください。一文40字は目安なので、分けられなかった文は書かなくても大丈夫です。';
+      if (GUIDE_ANCHOR[res.task_type]) { $('completeGuideLink').href = guideUrl(res.task_type); $('completeGuide').style.display = ''; }   // v25.7
+      if (res.task_type === 'PROOFREADING') {
+        $('proofNote').innerHTML = PROOF_NOTE_HTML;
+        $('notes').placeholder = '迷った所があれば、ページと文を書いてください。なければ「なし」。';
+      }
       // v21：日本語の版が2つある作業では、どの版の話かを選べる（選ばなくても送れる）
       if (['PROOFREADING', 'DAISY', 'TTS'].indexOf(res.task_type) >= 0) $('noteTarget').style.display = 'flex';
       if (res.task_type === 'TTS') { $('notes').placeholder = '専用リンクで送ったものは書かなくて大丈夫です。アプリで聞いたときは、気づいた読みのまちがいを箇条書きで（ページ・どう読まれたか）。なければ「なし」。'; loadVoiceCheckCount(); }   // v25
@@ -2450,6 +2468,7 @@ function selectErrorPath(path, el) {
 function showErrorStep(step) {
   var target = step === 4 ? (state.errorPath === 'app' ? 'err-step4-app' : 'err-step4-op') : 'err-step' + step;
   var el = $(target); if (!el) return;
+  if (step === 3) $('helpGuideLink').href = guideUrl(state.currentTask && state.currentTask.task_type);   // v25.7
   el.style.display = 'block';
   setTimeout(function() { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50);
 }
