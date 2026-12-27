@@ -197,6 +197,17 @@ select {
 .next-step-item { display: flex; gap: 10px; font-size: 0.83rem; color: var(--text); padding: 5px 0; line-height: 1.55; }
 .step-num { background: var(--blue); color: var(--white); font-size: 0.68rem; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
 
+/* ── ことばの質問 ── */
+.ask-q { border: 2px solid #D1E3F8; border-radius: 11px; padding: 16px; margin-bottom: 16px; background: #FAFCFF; }
+.ask-book { font-size: 0.78rem; color: var(--gray); margin-bottom: 8px; }
+.ask-sentence { font-size: 1rem; line-height: 2; margin-bottom: 10px; overflow-wrap: anywhere; }
+.ask-sentence mark { background: #FFE08A; padding: 2px 4px; border-radius: 4px; font-weight: 700; }
+.ask-text { font-size: 0.92rem; font-weight: 700; color: var(--blue-d); line-height: 1.7; margin-bottom: 10px; }
+.ask-opt { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 2px solid #D1E3F8; border-radius: 9px; margin-bottom: 8px; cursor: pointer; font-size: 0.9rem; background: var(--white); }
+.ask-opt input { width: 18px; height: 18px; accent-color: var(--blue); flex-shrink: 0; }
+.ask-q input[type="text"], .ask-q textarea { margin-bottom: 8px; }
+.ask-q textarea { min-height: 64px; }
+
 /* ── セクション制御 ── */
 .section { display: none; }
 .section.active { display: block; }
@@ -316,6 +327,13 @@ select {
     <div class="card-body">
       <p style="font-size:0.85rem;color:var(--gray);margin-bottom:16px;" id="welcomeMsg"></p>
       <div class="choice-list">
+        <div class="choice-item" id="askChoice" style="display:none;" onclick="openAsk(state.askTicket)">
+          <div class="choice-icon">💬</div>
+          <div>
+            <div class="choice-title" id="s2-ask-title">Answer questions about words</div>
+            <div class="choice-sub" id="s2-ask-sub">EFA Japan would like to check some words with you.</div>
+          </div>
+        </div>
         <div class="choice-item" onclick="selectAction('reserve', this)">
           <div class="choice-icon">📖</div>
           <div>
@@ -331,6 +349,19 @@ select {
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ことばの質問（メールのリンク #ask=… から直接、またはログインのあとに） -->
+<div class="section" id="secAsk">
+  <div class="card fade-in">
+    <div class="card-header"><h2 id="ask-title">Questions about words</h2></div>
+    <div class="card-body">
+      <div class="tip-box" id="ask-tip"></div>
+      <div id="askList"></div>
+      <div class="error-msg" id="askErr"></div>
+      <button class="btn-primary green-btn" id="askSend" onclick="submitAsk()" style="display:none;"><span id="askBtnText">Send answers →</span></button>
     </div>
   </div>
 </div>
@@ -662,6 +693,8 @@ function setLang(lang) {
       el.textContent = dict[id];
     }
   });
+  applyAskLabels();
+  renderAsk();
 }
 
 // ── 状態管理 ─────────────────────────────────────────────────────
@@ -687,6 +720,8 @@ window.addEventListener('load', function() {
   langButtons[0].textContent = 'English';
   langButtons[1].textContent = 'ລາວ';
   langButtons[2].textContent = 'ខ្មែរ';
+  var t = (location.hash.match(/^#ask=([\w.-]+)/) || [])[1];
+  if (t) openAsk(t);
 });
 
 // ── STEP 1：メール確認 ───────────────────────────────────────────
@@ -752,7 +787,125 @@ function showWelcome() {
   var msg = state.name + ' – ID: ' + state.memberId;
   if (state.language) msg += '  (' + state.language + ')';
   document.getElementById('welcomeMsg').textContent = msg;
+  gasCall({ action_type: 'lask_pending', email: state.email, token: FORM_TOKEN }, function(res) {
+    if (res.status !== 'ok' || !res.tickets || !res.tickets.length) return;
+    state.askTicket = res.tickets[0].ticket;
+    document.getElementById('askChoice').style.display = '';
+  });
   showSection('sec2');
+}
+
+// ── ことばの質問（作業管理GAS v76 の local_ask.gs）────────────────
+// ラオス語は、まだ確認した訳がないので英語で出す
+var ASK_TEXT = {
+  "en": {
+    "t": "Answer questions about words",
+    "sub": "EFA Japan would like to check some words with you.",
+    "title": "💬 Questions about words",
+    "tip": "Please choose one answer for each question. Short answers are enough. You can open this link again to change your answers.",
+    "page": "page",
+    "ok": "Correct as it is",
+    "change": "It should be written differently",
+    "unsure": "I am not sure",
+    "correct": "Correct spelling",
+    "comment": "Meaning of the word, or any comment (optional)",
+    "send": "Send answers →",
+    "pick": "Please choose an answer for at least one question.",
+    "need": "Please write the correct spelling.",
+    "done": "Thank you!",
+    "saved": "We have received your answers.",
+    "left": "You can answer the remaining questions later from the same link.",
+    "closed": "Some questions were already settled, so those answers were not changed.",
+    "load": "Loading…"
+  },
+  "khm": {
+    "t": "ឆ្លើយសំណួរអំពីពាក្យ",
+    "sub": "EFA ជប៉ុន ចង់សួរអ្នកអំពីពាក្យមួយចំនួន។",
+    "title": "💬 សំណួរអំពីពាក្យ",
+    "tip": "សូមជ្រើសចម្លើយមួយសម្រាប់សំណួរនីមួយៗ។ ចម្លើយខ្លីៗគឺគ្រប់គ្រាន់ហើយ។ អ្នកអាចបើកតំណនេះម្តងទៀត ដើម្បីកែចម្លើយ។",
+    "page": "ទំព័រ",
+    "ok": "ត្រឹមត្រូវហើយ",
+    "change": "គួរសរសេរផ្សេង",
+    "unsure": "ខ្ញុំមិនច្បាស់ទេ",
+    "correct": "ពាក្យដែលត្រឹមត្រូវ",
+    "comment": "អត្ថន័យរបស់ពាក្យ ឬមតិផ្សេងៗ (មិនចាំបាច់)",
+    "send": "ផ្ញើចម្លើយ →",
+    "pick": "សូមជ្រើសចម្លើយយ៉ាងហោចណាស់មួយ។",
+    "need": "សូមសរសេរពាក្យដែលត្រឹមត្រូវ។",
+    "done": "សូមអរគុណ!",
+    "saved": "យើងបានទទួលចម្លើយរបស់អ្នកហើយ។",
+    "left": "អ្នកអាចឆ្លើយសំណួរដែលនៅសល់ពេលក្រោយ តាមតំណដដែល។",
+    "closed": "សំណួរខ្លះត្រូវបានសម្រេចរួចហើយ ដូច្នេះចម្លើយទាំងនោះមិនត្រូវបានកែទេ។",
+    "load": "កំពុងផ្ទុក…"
+  }
+};
+var ask = null;   // { ticket, questions, language }
+function askT(k) { return (ASK_TEXT[currentLang] || ASK_TEXT.en)[k]; }
+function escHtml(s) { return String(s || '').replace(/[&<>"']/g, function(c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+
+function applyAskLabels() {
+  document.getElementById('s2-ask-title').textContent = askT('t');
+  document.getElementById('s2-ask-sub').textContent = askT('sub');
+  document.getElementById('ask-title').textContent = askT('title');
+  document.getElementById('ask-tip').textContent = askT('tip');
+  delete btnOrigText.askBtnText;
+  document.getElementById('askBtnText').textContent = askT('send');
+}
+
+function openAsk(ticket) {
+  document.getElementById('progressWrap').style.display = 'none';
+  document.getElementById('askList').textContent = askT('load');
+  showSection('secAsk');
+  gasCall({ action_type: 'lask_open', ticket: ticket, token: FORM_TOKEN }, function(res) {
+    if (res.status !== 'ok') { document.getElementById('askList').textContent = res.message || 'Please try again.'; return; }
+    ask = { ticket: ticket, questions: res.questions };
+    document.getElementById('askSend').style.display = '';
+    if (/^Khmer/.test(res.language || '')) setLang('khm'); else renderAsk();
+  });
+}
+
+function renderAsk() {
+  if (!ask) return;
+  document.getElementById('askList').innerHTML = ask.questions.map(function(q) {
+    var i = q.sentence.indexOf(q.word);
+    var s = i < 0 ? escHtml(q.sentence) : escHtml(q.sentence.slice(0, i)) + '<mark>' + escHtml(q.word) + '</mark>' + escHtml(q.sentence.slice(i + q.word.length));
+    var opt = function(v) {
+      return '<label class="ask-opt"><input type="radio" name="ask' + q.no + '" value="' + v + '"' + (q.answer === v ? ' checked' : '') +
+             ' onchange="askPick(' + q.no + ', this.value)"><span>' + escHtml(askT(v)) + '</span></label>';
+    };
+    return '<div class="ask-q"><div class="ask-book">(' + q.no + ') ' + escHtml(q.title) + ' · ' + escHtml(q.book_id) + (q.page ? ' · ' + askT('page') + ' ' + escHtml(q.page) : '') + '</div>' +
+      '<div class="ask-sentence">' + s + '</div>' +
+      '<div class="ask-text">' + escHtml(currentLang === 'en' || !q.q_local ? q.q_en : q.q_local) + '</div>' +
+      opt('ok') + opt('change') +
+      '<input type="text" id="askC' + q.no + '" aria-label="' + escHtml(askT('correct')) + '" placeholder="' + escHtml(askT('correct')) + '" value="' + escHtml(q.correct) + '"' +
+      (q.answer === 'change' ? '' : ' style="display:none;"') + ' oninput="askQ(' + q.no + ').correct = this.value">' +
+      opt('unsure') +
+      '<textarea aria-label="' + escHtml(askT('comment')) + '" placeholder="' + escHtml(askT('comment')) + '" oninput="askQ(' + q.no + ').comment = this.value">' + escHtml(q.comment) + '</textarea></div>';
+  }).join('');
+}
+function askQ(no) { return ask.questions.filter(function(q) { return q.no === no; })[0]; }
+function askPick(no, v) {
+  var q = askQ(no), c = document.getElementById('askC' + no);
+  q.answer = v;
+  c.style.display = v === 'change' ? '' : 'none';
+  if (v === 'change' && !q.correct && q.suggest) { q.correct = q.suggest; c.value = q.suggest; }   // 候補を入れておく（書きかえられる）
+}
+
+function submitAsk() {
+  var err = document.getElementById('askErr');
+  var list = ask.questions.filter(function(q) { return q.answer; });
+  var msg = !list.length ? askT('pick') : list.some(function(q) { return q.answer === 'change' && !q.correct.trim(); }) ? askT('need') : '';
+  err.textContent = msg; err.classList.toggle('show', !!msg);
+  if (msg) return;
+  setBtnLoading('askBtnText', true);
+  gasCall({ action_type: 'lask_answer', ticket: ask.ticket, token: FORM_TOKEN, answers: list.map(function(q) {
+    return { no: q.no, answer: q.answer, correct: q.answer === 'change' ? q.correct : '', comment: q.comment };
+  }) }, function(res) {
+    setBtnLoading('askBtnText', false);
+    if (res.status !== 'ok') { err.textContent = res.message || 'Please try again.'; err.classList.add('show'); return; }
+    showComplete('✅', askT('done'), [res.saved ? askT('saved') : '', res.closed ? askT('closed') : '', res.left ? askT('left') : ''].filter(String).join(' '), []);
+    document.getElementById('nextSteps').style.display = 'none';
+  });
 }
 
 // ── STEP 2：アクション選択 ───────────────────────────────────────
@@ -772,6 +925,10 @@ function selectAction(action, el) {
   }, 200);
 }
 
+function taskNameEn(type) {
+  return { DRAFT: 'Preparing the Word manuscript', LOCAL_REVIEW: 'Local language review' }[type] || type || '';
+}
+
 // ── 書籍リスト取得 ───────────────────────────────────────────────
 function loadAvailableBooks() {
   gasCall({ action_type: 'get_available_tasks', member_id: state.memberId, token: FORM_TOKEN }, function(res) {
@@ -783,7 +940,7 @@ function loadAvailableBooks() {
       sel.appendChild(def);
       res.tasks.forEach(function(t) {
         var opt = document.createElement('option');
-        opt.value = t.id; opt.textContent = t.label;
+        opt.value = t.id; opt.textContent = t.book_id + ' | ' + t.title + ' | ' + taskNameEn(t.task_type);   // t.label は日本語
         sel.appendChild(opt);
       });
     } else {
@@ -802,8 +959,7 @@ function loadAssignedBooks() {
       state.assignedBooks = [{
         task_id:    res.task_id,
         book_id:    res.book_id,
-        task_label: res.task_label || res.task_type || '',
-        label:      res.task_label || res.task_type || '',
+        task_label: taskNameEn(res.task_type),
         biblio:     res.biblio || {}
       }];
     } else {
@@ -826,7 +982,7 @@ function renderAssignedBooks() {
     state.assignedBooks.forEach(function(b) {
       var opt = document.createElement('option');
       opt.value = b.task_id || b.id;
-      opt.textContent = (b.book_id || '') + ' | ' + (b.task_label || b.label || '');
+      opt.textContent = (b.book_id || '') + ' | ' + (b.task_label || '');
       sel.appendChild(opt);
     });
     // v20：1件だけの場合は自動選択し、既存の書誌情報を事前入力する
@@ -872,7 +1028,7 @@ function submitReserve() {
   }, function(res) {
     setBtnLoading('reserveBtnText', false);
     if (res.status === 'ok') {
-      showComplete('📖', 'Reserved!', res.message || 'Your reservation is confirmed.',
+      showComplete('📖', 'Reserved!', 'Your reservation is confirmed.',   // res.message は日本語
         ['You will receive the work folder link by email.',
          'Please read the manual before starting.',
          'When done, come back here to submit your completion report.']);
@@ -919,7 +1075,7 @@ function submitComplete() {
   }, function(res) {
     setBtnLoading('completeBtnText', false);
     if (res.status === 'ok') {
-      showComplete('✅', 'Submitted!', res.message || 'Your completion report has been received.',
+      showComplete('✅', 'Submitted!', 'Your completion report has been received.',
         ['Your work folder has been moved to the next stage.',
          'A volunteer will be assigned to run the translation app (EFATranslator).',
          'Thank you for your contribution!']);
